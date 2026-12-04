@@ -1,0 +1,429 @@
+﻿<Window Icon="/Clinic.ico" x:Class="My_clinic.SystemSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="إعدادات النظام - إدارة المعالجات والأسعار"
+        Height="600"
+        Width="1150"
+        WindowStartupLocation="CenterScreen"
+        FlowDirection="RightToLeft">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Tab Control for different lists -->
+        <TabControl Grid.Row="1" Margin="10">
+            <TabItem Header="🪥 الحشوات والتشخيص">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="5">
+                        <Button x:Name="AddList1Btn" Content="إضافة جديد" Width="100" Margin="5" Click="AddList1Btn_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="List1Grid" Grid.Row="1" 
+                             
+                              AutoGenerateColumns="False"
+                               SelectionUnit="FullRow"
+                                     
+
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
+                            <DataGridTemplateColumn Header="كود المعالجة" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TreatmentCode}" 
+                       Foreground="Blue" Cursor="Hand"
+                       MouseLeftButtonDown="TreatmentCodeText_MouseDown"
+                       Tag="{Binding}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+
+
+                            <DataGridTemplateColumn Header="إجراءات" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="حفظ" Margin="2" Width="60" 
+                                                    Click="SaveList1Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                            <Button Content="حذف" Margin="2" Width="60" 
+                                                    Click="DeleteList1Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🦷 المعالجات اللبية">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="5">
+                        <Button x:Name="AddList2Btn" Content="إضافة جديد" Width="100" Margin="5" Click="AddList2Btn_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="List2Grid" Grid.Row="1" 
+                              AutoGenerateColumns="False" 
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
+                            <DataGridTemplateColumn Header="كود المعالجة" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TreatmentCode}" 
+                       Foreground="Blue" Cursor="Hand"
+                       MouseLeftButtonDown="TreatmentCodeText_MouseDown"
+                       Tag="{Binding}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="إجراءات" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="حفظ" Margin="2" Width="60" 
+                                                    Click="SaveList2Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                            <Button Content="حذف" Margin="2" Width="60" 
+                                                    Click="DeleteList2Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Add similar TabItems for List3, List4, List5 -->
+            <TabItem Header="👑 التيجان والجسور والأوتاد">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="5">
+                        <Button x:Name="AddList3Btn" Content="إضافة جديد" Width="100" Margin="5" Click="AddList3Btn_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="List3Grid" Grid.Row="1" 
+                              AutoGenerateColumns="False" 
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
+                            <DataGridTemplateColumn Header="كود المعالجة" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TreatmentCode}" 
+                       Foreground="Blue" Cursor="Hand"
+                       MouseLeftButtonDown="TreatmentCodeText_MouseDown"
+                       Tag="{Binding}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="إجراءات" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="حفظ" Margin="2" Width="60" 
+                                                    Click="SaveList3Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                            <Button Content="حذف" Margin="2" Width="60" 
+                                                    Click="DeleteList3Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="✨ التجميل">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="5">
+                        <Button x:Name="AddList4Btn" Content="إضافة جديد" Width="100" Margin="5" Click="AddList4Btn_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="List4Grid" Grid.Row="1" 
+                              AutoGenerateColumns="False" 
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
+                            <DataGridTemplateColumn Header="كود المعالجة" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TreatmentCode}" 
+                       Foreground="Blue" Cursor="Hand"
+                       MouseLeftButtonDown="TreatmentCodeText_MouseDown"
+                       Tag="{Binding}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="إجراءات" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="حفظ" Margin="2" Width="60" 
+                                                    Click="SaveList4Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                            <Button Content="حذف" Margin="2" Width="60" 
+                                                    Click="DeleteList4Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🔪 الجراحة والقلع والزرع">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="5">
+                        <Button x:Name="AddList5Btn" Content="إضافة جديد" Width="100" Margin="5" Click="AddList5Btn_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="List5Grid" Grid.Row="1" 
+                              AutoGenerateColumns="False" 
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
+                            <DataGridTemplateColumn Header="كود المعالجة" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TreatmentCode}" 
+                       Foreground="Blue" Cursor="Hand"
+                       MouseLeftButtonDown="TreatmentCodeText_MouseDown"
+                       Tag="{Binding}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="إجراءات" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="حفظ" Margin="2" Width="60" 
+                                                    Click="SaveList5Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                            <Button Content="حذف" Margin="2" Width="60" 
+                                                    Click="DeleteList5Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🦷 تقويم الأسنان والفكين">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="5">
+                        <Button x:Name="AddList6Btn" Content="إضافة جديد" Width="100" Margin="5" Click="AddList6Btn_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="List6Grid" Grid.Row="1" 
+                              AutoGenerateColumns="False" 
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
+                            <DataGridTemplateColumn Header="كود المعالجة" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TreatmentCode}" 
+                       Foreground="Blue" Cursor="Hand"
+                       MouseLeftButtonDown="TreatmentCodeText_MouseDown"
+                       Tag="{Binding}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="إجراءات" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="حفظ" Margin="2" Width="60" 
+                                                    Click="SaveList6Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                            <Button Content="حذف" Margin="2" Width="60" 
+                                                    Click="DeleteList6Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🩸 معالجة لثوية">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="5">
+                        <Button x:Name="AddList7Btn" Content="إضافة جديد" Width="100" Margin="5" Click="AddList7Btn_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="List7Grid" Grid.Row="1" 
+                              AutoGenerateColumns="False" 
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
+                            <DataGridTemplateColumn Header="كود المعالجة" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TreatmentCode}" 
+                       Foreground="Blue" Cursor="Hand"
+                       MouseLeftButtonDown="TreatmentCodeText_MouseDown"
+                       Tag="{Binding}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="إجراءات" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="حفظ" Margin="2" Width="60" 
+                                                    Click="SaveList7Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                            <Button Content="حذف" Margin="2" Width="60" 
+                                                    Click="DeleteList7Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="🦴 إعادة تأهيل فك كامل">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" Margin="5">
+                        <Button x:Name="AddList8Btn" Content="إضافة جديد" Width="100" Margin="5" Click="AddList8Btn_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="List8Grid" Grid.Row="1" 
+                              AutoGenerateColumns="False" 
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
+                            <DataGridTemplateColumn Header="كود المعالجة" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TreatmentCode}" 
+                       Foreground="Blue" Cursor="Hand"
+                       MouseLeftButtonDown="TreatmentCodeText_MouseDown"
+                       Tag="{Binding}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="إجراءات" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="حفظ" Margin="2" Width="60" 
+                                                    Click="SaveList8Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                            <Button Content="حذف" Margin="2" Width="60" 
+                                                    Click="DeleteList8Btn_Click" 
+                                                    Tag="{Binding Id}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <Button Grid.Row="2" Content="إغلاق" Width="100" Margin="10" HorizontalAlignment="Left" Click="CloseButton_Click"/>
+    </Grid>
+</Window>

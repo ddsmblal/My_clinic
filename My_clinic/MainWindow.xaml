@@ -1,0 +1,522 @@
+﻿<Window Icon="/Clinic.ico" x:Class="My_clinic.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="إدارة المرضى - عيادة طبية"
+        Height="700"
+        Width="1500"
+        WindowStartupLocation="CenterScreen"
+        InputLanguageManager.InputLanguage="ar-Sy"
+        WindowState="Maximized"
+        FlowDirection="RightToLeft"
+        Background="#F8FAFB">
+
+    <Window.Resources>
+        <!-- ستايل TextBox مع زوايا مستديرة وكتابة من اليمين لليسار -->
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="Foreground" Value="#111827"/>
+            <!-- لون أسود واضح -->
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E5E7EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CaretBrush" Value="#2563EB"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Right"/>
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="FlowDirection" Value="RightToLeft"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="8,6">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                        Focusable="false"
+                                        HorizontalScrollBarVisibility="Hidden"
+                                        VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="BorderBrush" Value="#2563EB"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#2563EB"/>
+                                <Setter Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <!-- إضافة Trigger للوضع ReadOnly -->
+                            <Trigger Property="IsReadOnly" Value="True">
+                                <Setter Property="Background" Value="#F9FAFB"/>
+                                <Setter Property="BorderBrush" Value="#E5E7EB"/>
+                                <Setter Property="Foreground" Value="#111827"/>
+                                <!-- نص أسود واضح حتى في ReadOnly -->
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ستايل الأزرار -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"
+                                            TextBlock.Foreground="White"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#059669"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"
+                                            TextBlock.Foreground="White"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ستايل ComboBox -->
+        <Style TargetType="ComboBox">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="Foreground" Value="#111827"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E5E7EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="ToggleButton"
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                        ClickMode="Press">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="{TemplateBinding Background}"
+                                               BorderBrush="{TemplateBinding BorderBrush}"
+                                               BorderThickness="{TemplateBinding BorderThickness}"
+                                               CornerRadius="8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition/>
+                                                    <ColumnDefinition Width="20"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="1" Data="M 0 0 L 4 4 L 8 0 Z" 
+                                                     Fill="#6B7280" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter x:Name="ContentSite"
+                                            Content="{TemplateBinding SelectionBoxItem}"
+                                            ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                            Margin="{TemplateBinding Padding}"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Right"
+                                            IsHitTestVisible="False"/>
+                            <Popup x:Name="Popup"
+                                  Placement="Bottom"
+                                  IsOpen="{TemplateBinding IsDropDownOpen}"
+                                  AllowsTransparency="True"
+                                  Focusable="False"
+                                  PopupAnimation="Slide">
+                                <Grid MaxHeight="200" MinWidth="{TemplateBinding ActualWidth}">
+                                    <Border Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="4">
+                                        <ScrollViewer>
+                                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                        </ScrollViewer>
+                                    </Border>
+                                </Grid>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#F9FAFB"/>
+                                <Setter Property="Foreground" Value="#6B7280"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ستايل ComboBoxItem -->
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Right"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#EFF6FF"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#DBEAFE"/>
+                                <Setter Property="Foreground" Value="#1E40AF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ContextMenu">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E5E7EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FlowDirection" Value="RightToLeft"/>
+        </Style>
+
+        <Style TargetType="MenuItem">
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FlowDirection" Value="RightToLeft"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#F8FAFB">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- شريط القوائم -->
+        <Menu Grid.Row="0" Background="#FFABC2F4" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Padding="8,4">
+            <MenuItem Header="ملف">
+                <MenuItem Header="💾 حفظ البيانات" Click="SaveButton_Click"/>
+                <Separator/>
+                <MenuItem Header="📁 إنشاء نسخة احتياطية" Click="BackupMenuItem_Click"/>
+                <MenuItem Header="📂 استعادة نسخة احتياطية" Click="RestoreMenuItem_Click"/>
+                <Separator/>
+                <MenuItem Header="🚪 خروج" Click="ExitMenuItem_Click"/>
+            </MenuItem>
+            <MenuItem Header="المرضى">
+                <MenuItem Header="➕ إضافة مريض جديد" Click="AddPatientButton_Click"/>
+                <MenuItem Header="📊 عرض كشف حساب" Click="ShowAccountStatement_Click"/>
+                <MenuItem Header="🩻 إدارة صور الأشعة" Click="ManageXrays_Click"/>
+                <MenuItem Header="📸 إدارة الصور الفوتوغرافية" Click="ManagePhotos_Click"/>
+            </MenuItem>
+            <MenuItem Header="الإعدادات">
+                <MenuItem Header="⚙️ إعدادات الأسعار العامة" Click="SystemSettings_Click"/>
+                <MenuItem Header="🔑 تفعيل النسخة الكاملة" Click="ActivateLicense_Click"/>
+                <Separator/>
+                <MenuItem Header="🎨 تغيير الستايل">
+                    <MenuItem Header="🏥 الستايل الطبي الأزرق" Click="MedicalBlueTheme_Click"/>
+                    <MenuItem Header="🌿 الستايل الطبي الأخضر" Click="MedicalGreenTheme_Click"/>
+                    <MenuItem Header="🌙 الستايل المظلم" Click="DarkTheme_Click"/>
+                    <MenuItem Header="☀️ الستايل الفاتح الكلاسيكي" Click="LightTheme_Click"/>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="التقارير" Click="MenuItem_Click">
+                <MenuItem Header="📋 تقرير المرضى اليومي"/>
+                <MenuItem Header="💰 تقرير المدفوعات"/>
+                <MenuItem Header="📅 تقرير الزيارات القادمة"/>
+            </MenuItem>
+            <MenuItem Header="حول" Click="AboutMenuItem_Click"/>
+        </Menu>
+
+        <!-- المحتوى الرئيسي -->
+        <Grid Grid.Row="1" Margin="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Background="White" CornerRadius="8" BorderBrush="#E5E7EB" BorderThickness="1" Padding="16">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="🔍 خيارات البحث" FontWeight="SemiBold" FontSize="16" Foreground="#2563EB" Margin="0,0,0,12"/>
+
+                    <CheckBox DockPanel.Dock="Top" x:Name="FirstNameOnlyCheck" Content="يبدأ بالاسم الأول فقط" Margin="0,4"/>
+                    <CheckBox DockPanel.Dock="Top" x:Name="FullNameStartsWithCheck" Content="يبدأ بالاسم الثلاثي" IsChecked="True" Margin="0,4"/>
+                    <CheckBox DockPanel.Dock="Top" x:Name="ContainsAnywhereCheck" Content="يحتوي أي جزء من الاسم الثلاثي" Margin="0,4"/>
+
+                    <TextBox DockPanel.Dock="Top" x:Name="SearchBox" Margin="0,12,0,10" Height="44" InputLanguageManager.InputLanguage="ar-SA"/>
+
+                    <!-- فلترة المرضى حسب الجلسات الحديثة -->
+                    <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="📅 جلسات خلال:" FontWeight="SemiBold" FontSize="14"
+                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="RecentSessionsCombo" Grid.Column="1" Height="40" FontSize="14"
+                                  VerticalContentAlignment="Center"
+                                  SelectedIndex="0"
+                                  SelectionChanged="RecentSessionsFilter_Changed"
+                                  ToolTip="إظهار المرضى الذين أُضيفت لهم جلسات عمل خلال الفترة المحددة">
+                            <ComboBoxItem Content="كل المرضى" Tag="0"/>
+                            <ComboBoxItem Content="آخر أسبوع" Tag="7"/>
+                            <ComboBoxItem Content="آخر 10 أيام" Tag="10"/>
+                            <ComboBoxItem Content="عدد أيام…" Tag="custom"/>
+                        </ComboBox>
+                        <TextBox x:Name="CustomDaysBox" Grid.Column="2" Width="70" Height="40" Margin="8,0,0,0"
+                                 FontSize="14" Padding="6,2" VerticalContentAlignment="Center"
+                                 HorizontalContentAlignment="Center"
+                                 Text="30" MaxLength="4"
+                                 Visibility="Collapsed"
+                                 ToolTip="عدد الأيام"
+                                 TextChanged="RecentSessionsFilter_Changed"/>
+                    </Grid>
+
+                    <TextBlock DockPanel.Dock="Top" x:Name="PatientsListTitle" Text="👥 قائمة المرضى" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,8"/>
+                    <ListBox x:Name="PatientsList" ScrollViewer.VerticalScrollBarVisibility="Auto" FontSize="14" Background="White"
+                             SelectionChanged="PatientsList_SelectionChanged" 
+                             MouseDoubleClick="PatientsList_MouseDoubleClick">
+
+                        <!-- إضافة القائمة السياقية -->
+                        <ListBox.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="✏️ تعديل المريض" Click="ContextMenu_Edit_Click"/>
+                                <Separator/>
+                                <MenuItem Header="🗑️ حذف المريض" Click="ContextMenu_Delete_Click" 
+                                         Foreground="#DC2626" FontWeight="SemiBold"/>
+                            </ContextMenu>
+                        </ListBox.ContextMenu>
+
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        <ScrollViewer Grid.Column="1" Margin="16,0,0,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <StackPanel MinWidth="460">
+        <Border Background="#102A43" CornerRadius="12" Padding="20" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock Text="لوحة العيادة" Foreground="White" FontSize="26" FontWeight="SemiBold"/>
+                <WrapPanel Margin="0,14,0,14">
+                    <Button Content="إضافة مريض" Click="AddPatientButton_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,4"/>
+                    <Button Content="البحث عن مريض" Click="FocusPatientSearch_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,4"/>
+                    <Button Content="التقارير" Click="MenuItem_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,4"/>
+                </WrapPanel>
+                <UniformGrid Columns="2">
+                    <Border Background="#1E415D" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+                        <StackPanel>
+                            <TextBlock Text="زيارات اليوم المسجلة" Foreground="#C5E4F6" FontSize="14"/>
+                            <TextBlock x:Name="TodayVisitSummary" Foreground="White" FontSize="18" Margin="0,4"/>
+                            <ScrollViewer MaxHeight="68" VerticalScrollBarVisibility="Auto">
+                                <ItemsControl x:Name="TodayVisitNames" Foreground="White" FontSize="14"/>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="#1E415D" CornerRadius="8" Padding="12">
+                        <StackPanel>
+                            <TextBlock Text="أقرب تاريخ زيارة مستقبلي مسجل" Foreground="#C5E4F6" FontSize="14"/>
+                            <TextBlock x:Name="NextVisitSummary" Foreground="White" FontSize="18" Margin="0,4" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+            <StackPanel>
+                <!-- الأزرار بشكل أفقي -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                    <Button x:Name="AddPatientButton"
+                           Content="➕ إضافة مريض جديد"
+                           Style="{StaticResource PrimaryButton}"
+                           Width="200"
+                           Height="40"
+                           Margin="0,0,10,0"
+                           Click="AddPatientButton_Click"/>
+
+                    <Button x:Name="EditPatientButton"
+                           Content="✏️ تعديل بيانات المريض"
+                           Style="{StaticResource SecondaryButton}"
+                           Width="200"
+                           Height="40"
+                           Margin="0,0,0,0"
+                           Click="EditPatientButton_Click"
+                           IsEnabled="False"/>
+                </StackPanel>
+
+                <GroupBox Header="📋 المعلومات الشخصية" Background="White" BorderBrush="#E5E7EB" Margin="0,8" Padding="16">
+                    <Grid Margin="0,8,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="44"/>
+                            <RowDefinition Height="44"/>
+                            <RowDefinition Height="44"/>
+                            <RowDefinition Height="44"/>
+                            <RowDefinition Height="44"/>
+                            <RowDefinition Height="44"/>
+                            <RowDefinition Height="44"/>
+                            <RowDefinition Height="44"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="250"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="250"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="الاسم:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
+                        <TextBox x:Name="FnameBox" Grid.Row="0" Grid.Column="1" TextChanged="PatientFields_TextChanged"/>
+
+                        <TextBlock Text="اسم الاب:" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
+                        <TextBox x:Name="MidnameBox" Grid.Row="0" Grid.Column="3" TextChanged="PatientFields_TextChanged"/>
+
+                        <TextBlock Text="الكنية:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
+                        <TextBox x:Name="LastnameBox" Grid.Row="1" Grid.Column="1" TextChanged="PatientFields_TextChanged"/>
+
+                        <TextBlock Text="العمر:" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
+                        <TextBox x:Name="AgeBox" Grid.Row="1" Grid.Column="3" TextChanged="PatientFields_TextChanged"/>
+
+                        <TextBlock Text="الجنس:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
+                        <ComboBox x:Name="GenderCombo" Grid.Row="2" Grid.Column="1" Height="44" 
+                                 SelectionChanged="PatientFields_SelectionChanged"
+                                 FontSize="16" FontFamily="Tahoma" FlowDirection="RightToLeft">
+                            <ComboBoxItem Content="ذكر"/>
+                            <ComboBoxItem Content="أنثى"/>
+                        </ComboBox>
+
+                        <TextBlock Text="الجوال:" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
+                        <TextBox x:Name="MobileBox" Grid.Row="2" Grid.Column="3" TextChanged="PatientFields_TextChanged"/>
+
+                        <TextBlock Text="الهاتف:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
+                        <TextBox x:Name="LinephoneBox" Grid.Row="3" Grid.Column="1" TextChanged="PatientFields_TextChanged"/>
+
+                        <TextBlock Text="العنوان:" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
+                        <TextBox x:Name="AddressBox" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" TextChanged="PatientFields_TextChanged"/>
+
+                        <TextBlock Text="الحالة الصحية:" Grid.Row="5" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
+                        <TextBox x:Name="HealthBox" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="3" TextChanged="PatientFields_TextChanged"/>
+
+                        <TextBlock Text="تاريخ الزيارة:" Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
+                        <TextBox x:Name="VisitDateBox" Grid.Row="6" Grid.Column="1" TextChanged="PatientFields_TextChanged"/>
+
+                        <TextBlock Text="الزيارة القادمة:" Grid.Row="6" Grid.Column="2" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
+                        <TextBox x:Name="NextVisitBox" Grid.Row="6" Grid.Column="3" TextChanged="PatientFields_TextChanged"/>
+
+                        <TextBlock Text="رقم الدورة:" Grid.Row="7" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
+                        <TextBox x:Name="CycleEditBox" Grid.Row="7" Grid.Column="1" TextChanged="PatientFields_TextChanged" ToolTip="رقم الدورة الحالية للمريض"/>
+                    </Grid>
+                </GroupBox>
+
+                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                    <Button x:Name="SaveButton" 
+                           Content="💾 حفظ" 
+                           Style="{StaticResource SecondaryButton}"
+                           Height="40" 
+                           Width="120"
+                           Click="SaveButton_Click" 
+                           IsEnabled="False"/>
+                </StackPanel>
+
+                <GroupBox Header="💰 الدورات المحاسبية" Background="White" BorderBrush="#E5E7EB" Margin="0,16,0,0" Padding="16">
+                    <StackPanel Margin="0,8,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <TextBlock Text="الدورة:" VerticalAlignment="Center" FontWeight="Medium" FontSize="15" Margin="0,0,12,0"/>
+                            <ComboBox x:Name="CycleCombo" Width="150" Height="40" SelectionChanged="CycleCombo_SelectionChanged"/>
+                        </StackPanel>
+
+                        <Border Background="#ECFDF5" CornerRadius="6" Padding="16,12">
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Margin="0,0,24,0">
+                                    <TextBlock Text="المبلغ الكلي" FontWeight="SemiBold" FontSize="12" Foreground="#6B7280"/>
+                                    <TextBlock x:Name="TotalAmountText" FontSize="18" FontWeight="Bold" Foreground="#059669"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,24,0">
+                                    <TextBlock Text="المدفوع" FontWeight="SemiBold" FontSize="12" Foreground="#6B7280"/>
+                                    <TextBlock x:Name="PaidAmountText" FontSize="18" FontWeight="Bold" Foreground="#2563EB"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="الباقي" FontWeight="SemiBold" FontSize="12" Foreground="#6B7280"/>
+                                    <TextBlock x:Name="RemainingAmountText" FontSize="18" FontWeight="Bold" Foreground="#DC2626"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        <UniformGrid Columns="3" Margin="0,20,0,0">
+            <UniformGrid.Resources>
+                <Style TargetType="GroupBox">
+                    <Setter Property="Background" Value="White"/>
+                    <Setter Property="BorderBrush" Value="#D9E4EE"/>
+                    <Setter Property="Padding" Value="12"/>
+                    <Setter Property="Margin" Value="0,0,8,0"/>
+                </Style>
+                <DataTemplate x:Key="VisitRankingRow">
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Detail}" Foreground="#334E68" Margin="8,0,0,0"/>
+                    </Grid>
+                </DataTemplate>
+            </UniformGrid.Resources>
+            <GroupBox Header="أكثر المرضى زيارة">
+                <ItemsControl x:Name="FrequentVisitors" ItemTemplate="{StaticResource VisitRankingRow}"/>
+            </GroupBox>
+            <GroupBox Header="آخر المرضى زيارة">
+                <ItemsControl x:Name="RecentVisitors" ItemTemplate="{StaticResource VisitRankingRow}"/>
+            </GroupBox>
+            <GroupBox Header="الزيارات خلال آخر ٧ أيام">
+                <ItemsControl x:Name="WeeklyVisits">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="55"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="36"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Day}"/>
+                                <ProgressBar Grid.Column="1" Value="{Binding Count, Mode=OneWay}" Maximum="{Binding Maximum}"
+                                             Height="8" Foreground="#2563EB" AutomationProperties.Name="{Binding Day}"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Count}" TextAlignment="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </GroupBox>
+        </UniformGrid>
+        </StackPanel>
+        </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

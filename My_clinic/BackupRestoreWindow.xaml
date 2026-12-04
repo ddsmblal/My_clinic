@@ -1,0 +1,216 @@
+﻿<Window Icon="/Clinic.ico" x:Class="My_clinic.BackupRestoreWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="النسخ الاحتياطي واستعادة قاعدة البيانات" 
+        Height="700" Width="650"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        FlowDirection="RightToLeft">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#2196F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1976D2"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#CCCCCC"/>
+                    <Setter Property="Foreground" Value="#666666"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- العنوان الرئيسي -->
+            <TextBlock Grid.Row="0" 
+                       Text="إدارة النسخ الاحتياطية لقاعدة البيانات"
+                       FontSize="20" 
+                       FontWeight="Bold" 
+                       HorizontalAlignment="Center" 
+                       Margin="0,0,0,20"
+                       Foreground="#2196F3"/>
+
+            <!-- قسم النسخ الاحتياطي -->
+            <GroupBox Grid.Row="1" Header="إنشاء نسخة احتياطية" Margin="0,0,0,15" FontSize="16" FontWeight="Bold">
+                <StackPanel Margin="15">
+                    <Label Content="اختر مجلد حفظ النسخة الاحتياطية:"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="txtBackupPath" 
+                                 Grid.Column="0" 
+                                 IsReadOnly="True"
+                                 Background="#F5F5F5"/>
+                        <Button x:Name="btnBrowseBackup" 
+                                Grid.Column="1" 
+                                Content="تصفح..." 
+                                Width="80"
+                                Click="BtnBrowseBackup_Click"/>
+                    </Grid>
+
+                    <Label Content="اسم ملف النسخة الاحتياطية:"/>
+                    <TextBox x:Name="txtBackupFileName" 
+                             Text="clinic_backup"/>
+
+                    <Button x:Name="btnCreateBackup" 
+                            Content="إنشاء نسخة احتياطية" 
+                            HorizontalAlignment="Center"
+                            Width="200"
+                            Click="BtnCreateBackup_Click"/>
+
+                    <Button x:Name="btnForceClose" 
+                            Content="إغلاق الاتصالات بقوة ثم النسخ" 
+                            HorizontalAlignment="Center"
+                            Width="280"
+                            Background="#FF5722"
+                            Margin="5,10,5,5"
+                            Click="BtnForceClose_Click"/>
+
+                    <Button x:Name="btnExternalBackup" 
+                            Content="نسخ خارجي (إذا فشلت الطرق الأخرى)" 
+                            HorizontalAlignment="Center"
+                            Width="300"
+                            Background="#9C27B0"
+                            Margin="5,5,5,5"
+                            Click="BtnExternalBackup_Click"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- قسم الاستعادة - هذا هو الجزء المفقود! -->
+            <GroupBox Grid.Row="2" Header="استعادة قاعدة البيانات" Margin="0,0,0,15" FontSize="16" FontWeight="Bold">
+                <StackPanel Margin="15">
+                    <Label Content="اختر ملف النسخة الاحتياطية للاستعادة:"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="txtRestorePath" 
+                                 Grid.Column="0" 
+                                 IsReadOnly="True"
+                                 Background="#F5F5F5"
+                                 ToolTip="مسار ملف النسخة الاحتياطية (.mdf)"/>
+                        <Button x:Name="btnBrowseRestore" 
+                                Grid.Column="1" 
+                                Content="تصفح..." 
+                                Width="80"
+                                Click="BtnBrowseRestore_Click"
+                                ToolTip="اختر ملف النسخة الاحتياطية"/>
+                        <Button x:Name="btnPreviewBackup" 
+                                Grid.Column="2" 
+                                Content="معاينة" 
+                                Width="80"
+                                Background="#4CAF50"
+                                Click="BtnPreviewBackup_Click"
+                                ToolTip="عرض معلومات النسخة الاحتياطية"/>
+                    </Grid>
+
+                    <TextBlock Text="⚠️ تحذير مهم: ستقوم هذه العملية بحذف جميع البيانات الحالية واستبدالها بالنسخة الاحتياطية المحددة!"
+                              Foreground="Red"
+                              FontWeight="Bold"
+                              TextWrapping="Wrap"
+                              Background="#FFF3E0"
+                              Padding="10"
+                              Margin="5,15,5,5"/>
+
+                    <CheckBox x:Name="chkConfirmRestore" 
+                              Content="✅ أؤكد أنني أريد استعادة النسخة الاحتياطية وحذف جميع البيانات الحالية"
+                              Foreground="Red"
+                              FontWeight="Bold"
+                              FontSize="14"
+                              Margin="5,10"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                        <Button x:Name="btnRestoreDatabase" 
+                                Content="🔄 استعادة قاعدة البيانات" 
+                                Width="200"
+                                Background="#F44336"
+                                Margin="5"
+                                Click="BtnRestoreDatabase_Click"
+                                ToolTip="استعادة قاعدة البيانات بالطريقة العادية"/>
+
+                        <Button x:Name="btnForceRestore" 
+                                Content="⚡ استعادة قسرية" 
+                                Width="150"
+                                Background="#D32F2F"
+                                Margin="5"
+                                Click="BtnForceRestore_Click"
+                                ToolTip="استعادة قسرية إذا فشلت الطريقة العادية"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- شريط التقدم ومنطقة الرسائل -->
+            <StackPanel Grid.Row="3">
+                <ProgressBar x:Name="progressBar" 
+                             Height="20" 
+                             Margin="5"
+                             Visibility="Collapsed"/>
+
+                <TextBlock x:Name="txtStatus" 
+                           FontSize="12"
+                           HorizontalAlignment="Center"
+                           Margin="5"
+                           Foreground="Green"
+                           TextWrapping="Wrap"/>
+
+                <Grid Margin="0,15,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="btnTroubleshoot" 
+                            Grid.Column="0"
+                            Content="🔧 استكشاف الأخطاء" 
+                            Width="150"
+                            Background="#FF5722"
+                            HorizontalAlignment="Left"
+                            Click="BtnTroubleshoot_Click"/>
+
+                    <Button x:Name="btnClose" 
+                            Grid.Column="2"
+                            Content="إغلاق" 
+                            Width="100"
+                            Background="#757575"
+                            Click="BtnClose_Click"/>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Window>

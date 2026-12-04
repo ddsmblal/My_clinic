@@ -1,0 +1,34 @@
+<Window Icon="/Clinic.ico" x:Class="My_clinic.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="حول" Width="560" Height="495" MinWidth="380" MinHeight="300"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        FlowDirection="RightToLeft" Background="#F8FAFC" FontFamily="Tahoma">
+    <DockPanel Margin="24">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+            <TextBlock Text="برنامج إدارة عيادة الأسنان" FontSize="24" FontWeight="Bold" Foreground="#102A43" TextWrapping="Wrap"/>
+            <TextBlock Text="ميزات البرنامج" FontSize="16" Foreground="#486581" Margin="0,8,0,0"/>
+        </StackPanel>
+        <Button DockPanel.Dock="Bottom" Content="إغلاق" IsCancel="True"
+                HorizontalAlignment="Left" Padding="24,8" Margin="0,16,0,0"/>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <StackPanel.Resources>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="Foreground" Value="#243B53"/>
+                        <Setter Property="TextWrapping" Value="Wrap"/>
+                        <Setter Property="Margin" Value="0,0,0,10"/>
+                    </Style>
+                </StackPanel.Resources>
+                <TextBlock Text="• تسجيل بيانات المرضى وتعديلها والبحث بالاسم أو تصفية القائمة حسب الجلسات الحديثة."/>
+                <TextBlock Text="• متابعة العلاجات والجلسات في ملفات المرضى."/>
+                <TextBlock Text="• إدارة صور الأشعة والصور الفوتوغرافية للمرضى."/>
+                <TextBlock Text="• متابعة تكاليف المعالجات والمدفوعات والأرصدة وعرض كشوف الحساب."/>
+                <TextBlock Text="• عرض تقارير مالية وعلاجية وإحصائيات المرضى مع رسوم بيانية."/>
+                <TextBlock Text="• متابعة نشاط الزيارات على الصفحة الرئيسية، بما في ذلك أحدث الزيارات والأكثر تكراراً."/>
+                <TextBlock Text="• إنشاء نسخ احتياطية واستعادة البيانات."/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

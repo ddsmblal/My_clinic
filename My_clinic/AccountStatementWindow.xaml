@@ -1,0 +1,48 @@
+<Window Icon="/Clinic.ico" x:Class="My_clinic.AccountStatementWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="كشف حساب مريض"
+        Height="780" Width="950"
+        WindowStartupLocation="CenterOwner"
+        FlowDirection="RightToLeft"
+        Background="#F3F4F6"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType">
+    <DockPanel>
+        <!-- شريط التحكم (لا يُطبع) -->
+        <Border DockPanel.Dock="Top" Background="White" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Padding="14,10">
+            <WrapPanel VerticalAlignment="Center">
+                <TextBlock Text="الدورة:" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox x:Name="CycleFilterCombo" Width="150" Height="34" FontSize="14"
+                          VerticalContentAlignment="Center" Padding="8,2"
+                          SelectionChanged="Options_Changed"/>
+
+                <CheckBox x:Name="FinishedOnlyCheck" Content="المعالجات المنجزة فقط"
+                          FontSize="14" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="20,0,0,0"
+                          ToolTip="الأسنان التي عليها end stage فقط"
+                          Checked="Options_Changed" Unchecked="Options_Changed"/>
+
+                <CheckBox x:Name="ShowPaymentsCheck" Content="إظهار الدفعات" IsChecked="True"
+                          FontSize="14" VerticalAlignment="Center" VerticalContentAlignment="Center" Margin="20,0,0,0"
+                          Checked="Options_Changed" Unchecked="Options_Changed"/>
+
+                <Button Content="💾 حفظ PDF" Click="SavePdf_Click"
+                        ToolTip="حفظ الكشف كملف PDF باسم المريض مباشرة"
+                        Height="36" MinWidth="110" Margin="30,0,0,0" Padding="12,0"
+                        FontSize="14" FontWeight="Bold" Foreground="White" Background="#15803D" BorderThickness="0"/>
+                <Button Content="🖨️ طباعة" Click="Print_Click"
+                        Height="36" MinWidth="110" Margin="8,0,0,0" Padding="12,0"
+                        FontSize="14" FontWeight="Bold" Foreground="White" Background="#2563EB" BorderThickness="0"/>
+                <Button Content="إغلاق" IsCancel="True"
+                        Height="36" MinWidth="80" Margin="8,0,0,0" Padding="12,0" FontSize="14"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- المستند القابل للطباعة -->
+        <FlowDocumentScrollViewer x:Name="Viewer"
+                                  Background="#E5E7EB"
+                                  Padding="0,12"
+                                  VerticalScrollBarVisibility="Auto"
+                                  IsToolBarVisible="False"/>
+    </DockPanel>
+</Window>

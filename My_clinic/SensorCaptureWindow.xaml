@@ -1,0 +1,70 @@
+<Window Icon="/Clinic.ico" x:Class="My_clinic.SensorCaptureWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="التقاط صورة من السنسور"
+        Width="480"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        FlowDirection="RightToLeft"
+        ShowInTaskbar="False"
+        Topmost="True"
+        Background="#F5F7FA"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType">
+    <StackPanel Margin="24">
+        <TextBlock Text="📸" FontSize="54" HorizontalAlignment="Center"/>
+        <TextBlock x:Name="TitleText"
+                   Text="بانتظار صورة السنسور..."
+                   FontSize="20" FontWeight="Bold" Foreground="#1565C0"
+                   HorizontalAlignment="Center" Margin="0,6,0,4"/>
+        <TextBlock x:Name="ToothText"
+                   FontSize="15" FontWeight="Bold" Foreground="#2E7D32"
+                   HorizontalAlignment="Center" Margin="0,0,0,10"/>
+        <TextBlock x:Name="StatusText"
+                   Text="التقط الصورة الآن ببرنامج السنسور، وستُضاف تلقائياً إلى ملف المريض."
+                   FontSize="13" Foreground="#455A64" TextWrapping="Wrap" TextAlignment="Center"
+                   HorizontalAlignment="Center" Margin="0,0,0,12"/>
+        <ProgressBar x:Name="Progress" Height="8" IsIndeterminate="True" Margin="0,0,0,14"/>
+
+        <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="8" Padding="10,6" Margin="0,0,0,16">
+            <DockPanel>
+                <Button DockPanel.Dock="Left" Content="تغيير..." Click="ChangeFolder_Click"
+                        Padding="10,2" Margin="8,0,0,0" ToolTip="اختيار المجلد الذي يحفظ فيه برنامج السنسور الصور"/>
+                <TextBlock Text="مجلد السنسور: " Foreground="Gray" VerticalAlignment="Center"/>
+                <TextBlock x:Name="FolderText" FontWeight="Bold" VerticalAlignment="Center"
+                           FlowDirection="LeftToRight" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+
+        <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="8" Padding="10,6" Margin="0,-8,0,16">
+            <DockPanel>
+                <ComboBox x:Name="FormatCombo" DockPanel.Dock="Left" Width="230" Margin="8,0,0,0"
+                          DisplayMemberPath="Label" SelectionChanged="FormatCombo_SelectionChanged"
+                          ToolTip="نوع الملف الذي يحفظه برنامج السنسور. التلقائي يقبل كل الأنواع ويفضّل .iosb على المصغرات"/>
+                <TextBlock Text="نوع الملف المنتظر: " Foreground="Gray" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="8" Padding="10,6" Margin="0,-8,0,16">
+            <DockPanel>
+                <Button DockPanel.Dock="Left" Content="تغيير..." Click="ChangeSmoothing_Click"
+                        Padding="10,2" Margin="8,0,0,0" ToolTip="مقارنة درجات النعومة على الصورة القادمة واختيار درجة جديدة"/>
+                <TextBlock Text="درجة النعومة: " Foreground="Gray" VerticalAlignment="Center"/>
+                <TextBlock x:Name="SmoothingText" FontWeight="Bold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+
+        <Border Background="White" BorderBrush="#E0E0E0" BorderThickness="1" CornerRadius="8" Padding="10,6" Margin="0,-8,0,16">
+            <DockPanel>
+                <Button x:Name="OrientationButton" DockPanel.Dock="Left" Content="تغيير..." Click="ChangeOrientation_Click"
+                        Padding="10,2" Margin="8,0,0,0" ToolTip="إعادة ضبط تدوير/عكس الصورة لهذا الموقع من الفم مع الصورة القادمة"/>
+                <TextBlock Text="اتجاه الصورة: " Foreground="Gray" VerticalAlignment="Center"/>
+                <TextBlock x:Name="OrientationText" FontWeight="Bold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+
+        <Button x:Name="CancelButton" Content="إلغاء" IsCancel="True" Click="Cancel_Click"
+                Width="120" Height="38" FontSize="14" HorizontalAlignment="Center"/>
+    </StackPanel>
+</Window>

@@ -1,0 +1,113 @@
+<Window Icon="/Clinic.ico" x:Class="My_clinic.XrayViewerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="عارض صور الأشعة"
+        Width="1100" Height="780"
+        WindowStartupLocation="CenterOwner"
+        WindowState="Maximized"
+        FlowDirection="RightToLeft"
+        Background="#111418"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType">
+    <Window.Resources>
+        <Style x:Key="ToolBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#2A3038"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="MinWidth" Value="38"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Margin" Value="3,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="ToolLabel">
+            <Setter Property="Foreground" Value="#B0BEC5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="10,0,4,0"/>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- شريط الأدوات -->
+        <Border DockPanel.Dock="Top" Background="#1C2127" Padding="8">
+            <WrapPanel>
+                <Button Style="{StaticResource ToolBtn}" Content="▶ السابقة" Click="Prev_Click" ToolTip="الصورة السابقة (←)"/>
+                <Button Style="{StaticResource ToolBtn}" Content="التالية ◀" Click="Next_Click" ToolTip="الصورة التالية (→)"/>
+                <Rectangle Width="1" Height="26" Fill="#3A424C" Margin="8,0"/>
+                <Button Style="{StaticResource ToolBtn}" Content="🔍+" Click="ZoomIn_Click" ToolTip="تكبير (عجلة الفأرة)"/>
+                <Button Style="{StaticResource ToolBtn}" Content="🔍−" Click="ZoomOut_Click" ToolTip="تصغير (عجلة الفأرة)"/>
+                <Button Style="{StaticResource ToolBtn}" Content="⛶ ملاءمة" Click="Fit_Click" ToolTip="ملاءمة الصورة للنافذة"/>
+                <Button Style="{StaticResource ToolBtn}" Content="⟳ تدوير" Click="Rotate_Click" ToolTip="تدوير 90°"/>
+                <Button Style="{StaticResource ToolBtn}" Content="⇆ قلب أفقي" Click="FlipH_Click" ToolTip="قلب الصورة أفقياً (مرآة)"/>
+                <Button Style="{StaticResource ToolBtn}" Content="◐ عكس الألوان" Click="Invert_Click" ToolTip="عكس الألوان (Negative)"/>
+                <TextBlock Style="{StaticResource ToolLabel}" Text="☀ السطوع"/>
+                <Slider x:Name="BrightnessSlider" Width="120" Minimum="-100" Maximum="100" Value="0" VerticalAlignment="Center"
+                        ValueChanged="Adjust_Changed" FlowDirection="LeftToRight"/>
+                <TextBlock Style="{StaticResource ToolLabel}" Text="◑ التباين"/>
+                <Slider x:Name="ContrastSlider" Width="120" Minimum="-100" Maximum="100" Value="0" VerticalAlignment="Center"
+                        ValueChanged="Adjust_Changed" FlowDirection="LeftToRight"/>
+                <TextBlock Style="{StaticResource ToolLabel}" Text="≈ النعومة"/>
+                <Slider x:Name="SmoothSlider" Width="120" Minimum="0" Maximum="5" Value="0" TickFrequency="1"
+                        IsSnapToTickEnabled="True" TickPlacement="BottomRight" VerticalAlignment="Center"
+                        ValueChanged="Smooth_Changed" FlowDirection="LeftToRight"
+                        ToolTip="إزالة حبيبات الصورة مع الحفاظ على الحواف: 0 بدون … 5 قصوى (إضافة إلى نعومة الصورة المحفوظة)"/>
+                <Button Style="{StaticResource ToolBtn}" Content="↺ إعادة ضبط" Click="Reset_Click" ToolTip="إلغاء التكبير والتدوير والسطوع والتباين"/>
+                <Rectangle Width="1" Height="26" Fill="#3A424C" Margin="8,0"/>
+                <Button Style="{StaticResource ToolBtn}" Content="📂 فتح بالبرنامج الافتراضي" Click="OpenExternal_Click"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- معلومات الصورة -->
+        <Border DockPanel.Dock="Top" Background="#161A1F" Padding="12,6">
+            <TextBlock x:Name="InfoText" Foreground="#E0E0E0" FontSize="14"/>
+        </Border>
+
+        <!-- شريط الصور المصغرة -->
+        <ListBox x:Name="ThumbsList" DockPanel.Dock="Bottom" Height="110"
+                 Background="#1C2127" BorderThickness="0"
+                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                 ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                 SelectionChanged="ThumbsList_SelectionChanged">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <VirtualizingStackPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Width="96" Margin="2">
+                        <Border Height="70" Background="Black" CornerRadius="4">
+                            <Image Source="{Binding Thumb}" Stretch="Uniform"/>
+                        </Border>
+                        <TextBlock Text="{Binding Caption}" Foreground="#CFD8DC" FontSize="11"
+                                   TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- منطقة العرض: تكبير بالعجلة وسحب بالفأرة -->
+        <Border x:Name="Viewport" Background="Black" ClipToBounds="True" FlowDirection="LeftToRight"
+                MouseWheel="Viewport_MouseWheel"
+                MouseLeftButtonDown="Viewport_MouseLeftButtonDown"
+                MouseLeftButtonUp="Viewport_MouseLeftButtonUp"
+                MouseMove="Viewport_MouseMove"
+                Cursor="SizeAll">
+            <Grid>
+                <Image x:Name="MainImage" Stretch="Uniform" RenderTransformOrigin="0.5,0.5"
+                       RenderOptions.BitmapScalingMode="HighQuality">
+                    <Image.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform x:Name="ImgScale"/>
+                            <RotateTransform x:Name="ImgRotate"/>
+                            <TranslateTransform x:Name="ImgTranslate"/>
+                        </TransformGroup>
+                    </Image.RenderTransform>
+                </Image>
+                <TextBlock x:Name="NoImageText" Foreground="#90A4AE" FontSize="16" HorizontalAlignment="Center"
+                           VerticalAlignment="Center" TextAlignment="Center" Visibility="Collapsed"/>
+            </Grid>
+        </Border>
+    </DockPanel>
+</Window>

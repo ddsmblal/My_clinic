@@ -1,0 +1,14 @@
+﻿<Application x:Class="My_clinic.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:My_clinic"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="Cycle1Brush" Color="#FFE9FFD7"/>
+        <SolidColorBrush x:Key="Cycle2Brush" Color="#FFD7E6FF"/>
+        <SolidColorBrush x:Key="Cycle3Brush" Color="#FFFFF6D7"/>
+        <!-- أضف المزيد هنا -->
+        
+    </Application.Resources>
+    
+</Application>

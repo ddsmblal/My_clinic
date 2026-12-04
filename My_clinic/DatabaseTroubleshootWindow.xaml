@@ -1,0 +1,112 @@
+﻿<Window Icon="/Clinic.ico" x:Class="My_clinic.DatabaseTroubleshootWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="استكشاف أخطاء قاعدة البيانات وإصلاحها" 
+        Height="600" Width="700"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        FlowDirection="RightToLeft">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#2196F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#1976D2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Background" Value="#F9F9F9"/>
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- العنوان -->
+        <TextBlock Grid.Row="0" 
+                   Text="أدوات استكشاف الأخطاء وإصلاح قاعدة البيانات"
+                   FontSize="18" 
+                   FontWeight="Bold" 
+                   HorizontalAlignment="Center" 
+                   Margin="0,0,0,15"
+                   Foreground="#2196F3"/>
+
+        <!-- أزرار الأدوات -->
+        <WrapPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,15">
+            <Button x:Name="btnCheckConnection" Content="فحص الاتصال" Click="BtnCheckConnection_Click"/>
+            <Button x:Name="btnForceCloseConnections" Content="إغلاق الاتصالات بقوة" Background="#FF9800" Click="BtnForceCloseConnections_Click"/>
+            <Button x:Name="btnFindBlockingProcesses" Content="العثور على العمليات المانعة" Click="BtnFindBlockingProcesses_Click"/>
+            <Button x:Name="btnRepairDatabase" Content="إصلاح قاعدة البيانات" Background="#4CAF50" Click="BtnRepairDatabase_Click"/>
+            <Button x:Name="btnRestartServices" Content="إعادة تشغيل الخدمات" Background="#9C27B0" Click="BtnRestartServices_Click"/>
+            <Button x:Name="btnClearLog" Content="مسح السجل" Background="#607D8B" Click="BtnClearLog_Click"/>
+        </WrapPanel>
+
+        <!-- منطقة السجل -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <TextBox x:Name="txtLog" 
+                     AcceptsReturn="True" 
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"
+                     FontFamily="Consolas"
+                     FontSize="11"
+                     Background="Black"
+                     Foreground="Lime"
+                     IsReadOnly="True"/>
+        </ScrollViewer>
+
+        <!-- الحالة والأزرار السفلية -->
+        <Grid Grid.Row="3" Margin="0,15,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="txtStatus" 
+                       Grid.Column="0"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"/>
+
+            <Button x:Name="btnSaveLog" 
+                    Grid.Column="1"
+                    Content="حفظ السجل" 
+                    Width="100"
+                    Background="#795548"
+                    Click="BtnSaveLog_Click"/>
+
+            <Button x:Name="btnClose" 
+                    Grid.Column="2"
+                    Content="إغلاق" 
+                    Width="80"
+                    Background="#757575"
+                    Click="BtnClose_Click"/>
+        </Grid>
+    </Grid>
+</Window>

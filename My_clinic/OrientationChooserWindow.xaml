@@ -1,0 +1,58 @@
+<Window Icon="/Clinic.ico" x:Class="My_clinic.OrientationChooserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="اتجاه الصورة"
+        Width="900" Height="820"
+        WindowStartupLocation="CenterOwner"
+        FlowDirection="RightToLeft"
+        ShowInTaskbar="False"
+        Topmost="True"
+        Background="#1C2127"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType">
+    <Window.Resources>
+        <Style x:Key="OBtn" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#37474F"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Margin" Value="4,0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <TextBlock Text="اضبط اتجاه الصورة لهذا الموقع من الفم" FontSize="22" FontWeight="Bold" Foreground="White"/>
+            <TextBlock x:Name="LocationText" FontSize="16" FontWeight="Bold" Foreground="#81C784" Margin="0,4,0,0"/>
+            <TextBlock x:Name="HintText" FontSize="14" Foreground="#B0BEC5" TextWrapping="Wrap" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <WrapPanel HorizontalAlignment="Center" Margin="0,0,0,12">
+                <Button Style="{StaticResource OBtn}" Content="⟲ تدوير لليسار" Click="RotateLeft_Click"/>
+                <Button Style="{StaticResource OBtn}" Content="⟳ تدوير لليمين" Click="RotateRight_Click"/>
+                <Button Style="{StaticResource OBtn}" Content="⇆ عكس أفقي" Click="MirrorH_Click"/>
+                <Button Style="{StaticResource OBtn}" Content="⇅ عكس عمودي" Click="MirrorV_Click"/>
+                <Button Style="{StaticResource OBtn}" Content="↺ الأصل" Click="Reset_Click" Background="#546E7A"/>
+            </WrapPanel>
+            <Button Content="💾 حفظ هذا الاتجاه لهذا الموقع واستخدامه"
+                    Click="Save_Click" IsDefault="True"
+                    Height="46" Padding="20,0" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center"
+                    Foreground="White" Background="#2E7D32" BorderThickness="0"/>
+        </StackPanel>
+
+        <Border Background="Black" CornerRadius="8" Padding="6">
+            <Grid>
+                <Image x:Name="PreviewImage" Stretch="Uniform" FlowDirection="LeftToRight"
+                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                <!-- دليل: أين يجب أن يكون التاج -->
+                <TextBlock x:Name="CrownGuideTop" Text="⬆ التيجان" Foreground="#FFD54F" FontSize="16" FontWeight="Bold"
+                           HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,4,0,0" Visibility="Collapsed"/>
+                <TextBlock x:Name="CrownGuideBottom" Text="⬇ التيجان" Foreground="#FFD54F" FontSize="16" FontWeight="Bold"
+                           HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,4" Visibility="Collapsed"/>
+            </Grid>
+        </Border>
+    </DockPanel>
+</Window>

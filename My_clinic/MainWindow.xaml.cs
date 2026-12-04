@@ -1,0 +1,1512 @@
+﻿using Microsoft.Extensions.DependencyInjection;
+using My_clinic.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+
+namespace My_clinic
+{
+    public partial class MainWindow : Window
+    {
+        private List<Info> allPatients = new List<Info>();
+        private Info? selectedPatient;
+        private List<CurrentTreat> currentTreats = new List<CurrentTreat>();
+        private List<Treatment> treatments = new List<Treatment>();
+        private bool isEditMode = false;
+        private System.Windows.Threading.DispatcherTimer? nameCheckTimer; // مؤقت للتحقق من الأسماء
+
+        public MainWindow()
+        {
+
+            InitializeComponent();
+
+            // ضبط حالة ReadOnly للحقول في البداية مع التأكد من ظهور النص
+            SetAllFieldsReadOnlyWithVisibleText();
+
+            // التأكد من حالة الأزرار الأولية
+            try
+            {
+                if (SaveButton != null)
+                    SaveButton.IsEnabled = false;
+            }
+            catch { }
+
+            LoadPatients();
+            Activated += (_, _) =>
+            {
+                RefreshVisitDashboard();
+                RefreshVisitActivity();
+            };
+
+            SearchBox.TextChanged += (s, e) => UpdateFilter();
+            FirstNameOnlyCheck.Checked += (s, e) => HandleCheck(FirstNameOnlyCheck);
+            FullNameStartsWithCheck.Checked += (s, e) => HandleCheck(FullNameStartsWithCheck);
+            ContainsAnywhereCheck.Checked += (s, e) => HandleCheck(ContainsAnywhereCheck);
+
+            // إضافة مراقبة تغيير الأسماء للتحقق الفوري
+            FnameBox.TextChanged += NameFields_TextChanged;
+            MidnameBox.TextChanged += NameFields_TextChanged;
+            LastnameBox.TextChanged += NameFields_TextChanged;
+        }
+
+        // دالة جديدة لضبط جميع الحقول كـ ReadOnly مع ضمان ظهور النص
+        private void SetAllFieldsReadOnlyWithVisibleText()
+        {
+            // تعيين ReadOnly
+            FnameBox.IsReadOnly = true;
+            MidnameBox.IsReadOnly = true;
+            LastnameBox.IsReadOnly = true;
+            AgeBox.IsReadOnly = true;
+            GenderCombo.IsEnabled = false; // تعطيل ComboBox بدلاً من ReadOnly
+            MobileBox.IsReadOnly = true;
+            LinephoneBox.IsReadOnly = true;
+            AddressBox.IsReadOnly = true;
+            HealthBox.IsReadOnly = true;
+            VisitDateBox.IsReadOnly = true;
+            NextVisitBox.IsReadOnly = true;
+            CycleEditBox.IsReadOnly = true;
+
+            // ضمان ظهور النص بلون واضح
+            SetTextVisibility();
+        }
+
+        private void SetTextVisibility()
+        {
+            // ضبط لون النص لضمان الوضوح
+            var blackBrush = new SolidColorBrush(Color.FromRgb(17, 24, 39));
+
+            FnameBox.Foreground = blackBrush;
+            MidnameBox.Foreground = blackBrush;
+            LastnameBox.Foreground = blackBrush;
+            AgeBox.Foreground = blackBrush;
+            GenderCombo.Foreground = blackBrush; // تحديث لـ ComboBox
+            MobileBox.Foreground = blackBrush;
+            LinephoneBox.Foreground = blackBrush;
+            AddressBox.Foreground = blackBrush;
+            HealthBox.Foreground = blackBrush;
+            VisitDateBox.Foreground = blackBrush;
+            NextVisitBox.Foreground = blackBrush;
+            CycleEditBox.Foreground = blackBrush;
+        }
+
+        #region Theme Management - إدارة الثيمات
+
+        private void MedicalBlueTheme_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                ApplyMedicalBlueTheme();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"خطأ في تطبيق الثيم: {ex.Message}");
+            }
+        }
+
+        private void MedicalGreenTheme_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                ApplyMedicalGreenTheme();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"خطأ في تطبيق الثيم: {ex.Message}");
+            }
+        }
+
+        private void DarkTheme_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                ApplyDarkTheme();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"خطأ في تطبيق الثيم: {ex.Message}");
+            }
+        }
+
+        private void LightTheme_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                ApplyLightTheme();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"خطأ في تطبيق الثيم: {ex.Message}");
+            }
+        }
+
+        private void ApplyMedicalBlueTheme()
+        {
+            this.Background = new SolidColorBrush(Color.FromRgb(248, 250, 251));
+            ChangeTextBoxColors("#FFFFFF", "#E5E7EB", "#2563EB", "#111827");
+            ChangeUIColors("#FFFFFF", "#E5E7EB", "#2563EB", "#EFF6FF", "#ECFDF5");
+            FixButtonColors("#2563EB", "#059669");
+            ChangeFinancialSectionColors("#EFF6FF", "#6B7280", "#059669", "#2563EB", "#DC2626");
+            SetTextVisibility(); // ضمان ظهور النص بعد تغيير الثيم
+            MessageBox.Show("تم تطبيق الثيم الأزرق الطبي!", "نجح", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void ApplyMedicalGreenTheme()
+        {
+            this.Background = new SolidColorBrush(Color.FromRgb(240, 253, 244));
+            ChangeTextBoxColors("#FFFFFF", "#D1FAE5", "#059669", "#111827");
+            ChangeUIColors("#FFFFFF", "#D1FAE5", "#059669", "#ECFDF5", "#EFF6FF");
+            FixButtonColors("#059669", "#2563EB");
+            ChangeFinancialSectionColors("#ECFDF5", "#6B7280", "#059669", "#10B981", "#DC2626");
+            SetTextVisibility(); // ضمان ظهور النص بعد تغيير الثيم
+            MessageBox.Show("تم تطبيق الثيم الأخضر الطبي!", "نجح", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void ApplyDarkTheme()
+        {
+            this.Background = new SolidColorBrush(Color.FromRgb(17, 24, 39));
+            ChangeTextBoxColors("#1F2937", "#374151", "#3B82F6", "#F9FAFB");
+            ChangeUIColors("#1F2937", "#374151", "#3B82F6", "#1F2937", "#374151");
+            FixButtonColors("#3B82F6", "#10B981");
+            ChangeFinancialSectionColors("#374151", "#D1D5DB", "#10B981", "#3B82F6", "#EF4444");
+            SetTextVisibility(); // ضمان ظهور النص بعد تغيير الثيم
+            MessageBox.Show("تم تطبيق الثيم المظلم!", "نجح", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void ApplyLightTheme()
+        {
+            this.Background = new SolidColorBrush(Colors.White);
+            ChangeTextBoxColors("#FFFFFF", "#D1D5DB", "#4F46E5", "#111827");
+            ChangeUIColors("#FFFFFF", "#D1D5DB", "#4F46E5", "#F5F3FF", "#F0FDF4");
+            FixButtonColors("#4F46E5", "#059669");
+            ChangeFinancialSectionColors("#F5F3FF", "#6B7280", "#059669", "#4F46E5", "#DC2626");
+            SetTextVisibility(); // ضمان ظهور النص بعد تغيير الثيم
+            MessageBox.Show("تم تطبيق الثيم الفاتح الكلاسيكي!", "نجح", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void ChangeFinancialSectionColors(string backgroundColor, string textColor, string totalColor, string paidColor, string remainingColor)
+        {
+            try
+            {
+                var borders = FindVisualChildren<Border>(this);
+                foreach (var border in borders)
+                {
+                    if (border != null && border.Background != null)
+                    {
+                        var brush = border.Background as SolidColorBrush;
+                        if (brush != null &&
+                            (brush.Color.ToString() == "#FFECFDF5" ||
+                             brush.Color.ToString() == "#FFEFF6FF" ||
+                             brush.Color.ToString() == "#FF374151" ||
+                             brush.Color.ToString() == "#FFF5F3FF"))
+                        {
+                            border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(backgroundColor));
+                        }
+                    }
+                }
+
+                if (TotalAmountText != null)
+                {
+                    TotalAmountText.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(totalColor));
+                }
+
+                if (PaidAmountText != null)
+                {
+                    PaidAmountText.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(paidColor));
+                }
+
+                if (RemainingAmountText != null)
+                {
+                    RemainingAmountText.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(remainingColor));
+                }
+
+                var textBlocks = FindVisualChildren<TextBlock>(this);
+                foreach (var textBlock in textBlocks)
+                {
+                    if (textBlock != null && textBlock.FontSize == 12 && textBlock.FontWeight == FontWeights.SemiBold)
+                    {
+                        if (textBlock.Text == "المبلغ الكلي" || textBlock.Text == "المدفوع" || textBlock.Text == "الباقي")
+                        {
+                            textBlock.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(textColor));
+                        }
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"خطأ في تغيير ألوان قسم المبالغ: {ex.Message}");
+            }
+        }
+
+        private void FixButtonColors(string primaryColor, string secondaryColor)
+        {
+            try
+            {
+                if (AddPatientButton != null)
+                {
+                    AddPatientButton.Content = new TextBlock
+                    {
+                        Text = "➕ إضافة مريض جديد",
+                        Foreground = new SolidColorBrush(Colors.White),
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        VerticalAlignment = VerticalAlignment.Center,
+                        FontSize = 14,
+                        FontWeight = FontWeights.SemiBold
+                    };
+                    AddPatientButton.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(primaryColor));
+                    AddPatientButton.BorderThickness = new Thickness(0);
+                }
+
+                if (SaveButton != null)
+                {
+                    SaveButton.Content = new TextBlock
+                    {
+                        Text = "💾 حفظ",
+                        Foreground = new SolidColorBrush(Colors.White),
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        VerticalAlignment = VerticalAlignment.Center,
+                        FontSize = 14,
+                        FontWeight = FontWeights.SemiBold
+                    };
+                    SaveButton.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(secondaryColor));
+                    SaveButton.BorderThickness = new Thickness(0);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"خطأ في إصلاح الأزرار: {ex.Message}");
+            }
+        }
+
+        private void ChangeTextBoxColors(string background, string borderColor, string focus, string textColor = "#111827")
+        {
+            try
+            {
+                var textBoxes = FindVisualChildren<TextBox>(this);
+
+                foreach (var textBox in textBoxes)
+                {
+                    if (textBox != null)
+                    {
+                        textBox.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(background));
+                        textBox.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(borderColor));
+                        textBox.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(textColor));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"خطأ في تغيير ألوان الحقول: {ex.Message}");
+            }
+        }
+
+        private void ChangeUIColors(string background, string borderColor, string primary, string lightPrimary, string lightSecondary)
+        {
+            try
+            {
+                var menus = FindVisualChildren<Menu>(this);
+                foreach (var menu in menus)
+                {
+                    if (menu != null)
+                    {
+                        menu.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(background));
+                        menu.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(borderColor));
+                    }
+                }
+
+                var borders = FindVisualChildren<Border>(this);
+                foreach (var borderElement in borders)
+                {
+                    if (borderElement != null)
+                    {
+                        if (borderElement.Background is SolidColorBrush brush &&
+                            (brush.Color == Colors.White || brush.Color == Color.FromRgb(255, 255, 255)))
+                        {
+                            borderElement.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(background));
+                        }
+
+                        if (borderElement.BorderBrush != null)
+                        {
+                            borderElement.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(borderColor));
+                        }
+                    }
+                }
+
+                var groupBoxes = FindVisualChildren<GroupBox>(this);
+                foreach (var groupBox in groupBoxes)
+                {
+                    if (groupBox != null)
+                    {
+                        groupBox.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(background));
+                        groupBox.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(borderColor));
+                    }
+                }
+
+                var listBoxes = FindVisualChildren<ListBox>(this);
+                foreach (var listBox in listBoxes)
+                {
+                    if (listBox != null)
+                    {
+                        listBox.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString(background));
+                        listBox.BorderBrush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(borderColor));
+                    }
+                }
+
+                var textBlocks = FindVisualChildren<TextBlock>(this);
+                foreach (var textBlock in textBlocks)
+                {
+                    if (textBlock != null && textBlock.FontWeight == FontWeights.SemiBold)
+                    {
+                        textBlock.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(primary));
+                    }
+                }
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"خطأ في تغيير ألوان الواجهة: {ex.Message}");
+            }
+        }
+
+        private static IEnumerable<T> FindVisualChildren<T>(DependencyObject? depObj) where T : DependencyObject
+        {
+            if (depObj != null)
+            {
+                for (int i = 0; i < VisualTreeHelper.GetChildrenCount(depObj); i++)
+                {
+                    DependencyObject child = VisualTreeHelper.GetChild(depObj, i);
+                    if (child != null && child is T)
+                    {
+                        yield return (T)child;
+                    }
+
+                    foreach (T childOfChild in FindVisualChildren<T>(child))
+                    {
+                        yield return childOfChild;
+                    }
+                }
+            }
+        }
+
+        #endregion
+
+        #region Original Methods - الدوال الأصلية
+
+        private void AddPatientButton_Click(object sender, RoutedEventArgs e)
+        {
+            FnameBox.Text = "";
+            MidnameBox.Text = "";
+            LastnameBox.Text = "";
+            AgeBox.Text = "";
+            GenderCombo.SelectedItem = null; // مسح اختيار ComboBox
+            MobileBox.Text = "";
+            LinephoneBox.Text = "";
+            AddressBox.Text = "";
+            HealthBox.Text = "";
+            VisitDateBox.Text = DateTime.Now.ToString("yyyy/MM/dd");
+            NextVisitBox.Text = "";
+            CycleEditBox.Text = "0";
+
+            selectedPatient = null;
+            PatientsList.SelectedItem = null;
+
+            // إعادة تعيين مظهر حقول الأسماء
+            ResetNameFieldsAppearance();
+
+            EnableEditMode();
+            FnameBox.Focus();
+        }
+
+        private void EditPatientButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (selectedPatient == null)
+            {
+                MessageBox.Show("يرجى تحديد مريض أولاً للتعديل", "تحذير", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (isEditMode)
+            {
+                DisableEditMode();
+            }
+            else
+            {
+                EnableEditMode();
+            }
+        }
+
+        private void EnableEditMode()
+        {
+            isEditMode = true;
+
+            FnameBox.IsReadOnly = false;
+            MidnameBox.IsReadOnly = false;
+            LastnameBox.IsReadOnly = false;
+            AgeBox.IsReadOnly = false;
+            GenderCombo.IsEnabled = true; // تفعيل ComboBox
+            MobileBox.IsReadOnly = false;
+            LinephoneBox.IsReadOnly = false;
+            AddressBox.IsReadOnly = false;
+            HealthBox.IsReadOnly = false;
+            VisitDateBox.IsReadOnly = false;
+            NextVisitBox.IsReadOnly = false;
+            CycleEditBox.IsReadOnly = false;
+
+            SetTextVisibility(); // ضمان ظهور النص
+            SetLabelsEditStyle();
+            SaveButton.IsEnabled = true;
+
+            try
+            {
+                var editButton = this.FindName("EditPatientButton") as Button;
+                if (editButton != null)
+                {
+                    editButton.Content = "❌ إلغاء التعديل";
+                }
+            }
+            catch { }
+        }
+
+        private void DisableEditMode()
+        {
+            isEditMode = false;
+
+            FnameBox.IsReadOnly = true;
+            MidnameBox.IsReadOnly = true;
+            LastnameBox.IsReadOnly = true;
+            AgeBox.IsReadOnly = true;
+            GenderCombo.IsEnabled = false; // تعطيل ComboBox
+            MobileBox.IsReadOnly = true;
+            LinephoneBox.IsReadOnly = true;
+            AddressBox.IsReadOnly = true;
+            HealthBox.IsReadOnly = true;
+            VisitDateBox.IsReadOnly = true;
+            NextVisitBox.IsReadOnly = true;
+            CycleEditBox.IsReadOnly = true;
+
+            // إعادة تعيين مظهر حقول الأسماء
+            ResetNameFieldsAppearance();
+
+            SetTextVisibility(); // ضمان ظهور النص حتى في وضع ReadOnly
+            SetLabelsReadOnlyStyle();
+            SaveButton.IsEnabled = false;
+
+            try
+            {
+                var editButton = this.FindName("EditPatientButton") as Button;
+                if (editButton != null && selectedPatient != null)
+                {
+                    editButton.Content = "✏️ تعديل بيانات المريض";
+                }
+            }
+            catch { }
+        }
+
+        private void SetLabelsEditStyle()
+        {
+            var textBlocks = FindVisualChildren<TextBlock>(this);
+            foreach (var textBlock in textBlocks)
+            {
+                if (textBlock != null && textBlock.FontSize == 15 && textBlock.FontWeight == FontWeights.Medium)
+                {
+                    textBlock.Foreground = new SolidColorBrush(Color.FromRgb(37, 99, 235));
+                    textBlock.FontWeight = FontWeights.SemiBold;
+                }
+            }
+        }
+
+        private void SetLabelsReadOnlyStyle()
+        {
+            var textBlocks = FindVisualChildren<TextBlock>(this);
+            foreach (var textBlock in textBlocks)
+            {
+                if (textBlock != null && textBlock.FontSize == 15)
+                {
+                    textBlock.Foreground = new SolidColorBrush(Color.FromRgb(107, 114, 128));
+                    textBlock.FontWeight = FontWeights.Medium;
+                }
+            }
+        }
+
+        private void PatientFields_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            SaveButton.IsEnabled = true;
+        }
+
+        private void PatientFields_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            SaveButton.IsEnabled = true;
+        }
+
+        /// <summary>
+        /// مراقبة تغيير حقول الأسماء للتحقق الفوري من وجود مرضى مطابقين
+        /// </summary>
+        private void NameFields_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            SaveButton.IsEnabled = true;
+
+            // تشغيل التحقق فقط عند إضافة مريض جديد
+            if (selectedPatient != null) return;
+
+            // إلغاء المؤقت السابق إن وُجد
+            nameCheckTimer?.Stop();
+
+            // إنشاء مؤقت جديد للتحقق بعد توقف المستخدم عن الكتابة
+            nameCheckTimer = new System.Windows.Threading.DispatcherTimer
+            {
+                Interval = TimeSpan.FromMilliseconds(800) // انتظار 800 مللي ثانية
+            };
+
+            nameCheckTimer.Tick += (s, args) =>
+            {
+                nameCheckTimer.Stop();
+                CheckForDuplicatePatientRealTime();
+            };
+
+            nameCheckTimer.Start();
+        }
+
+        /// <summary>
+        /// التحقق الفوري من وجود مرضى مطابقين أثناء الكتابة
+        /// </summary>
+        private void CheckForDuplicatePatientRealTime()
+        {
+            if (!isEditMode || selectedPatient != null) return;
+
+            string firstName = FnameBox.Text.Trim();
+            string middleName = MidnameBox.Text.Trim();
+            string lastName = LastnameBox.Text.Trim();
+
+            // تحقق فقط إذا كانت الحقول الأساسية مملوءة
+            if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName))
+                return;
+
+            var matchingPatients = FindMatchingPatients(firstName, middleName, lastName);
+
+            if (matchingPatients.Count > 0)
+            {
+                // تغيير لون الحدود لتنبيه المستخدم
+                var warningBrush = new SolidColorBrush(Color.FromRgb(239, 68, 68)); // أحمر تحذيري
+
+                FnameBox.BorderBrush = warningBrush;
+                MidnameBox.BorderBrush = warningBrush;
+                LastnameBox.BorderBrush = warningBrush;
+                FnameBox.BorderThickness = new Thickness(2);
+                MidnameBox.BorderThickness = new Thickness(2);
+                LastnameBox.BorderThickness = new Thickness(2);
+
+                // إظهار tooltip تحذيري
+                string tooltip = $"⚠️ تحذير: وُجد {matchingPatients.Count} مريض مطابق!\nانقر للمزيد من التفاصيل.";
+                FnameBox.ToolTip = tooltip;
+                MidnameBox.ToolTip = tooltip;
+                LastnameBox.ToolTip = tooltip;
+            }
+            else
+            {
+                // إعادة اللون الطبيعي
+                ResetNameFieldsAppearance();
+            }
+        }
+
+        /// <summary>
+        /// إعادة تعيين مظهر حقول الأسماء للحالة الطبيعية
+        /// </summary>
+        private void ResetNameFieldsAppearance()
+        {
+            var normalBrush = new SolidColorBrush(Color.FromRgb(229, 231, 235)); // اللون الطبيعي
+
+            FnameBox.BorderBrush = normalBrush;
+            MidnameBox.BorderBrush = normalBrush;
+            LastnameBox.BorderBrush = normalBrush;
+            FnameBox.BorderThickness = new Thickness(1);
+            MidnameBox.BorderThickness = new Thickness(1);
+            LastnameBox.BorderThickness = new Thickness(1);
+
+            // إزالة التحذيرات
+            FnameBox.ToolTip = null;
+            MidnameBox.ToolTip = null;
+            LastnameBox.ToolTip = null;
+        }
+
+        private void BackupMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var backupWindow = new BackupRestoreWindow();
+                backupWindow.Owner = this; // لجعل النافذة تابعة للنافذة الرئيسية
+                backupWindow.ShowDialog(); // لفتح النافذة كـ Modal Dialog
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"حدث خطأ في فتح نافذة النسخ الاحتياطي:\n{ex.Message}",
+                               "خطأ",
+                               MessageBoxButton.OK,
+                               MessageBoxImage.Error);
+            }
+        }
+
+        private void RestoreMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void ExitMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
+        }
+
+        private void ShowAccountStatement_Click(object sender, RoutedEventArgs e)
+        {
+            if (selectedPatient != null)
+            {
+                var window = new AccountStatementWindow(selectedPatient.Id) { Owner = this };
+                window.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("يرجى تحديد مريض أولاً", "تحذير", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void ManageXrays_Click(object sender, RoutedEventArgs e)
+        {
+            if (selectedPatient != null)
+            {
+
+            }
+            else
+            {
+                MessageBox.Show("يرجى تحديد مريض أولاً", "تحذير", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void ManagePhotos_Click(object sender, RoutedEventArgs e)
+        {
+            if (selectedPatient != null)
+            {
+
+            }
+            else
+            {
+                MessageBox.Show("يرجى تحديد مريض أولاً", "تحذير", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void SystemSettings_Click(object sender, RoutedEventArgs e)
+        {
+            var settingsWindow = new SystemSettingsWindow();
+            settingsWindow.Owner = this;
+            settingsWindow.ShowDialog();
+        }
+
+        private void ActivateLicense_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void FocusPatientSearch_Click(object sender, RoutedEventArgs e)
+        {
+            SearchBox.BringIntoView();
+            SearchBox.Focus();
+            SearchBox.SelectAll();
+        }
+
+        private void RefreshVisitDashboard()
+        {
+            var today = DateTime.Today;
+            var visits = allPatients
+                .Select(patient => new
+                {
+                    Name = $"{patient.Fname} {patient.Midname} {patient.Lastname}".Trim(),
+                    Date = DateTime.TryParse(patient.VisitDate, out var date) ? (DateTime?)date.Date : null
+                })
+                .ToList();
+
+            var todayNames = visits.Where(visit => visit.Date == today)
+                .Select(visit => visit.Name)
+                .OrderBy(name => name)
+                .ToList();
+            TodayVisitNames.ItemsSource = todayNames;
+            TodayVisitSummary.Text = todayNames.Count == 0 ? "لا توجد زيارات مسجلة اليوم" : $"عدد الزيارات: {todayNames.Count}";
+
+            var nextDate = visits.Where(visit => visit.Date > today).Min(visit => visit.Date);
+            NextVisitSummary.Text = nextDate is DateTime dateValue
+                ? dateValue.ToString("yyyy/MM/dd", System.Globalization.CultureInfo.InvariantCulture)
+                : "لا توجد تواريخ زيارة مستقبلية مسجلة";
+        }
+
+        private void RefreshVisitActivity()
+        {
+            var today = DateTime.Today;
+            var visitDays = allPatients.Select(patient => (Id: patient.Id, Date: patient.VisitDate))
+                .Concat(currentTreats.Select(session => (Id: session.Pid, Date: session.TreatDate)))
+                .Concat(treatments.Select(treatment => (Id: treatment.Pid, Date: treatment.TreatDate)))
+                .Select(visit => (visit.Id, Day: DateTime.TryParse(visit.Date, out var date) ? (DateTime?)date.Date : null))
+                .Where(visit => visit.Day.HasValue && visit.Day <= today)
+                .Distinct()
+                .ToLookup(visit => visit.Id, visit => visit.Day.GetValueOrDefault());
+
+            var ranking = allPatients.Where(patient => visitDays.Contains(patient.Id))
+                .Select(patient => new
+                {
+                    Name = $"{patient.Fname} {patient.Midname} {patient.Lastname}".Trim(),
+                    LastVisit = visitDays[patient.Id].Max(),
+                    Count = visitDays[patient.Id].Count()
+                })
+                .ToList();
+
+            var empty = new { Name = "لا توجد زيارات مسجلة", Detail = "" };
+            FrequentVisitors.ItemsSource = ranking.OrderByDescending(row => row.Count)
+                .ThenByDescending(row => row.LastVisit).ThenBy(row => row.Name).Take(5)
+                .Select(row => new { row.Name, Detail = $"{row.Count} أيام زيارة" }).DefaultIfEmpty(empty).ToList();
+            RecentVisitors.ItemsSource = ranking.OrderByDescending(row => row.LastVisit)
+                .ThenBy(row => row.Name).Take(5)
+                .Select(row => new { row.Name, Detail = row.LastVisit.ToString("yyyy/MM/dd", System.Globalization.CultureInfo.InvariantCulture) })
+                .DefaultIfEmpty(empty).ToList();
+
+            var firstDay = today.AddDays(-6);
+            var countsByDay = allPatients.SelectMany(patient => visitDays[patient.Id])
+                .Where(day => day >= firstDay)
+                .ToLookup(day => day);
+            var week = Enumerable.Range(0, 7).Select(offset => firstDay.AddDays(offset))
+                .Select(day => new
+                {
+                    Day = day.ToString("dd/MM", System.Globalization.CultureInfo.InvariantCulture),
+                    Count = countsByDay[day].Count()
+                })
+                .ToList();
+            var maximum = Math.Max(1, week.Max(day => day.Count));
+            WeeklyVisits.ItemsSource = week.Select(day => new { day.Day, day.Count, Maximum = maximum }).ToList();
+        }
+
+        private void LoadPatients()
+        {
+            var context = App.ServiceProvider?.GetService<ClinicContext>();
+            if (context == null) return;
+
+            allPatients = context.Infos
+                .AsEnumerable()
+                .OrderByDescending(i => i.Id)
+                .ToList();
+
+            RefreshVisitDashboard();
+
+            currentTreats = context.CurrentTreats.ToList();
+            treatments = context.Treatments.ToList();
+            RefreshVisitActivity();
+
+            PatientsList.ItemsSource = allPatients
+             .Select(i => new
+             {
+                 Patient = i,
+                 FullName = $"{i.Fname} {i.Midname} {i.Lastname} ------- {i.VisitDate ?? "بدون تاريخ"}"
+             })
+                .ToList();
+
+            PatientsList.DisplayMemberPath = "FullName";
+
+            // الحفاظ على فلتر "جلسات خلال" بعد إعادة التحميل (مثلاً بعد إغلاق ملف مريض أضيفت له جلسة)
+            if (GetRecentSessionDays() > 0)
+                UpdateFilter();
+        }
+
+        /// <summary>
+        /// تغيير فترة "جلسات خلال" أو عدد الأيام المخصص
+        /// </summary>
+        private void RecentSessionsFilter_Changed(object sender, RoutedEventArgs e)
+        {
+            // قد يُستدعى أثناء InitializeComponent قبل إنشاء كل العناصر
+            if (RecentSessionsCombo == null || CustomDaysBox == null || PatientsList == null) return;
+
+            bool custom = (RecentSessionsCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() == "custom";
+            CustomDaysBox.Visibility = custom ? Visibility.Visible : Visibility.Collapsed;
+            if (custom && ReferenceEquals(sender, RecentSessionsCombo))
+            {
+                CustomDaysBox.Focus();
+                CustomDaysBox.SelectAll();
+            }
+
+            UpdateFilter();
+        }
+
+        /// <summary>
+        /// عدد الأيام المختار في "جلسات خلال" (0 = كل المرضى بدون فلترة)
+        /// </summary>
+        private int GetRecentSessionDays()
+        {
+            string? tag = (RecentSessionsCombo?.SelectedItem as ComboBoxItem)?.Tag?.ToString();
+            if (tag == "custom")
+                return int.TryParse(CustomDaysBox.Text.Trim(), out int days) && days > 0 ? days : 0;
+            return int.TryParse(tag, out int fixedDays) ? fixedDays : 0;
+        }
+
+        /// <summary>
+        /// تاريخ آخر جلسة لكل مريض خلال آخر N يوم (من اليوم)
+        /// </summary>
+        private Dictionary<int, DateTime> GetPatientsWithRecentSessions(int days)
+        {
+            var from = DateTime.Today.AddDays(-days);
+            var context = App.ServiceProvider?.GetService<ClinicContext>();
+            if (context == null) return new Dictionary<int, DateTime>();
+
+            return context.CurrentTreats
+                .Where(c => c.TreatDate != null)
+                .Select(c => new { c.Pid, c.TreatDate })
+                .ToList()
+                .Select(c => new { c.Pid, Ok = DateTime.TryParse(c.TreatDate, out var d), Date = d })
+                .Where(c => c.Ok && c.Date.Date >= from && c.Date.Date <= DateTime.Today)
+                .GroupBy(c => c.Pid)
+                .ToDictionary(g => g.Key, g => g.Max(c => c.Date));
+        }
+
+        private void UpdateFilter()
+        {
+            if (SearchBox == null || PatientsList == null) return;
+
+            string search = SearchBox.Text.Trim().Replace(" ", "");
+            int recentDays = GetRecentSessionDays();
+
+            // فلتر "جلسات خلال" (يعمل مع البحث بالاسم)
+            if (recentDays > 0)
+            {
+                var recent = GetPatientsWithRecentSessions(recentDays);
+                var recentPatients = ApplyNameSearch(allPatients.Where(p => recent.ContainsKey(p.Id)), search)
+                    .OrderByDescending(p => recent[p.Id])
+                    .ToList();
+
+                PatientsList.ItemsSource = recentPatients
+                    .Select(i => new
+                    {
+                        Patient = i,
+                        FullName = $"{i.Fname} {i.Midname} {i.Lastname} ------- آخر جلسة: {recent[i.Id]:yyyy/MM/dd}"
+                    })
+                    .ToList();
+
+                if (PatientsListTitle != null)
+                    PatientsListTitle.Text = $"👥 قائمة المرضى - جلسات آخر {recentDays} يوم ({recentPatients.Count} مريض)";
+                return;
+            }
+
+            if (PatientsListTitle != null)
+                PatientsListTitle.Text = "👥 قائمة المرضى";
+
+            if (string.IsNullOrEmpty(search))
+            {
+                PatientsList.ItemsSource = allPatients
+                    .OrderByDescending(i => i.Id)
+                    .Select(i => new { Patient = i, FullName = $"{i.Fname} {i.Midname} {i.Lastname}" })
+                    .ToList();
+                return;
+            }
+
+            PatientsList.ItemsSource = ApplyNameSearch(allPatients, search)
+                .OrderByDescending(i => i.VisitDate)
+               .Select(i => new
+               {
+                   Patient = i,
+                   FullName = $"{i.Fname} {i.Midname} {i.Lastname} ------- {i.VisitDate ?? "بدون تاريخ"}"
+               })
+                .ToList();
+        }
+
+        /// <summary>
+        /// البحث بالاسم حسب خيار البحث المختار (بدون بحث = كل القائمة)
+        /// </summary>
+        private IEnumerable<Info> ApplyNameSearch(IEnumerable<Info> source, string search)
+        {
+            if (string.IsNullOrEmpty(search)) return source;
+
+            var filtered = source;
+
+            if (FirstNameOnlyCheck.IsChecked == true)
+            {
+                filtered = filtered.Where(p => (p.Fname ?? "").StartsWith(search, StringComparison.OrdinalIgnoreCase));
+            }
+            else if (FullNameStartsWithCheck.IsChecked == true)
+            {
+                filtered = filtered.Where(p => ($"{p.Fname}{p.Midname}{p.Lastname}").Replace(" ", "").StartsWith(search, StringComparison.OrdinalIgnoreCase));
+            }
+            else if (ContainsAnywhereCheck.IsChecked == true)
+            {
+                filtered = filtered.Where(p => ($"{p.Fname}{p.Midname}{p.Lastname}").Replace(" ", "").Contains(search, StringComparison.OrdinalIgnoreCase));
+            }
+
+            return filtered;
+        }
+
+        private void HandleCheck(CheckBox clicked)
+        {
+            FirstNameOnlyCheck.IsChecked = clicked == FirstNameOnlyCheck;
+            FullNameStartsWithCheck.IsChecked = clicked == FullNameStartsWithCheck;
+            ContainsAnywhereCheck.IsChecked = clicked == ContainsAnywhereCheck;
+            UpdateFilter();
+        }
+
+        private void PatientsList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (PatientsList.SelectedItem == null)
+            {
+                try
+                {
+                    var editButton = this.FindName("EditPatientButton") as Button;
+                    if (editButton != null)
+                        editButton.IsEnabled = false;
+                }
+                catch { }
+                DisableEditMode();
+                return;
+            }
+
+            dynamic selected = PatientsList.SelectedItem;
+            selectedPatient = selected.Patient;
+
+            // تعبئة الحقول بالبيانات مع التأكد من عدم وجود قيم null
+            FnameBox.Text = selectedPatient.Fname ?? "";
+            MidnameBox.Text = selectedPatient.Midname ?? "";
+            LastnameBox.Text = selectedPatient.Lastname ?? "";
+            MobileBox.Text = selectedPatient.Mobile ?? "";
+            LinephoneBox.Text = selectedPatient.Linephone ?? "";
+            AddressBox.Text = selectedPatient.Address ?? "";
+            HealthBox.Text = selectedPatient.HealthSt ?? "";
+            VisitDateBox.Text = selectedPatient.VisitDate ?? "";
+            NextVisitBox.Text = selectedPatient.NextVisit?.ToString() ?? "";
+            AgeBox.Text = selectedPatient.Age?.ToString() ?? "";
+
+            // تحديد العنصر المناسب في ComboBox
+            SetGenderComboSelection(selectedPatient.Gender ?? "");
+
+            CycleEditBox.Text = selectedPatient.Cycle.ToString();
+
+            // ضمان ظهور النص بعد التعبئة
+            SetTextVisibility();
+
+            try
+            {
+                var editButton = this.FindName("EditPatientButton") as Button;
+                if (editButton != null)
+                {
+                    editButton.IsEnabled = true;
+                    editButton.Content = "✏️ تعديل بيانات المريض";
+                }
+            }
+            catch { }
+            DisableEditMode();
+
+            UpdateCycleCombo();
+            LoadFinancialData();
+        }
+
+        private string GetSelectedGender()
+        {
+            if (GenderCombo.SelectedItem is ComboBoxItem selectedItem)
+            {
+                return selectedItem.Content.ToString() ?? "";
+            }
+            return "";
+        }
+
+        private void SetGenderComboSelection(string gender)
+        {
+            // إلغاء التحديد أولاً
+            GenderCombo.SelectedItem = null;
+
+            // البحث عن العنصر المناسب وتحديده
+            foreach (ComboBoxItem item in GenderCombo.Items)
+            {
+                if (item.Content.ToString() == gender)
+                {
+                    GenderCombo.SelectedItem = item;
+                    break;
+                }
+            }
+        }
+
+        private void UpdateCycleCombo()
+        {
+            if (selectedPatient == null) return;
+
+            int currentCycle = selectedPatient.Cycle;
+
+            int maxCycleInTreatments = treatments
+                .Where(t => t.Pid == selectedPatient.Id)
+                .Select(t => t.Cycle)
+                .DefaultIfEmpty(0)
+                .Max();
+
+            int maxCycle = Math.Max(currentCycle, maxCycleInTreatments);
+            var cycles = Enumerable.Range(0, maxCycle + 1).ToList();
+
+            CycleCombo.ItemsSource = cycles;
+            CycleCombo.SelectedItem = currentCycle;
+        }
+
+        private void CycleCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            LoadFinancialData();
+        }
+
+        private void LoadFinancialData()
+        {
+            if (selectedPatient == null || CycleCombo.SelectedItem == null)
+                return;
+
+            if (!int.TryParse(CycleCombo.SelectedItem.ToString(), out int selectedCycle))
+                return;
+
+            decimal total = treatments
+                .Where(t => t.Pid == selectedPatient.Id && t.Cycle == selectedCycle)
+                .Sum(t => t.Price ?? 0);
+
+            decimal paid = currentTreats
+                .Where(t => t.Pid == selectedPatient.Id && t.Cycle == selectedCycle)
+                .Sum(t => t.PaidAmount ?? 0);
+
+            decimal remaining = total - paid;
+
+            TotalAmountText.Text = total.ToString("N0");
+            PaidAmountText.Text = paid.ToString("N0");
+            RemainingAmountText.Text = remaining.ToString("N0");
+        }
+
+        private void SaveButton_Click(object sender, RoutedEventArgs e)
+        {
+            var context = App.ServiceProvider?.GetService<ClinicContext>();
+            if (context == null) return;
+
+            if (selectedPatient == null)
+            {
+                // التحقق من صحة البيانات الأساسية
+                if (!ValidatePatientData())
+                {
+                    return;
+                }
+
+                // التحقق من وجود مريض مطابق قبل الإضافة
+                string firstName = FnameBox.Text.Trim();
+                string middleName = MidnameBox.Text.Trim();
+                string lastName = LastnameBox.Text.Trim();
+
+                if (CheckIfPatientExists(firstName, middleName, lastName))
+                {
+                    string message = $"⚠️ تحذير: يوجد مريض مطابق بالاسم!\n\n" +
+                                   $"الاسم المدخل: {firstName} {middleName} {lastName}\n\n" +
+                                   $"تم عرض تفاصيل المرضى المطابقين في الرسالة السابقة.\n\n" +
+                                   $"هل تريد المتابعة وإضافة المريض على أي حال؟\n\n" +
+                                   $"⚡ ملاحظة: قد يؤدي هذا إلى تكرار في البيانات.";
+
+                    MessageBoxResult result = MessageBox.Show(message,
+                                                            "🔍 مريض مطابق موجود",
+                                                            MessageBoxButton.YesNo,
+                                                            MessageBoxImage.Warning,
+                                                            MessageBoxResult.No);
+
+                    if (result == MessageBoxResult.No)
+                    {
+                        MessageBox.Show("تم إلغاء عملية إضافة المريض.",
+                                      "عملية ملغاة",
+                                      MessageBoxButton.OK,
+                                      MessageBoxImage.Information);
+                        return; // إلغاء عملية الإضافة
+                    }
+                }
+
+                var newPatient = new Info
+                {
+                    Fname = firstName,
+                    Midname = middleName,
+                    Lastname = lastName,
+                    Age = int.TryParse(AgeBox.Text.Trim(), out int age) ? age : (int?)null,
+                    Gender = GetSelectedGender(),
+                    Mobile = MobileBox.Text.Trim(),
+                    Linephone = LinephoneBox.Text.Trim(),
+                    Address = AddressBox.Text.Trim(),
+                    HealthSt = HealthBox.Text.Trim(),
+                    VisitDate = string.IsNullOrWhiteSpace(VisitDateBox.Text) ? DateTime.Now.ToString("yyyy/MM/dd") : VisitDateBox.Text.Trim(),
+                    NextVisit = int.TryParse(NextVisitBox.Text.Trim(), out int nextVisit) ? nextVisit : (int?)null,
+                    Cycle = int.TryParse(CycleEditBox.Text.Trim(), out int cycle) ? cycle : 0
+                };
+
+                context.Infos.Add(newPatient);
+                context.SaveChanges();
+
+                LoadPatients();
+                UpdateFilter();
+
+                selectedPatient = context.Infos.OrderByDescending(i => i.Id).FirstOrDefault();
+                if (selectedPatient != null)
+                {
+                    // البحث عن العنصر الصحيح في القائمة لتحديده - FIXED
+                    var listItem = PatientsList.ItemsSource?.Cast<dynamic>()
+                        .FirstOrDefault(item => item.Patient.Id == selectedPatient.Id);
+
+                    if (listItem != null)
+                    {
+                        PatientsList.SelectedItem = listItem;
+                        PatientsList.ScrollIntoView(listItem);
+                    }
+
+                    string fullName = $"{selectedPatient.Fname} {selectedPatient.Midname} {selectedPatient.Lastname}";
+                    var detailsWindow = new PatientDetailsWindow(fullName, selectedPatient);
+                    detailsWindow.Closed += (s, args) => ReloadPatientData(selectedPatient.Id);
+                    detailsWindow.Show();
+                }
+
+                DisableEditMode();
+                MessageBox.Show("✅ تمت إضافة المريض بنجاح!", "نجح الحفظ", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            else
+            {
+                // التحقق من صحة البيانات عند التعديل أيضاً
+                if (!ValidatePatientData())
+                {
+                    return;
+                }
+
+                var dbPatient = context.Infos.FirstOrDefault(i => i.Id == selectedPatient.Id);
+                if (dbPatient == null) return;
+
+                dbPatient.Fname = FnameBox.Text.Trim();
+                dbPatient.Midname = MidnameBox.Text.Trim();
+                dbPatient.Lastname = LastnameBox.Text.Trim();
+                dbPatient.Age = int.TryParse(AgeBox.Text.Trim(), out int age) ? age : (int?)null;
+                dbPatient.Gender = GetSelectedGender();
+                dbPatient.Mobile = MobileBox.Text.Trim();
+                dbPatient.Linephone = LinephoneBox.Text.Trim();
+                dbPatient.Address = AddressBox.Text.Trim();
+                dbPatient.HealthSt = HealthBox.Text.Trim();
+                dbPatient.VisitDate = VisitDateBox.Text.Trim();
+                dbPatient.NextVisit = int.TryParse(NextVisitBox.Text.Trim(), out int nextVisit) ? nextVisit : (int?)null;
+                dbPatient.Cycle = int.TryParse(CycleEditBox.Text.Trim(), out int cycle) ? cycle : 0;
+
+                context.SaveChanges();
+
+                selectedPatient.Fname = dbPatient.Fname;
+                selectedPatient.Midname = dbPatient.Midname;
+                selectedPatient.Lastname = dbPatient.Lastname;
+                selectedPatient.Gender = dbPatient.Gender;
+                selectedPatient.Cycle = dbPatient.Cycle;
+
+                LoadPatients();
+                UpdateFilter();
+
+                // البحث عن العنصر الصحيح في القائمة لتحديده - FIXED
+                var listItem = PatientsList.ItemsSource?.Cast<dynamic>()
+                    .FirstOrDefault(item => item.Patient.Id == dbPatient.Id);
+
+                if (listItem != null)
+                {
+                    PatientsList.SelectedItem = listItem;
+                    PatientsList.ScrollIntoView(listItem);
+                }
+
+                UpdateCycleCombo();
+                LoadFinancialData();
+
+                DisableEditMode();
+                MessageBox.Show("✅ تم حفظ التعديلات بنجاح!", "نجح التحديث", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+
+        /// <summary>
+        /// التحقق من وجود مريض مطابق بنفس الاسم الثلاثي
+        /// </summary>
+        /// <param name="firstName">الاسم الأول</param>
+        /// <param name="middleName">اسم الأب</param>
+        /// <param name="lastName">الكنية</param>
+        /// <returns>true إذا وُجد مريض مطابق، false إذا لم يُوجد</returns>
+        private bool CheckIfPatientExists(string firstName, string middleName, string lastName)
+        {
+            if (string.IsNullOrWhiteSpace(firstName) &&
+                string.IsNullOrWhiteSpace(middleName) &&
+                string.IsNullOrWhiteSpace(lastName))
+            {
+                return false; // لا نتحقق إذا كانت جميع الحقول فارغة
+            }
+
+            var matchingPatients = FindMatchingPatients(firstName, middleName, lastName);
+
+            if (matchingPatients.Count > 0)
+            {
+                ShowMatchingPatientsDetails(matchingPatients);
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// البحث عن المرضى المطابقين وعرضهم للمستخدم
+        /// </summary>
+        /// <param name="firstName">الاسم الأول</param>
+        /// <param name="middleName">اسم الأب</param>
+        /// <param name="lastName">الكنية</param>
+        /// <returns>قائمة بالمرضى المطابقين</returns>
+        private List<Info> FindMatchingPatients(string firstName, string middleName, string lastName)
+        {
+            var context = App.ServiceProvider?.GetService<ClinicContext>();
+            if (context == null) return new List<Info>();
+
+            return context.Infos
+                .Where(p =>
+                    (p.Fname ?? "").Trim().ToLower() == firstName.ToLower() &&
+                    (p.Midname ?? "").Trim().ToLower() == middleName.ToLower() &&
+                    (p.Lastname ?? "").Trim().ToLower() == lastName.ToLower())
+                .OrderByDescending(p => p.VisitDate)
+                .ToList();
+        }
+
+        /// <summary>
+        /// عرض تفاصيل المرضى المطابقين للمستخدم
+        /// </summary>
+        /// <param name="matchingPatients">قائمة المرضى المطابقين</param>
+        private void ShowMatchingPatientsDetails(List<Info> matchingPatients)
+        {
+            string details = "تفاصيل المرضى المطابقين:\n\n";
+
+            for (int i = 0; i < matchingPatients.Count; i++)
+            {
+                var patient = matchingPatients[i];
+                details += $"المريض رقم {i + 1}:\n";
+                details += $"• رقم المريض: {patient.Id}\n";
+                details += $"• الاسم: {patient.Fname} {patient.Midname} {patient.Lastname}\n";
+                details += $"• العمر: {patient.Age?.ToString() ?? "غير محدد"}\n";
+                details += $"• النوع: {patient.Gender ?? "غير محدد"}\n";
+                details += $"• الجوال: {patient.Mobile ?? "غير محدد"}\n";
+                details += $"• العنوان: {patient.Address ?? "غير محدد"}\n";
+                details += $"• تاريخ الزيارة: {patient.VisitDate ?? "غير محدد"}\n";
+                details += $"• الدورة الحالية: {patient.Cycle}\n";
+
+                if (i < matchingPatients.Count - 1)
+                    details += "\n" + new string('-', 40) + "\n\n";
+            }
+
+            // عرض التفاصيل في نافذة منفصلة
+            MessageBox.Show(details,
+                          $"وُجد {matchingPatients.Count} مريض مطابق",
+                          MessageBoxButton.OK,
+                          MessageBoxImage.Information);
+        }
+
+        /// <summary>
+        /// التحقق من صحة البيانات الأساسية قبل الحفظ
+        /// </summary>
+        /// <returns>true إذا كانت البيانات صحيحة، false إذا كانت ناقصة</returns>
+        private bool ValidatePatientData()
+        {
+            List<string> missingFields = new List<string>();
+
+            if (string.IsNullOrWhiteSpace(FnameBox.Text))
+                missingFields.Add("الاسم الأول");
+
+            if (string.IsNullOrWhiteSpace(LastnameBox.Text))
+                missingFields.Add("الكنية");
+
+            if (missingFields.Count > 0)
+            {
+                string message = "يرجى ملء الحقول التالية:\n\n• " + string.Join("\n• ", missingFields);
+                MessageBox.Show(message, "بيانات ناقصة", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return false;
+            }
+
+            return true;
+        }
+
+        private void ReloadPatientData(int patientId)
+        {
+            LoadPatients();
+            var patientItem = allPatients.FirstOrDefault(p => p.Id == patientId);
+            if (patientItem != null)
+            {
+                PatientsList.SelectedItem = new
+                {
+                    Patient = patientItem,
+                    FullName = $"{patientItem.Fname} {patientItem.Midname} {patientItem.Lastname}"
+                };
+            }
+            UpdateCycleCombo();
+            LoadFinancialData();
+        }
+
+        private void PatientsList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (PatientsList.SelectedItem == null) return;
+
+            dynamic selected = PatientsList.SelectedItem;
+            var patient = selected.Patient;
+
+            string fullName = $"{patient.Fname} {patient.Midname} {patient.Lastname}";
+            var detailsWindow = new PatientDetailsWindow(fullName, patient);
+
+            detailsWindow.Closed += (s, args) =>
+            {
+                LoadPatients();
+                var patientItem = allPatients.FirstOrDefault(p => p.Id == patient.Id);
+                if (patientItem != null)
+                {
+                    PatientsList.SelectedItem = new
+                    {
+                        Patient = patientItem,
+                        FullName = $"{patientItem.Fname} {patientItem.Midname} {patientItem.Lastname}"
+                    };
+                }
+                UpdateCycleCombo();
+                LoadFinancialData();
+            };
+
+            detailsWindow.Show();
+        }
+
+        private void AboutMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            new AboutWindow { Owner = this }.ShowDialog();
+        }
+
+        private void MenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            var win = new ReportsWindow();
+            win.Owner = this;
+            win.ShowDialog();
+        }
+        #region Context Menu Methods - دوال القائمة السياقية
+
+        /// <summary>
+        /// التعديل من القائمة السياقية
+        /// </summary>
+        private void ContextMenu_Edit_Click(object sender, RoutedEventArgs e)
+        {
+            if (PatientsList.SelectedItem == null)
+            {
+                MessageBox.Show("يرجى تحديد مريض أولاً للتعديل", "تحذير", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            EditPatientButton_Click(sender, e);
+        }
+
+        /// <summary>
+        /// حذف المريض من القائمة السياقية
+        /// </summary>
+        private void ContextMenu_Delete_Click(object sender, RoutedEventArgs e)
+        {
+            if (PatientsList.SelectedItem == null)
+            {
+                MessageBox.Show("يرجى تحديد مريض أولاً للحذف", "تحذير", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            dynamic selected = PatientsList.SelectedItem;
+            var patientToDelete = selected.Patient as Info;
+
+            if (patientToDelete == null)
+            {
+                MessageBox.Show("خطأ في تحديد المريض المراد حذفه", "خطأ", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            string patientName = $"{patientToDelete.Fname} {patientToDelete.Midname} {patientToDelete.Lastname}";
+            string confirmMessage = $"هل أنت متأكد من حذف المريض:\n\n{patientName}\n\n" +
+                                  "تحذير: سيتم حذف جميع البيانات المرتبطة بهذا المريض بما في ذلك:\n" +
+                                  "• جميع العلاجات\n" +
+                                  "• جميع المدفوعات\n" +
+                                  "• جميع البيانات التاريخية\n\n" +
+                                  "هذا الإجراء لا يمكن التراجع عنه!";
+
+            MessageBoxResult result = MessageBox.Show(confirmMessage,
+                                                    "تأكيد الحذف",
+                                                    MessageBoxButton.YesNo,
+                                                    MessageBoxImage.Warning,
+                                                    MessageBoxResult.No);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    DeletePatientWithRelatedData(patientToDelete.Id);
+                    MessageBox.Show($"تم حذف المريض {patientName} وجميع البيانات المرتبطة به بنجاح",
+                                  "تم الحذف",
+                                  MessageBoxButton.OK,
+                                  MessageBoxImage.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"حدث خطأ أثناء حذف المريض:\n{ex.Message}",
+                                  "خطأ في الحذف",
+                                  MessageBoxButton.OK,
+                                  MessageBoxImage.Error);
+                }
+            }
+        }
+
+        private void DeletePatientWithRelatedData(int patientId)
+        {
+            var context = App.ServiceProvider?.GetService<ClinicContext>();
+            if (context == null) return;
+
+            try
+            {
+                using (var transaction = context.Database.BeginTransaction())
+                {
+                    // حذف العلاجات الحالية
+                    var currentTreatments = context.CurrentTreats.Where(ct => ct.Pid == patientId).ToList();
+                    if (currentTreatments.Any())
+                    {
+                        context.CurrentTreats.RemoveRange(currentTreatments);
+                        context.SaveChanges();
+                    }
+
+                    // حذف العلاجات
+                    var treatmentsList = context.Treatments.Where(t => t.Pid == patientId).ToList();
+                    if (treatmentsList.Any())
+                    {
+                        context.Treatments.RemoveRange(treatmentsList);
+                        context.SaveChanges();
+                    }
+
+                    // حذف بيانات المريض
+                    var patient = context.Infos.FirstOrDefault(i => i.Id == patientId);
+                    if (patient != null)
+                    {
+                        context.Infos.Remove(patient);
+                        context.SaveChanges();
+                    }
+
+                    transaction.Commit();
+                }
+
+                LoadPatients();
+                ClearPatientFields();
+                if (EditPatientButton != null)
+                    EditPatientButton.IsEnabled = false;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"فشل في حذف المريض: {ex.Message}");
+            }
+        }
+
+        private void ClearPatientFields()
+        {
+            FnameBox.Text = "";
+            MidnameBox.Text = "";
+            LastnameBox.Text = "";
+            AgeBox.Text = "";
+            GenderCombo.SelectedItem = null; // مسح اختيار ComboBox
+            MobileBox.Text = "";
+            LinephoneBox.Text = "";
+            AddressBox.Text = "";
+            HealthBox.Text = "";
+            VisitDateBox.Text = "";
+            NextVisitBox.Text = "";
+            CycleEditBox.Text = "";
+
+            selectedPatient = null;
+            PatientsList.SelectedItem = null;
+        }
+
+        #endregion
+        #endregion
+    }
+}
