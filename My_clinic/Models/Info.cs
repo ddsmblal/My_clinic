@@ -25,7 +25,8 @@ public partial class Info
 
     public string? VisitDate { get; set; }
 
-    public int? NextVisit { get; set; }
+    /// <summary>تاريخ الزيارة القادمة بصيغة yyyy/MM/dd (العمود حُوّل من int عبر PatientSchemaHelper)</summary>
+    public string? NextVisit { get; set; }
     public string? Gender { get; set; }
     public int Cycle { get; set; }
 }

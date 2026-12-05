@@ -23,6 +23,7 @@ namespace My_clinic
         {
 
             InitializeComponent();
+            LanguageMenuItem.Header = Localization.Loc.IsEnglish ? "🌐 العربية" : "🌐 English";
 
             // ضبط حالة ReadOnly للحقول في البداية مع التأكد من ظهور النص
             SetAllFieldsReadOnlyWithVisibleText();
@@ -41,6 +42,17 @@ namespace My_clinic
                 RefreshVisitDashboard();
                 RefreshVisitActivity();
             };
+
+            // فحص التحديثات في الخلفية بعد ظهور النافذة بثوانٍ (لا يؤخر الإقلاع، وبلا رسائل إن لم يوجد تحديث)
+            Loaded += async (_, _) =>
+            {
+                await Task.Delay(TimeSpan.FromSeconds(5));
+                await UpdateWindow.CheckAndPromptAsync(this, silent: true);
+            };
+
+            // حفظ/إلغاء موعد من صفحة المريض يحدّث "الزيارات القادمة" فوراً دون انتظار إغلاقها
+            Helpers.NextVisitHelper.Saved += OnNextVisitSaved;
+            Closed += (_, _) => Helpers.NextVisitHelper.Saved -= OnNextVisitSaved;
 
             SearchBox.TextChanged += (s, e) => UpdateFilter();
             FirstNameOnlyCheck.Checked += (s, e) => HandleCheck(FirstNameOnlyCheck);
@@ -67,7 +79,7 @@ namespace My_clinic
             AddressBox.IsReadOnly = true;
             HealthBox.IsReadOnly = true;
             VisitDateBox.IsReadOnly = true;
-            NextVisitBox.IsReadOnly = true;
+            NextVisitBox.IsEnabled = false;
             CycleEditBox.IsReadOnly = true;
 
             // ضمان ظهور النص بلون واضح
@@ -89,7 +101,6 @@ namespace My_clinic
             AddressBox.Foreground = blackBrush;
             HealthBox.Foreground = blackBrush;
             VisitDateBox.Foreground = blackBrush;
-            NextVisitBox.Foreground = blackBrush;
             CycleEditBox.Foreground = blackBrush;
         }
 
@@ -228,7 +239,7 @@ namespace My_clinic
                 {
                     if (textBlock != null && textBlock.FontSize == 12 && textBlock.FontWeight == FontWeights.SemiBold)
                     {
-                        if (textBlock.Text == "المبلغ الكلي" || textBlock.Text == "المدفوع" || textBlock.Text == "الباقي")
+                        if (Localization.Loc.Is(textBlock.Text, "المبلغ الكلي") || Localization.Loc.Is(textBlock.Text, "المدفوع") || Localization.Loc.Is(textBlock.Text, "الباقي"))
                         {
                             textBlock.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(textColor));
                         }
@@ -408,7 +419,7 @@ namespace My_clinic
             AddressBox.Text = "";
             HealthBox.Text = "";
             VisitDateBox.Text = DateTime.Now.ToString("yyyy/MM/dd");
-            NextVisitBox.Text = "";
+            NextVisitBox.SelectedDate = null;
             CycleEditBox.Text = "0";
 
             selectedPatient = null;
@@ -417,6 +428,7 @@ namespace My_clinic
             // إعادة تعيين مظهر حقول الأسماء
             ResetNameFieldsAppearance();
 
+            ShowPersonalInfo();
             EnableEditMode();
             FnameBox.Focus();
         }
@@ -453,7 +465,7 @@ namespace My_clinic
             AddressBox.IsReadOnly = false;
             HealthBox.IsReadOnly = false;
             VisitDateBox.IsReadOnly = false;
-            NextVisitBox.IsReadOnly = false;
+            NextVisitBox.IsEnabled = true;
             CycleEditBox.IsReadOnly = false;
 
             SetTextVisibility(); // ضمان ظهور النص
@@ -485,7 +497,7 @@ namespace My_clinic
             AddressBox.IsReadOnly = true;
             HealthBox.IsReadOnly = true;
             VisitDateBox.IsReadOnly = true;
-            NextVisitBox.IsReadOnly = true;
+            NextVisitBox.IsEnabled = false;
             CycleEditBox.IsReadOnly = true;
 
             // إعادة تعيين مظهر حقول الأسماء
@@ -654,6 +666,15 @@ namespace My_clinic
 
         }
 
+        private void LanguageMenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show("سيُعاد تشغيل البرنامج لتطبيق اللغة الجديدة.\nهل تريد المتابعة؟", "اللغة",
+                    MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
+            Localization.Loc.SwitchLanguageAndRestart(
+                Localization.Loc.IsEnglish ? Localization.Loc.Arabic : Localization.Loc.English);
+        }
+
         private void ExitMenuItem_Click(object sender, RoutedEventArgs e)
         {
             Application.Current.Shutdown();
@@ -715,28 +736,130 @@ namespace My_clinic
             SearchBox.SelectAll();
         }
 
+        private static bool TryParseVisitDate(string? text, out DateTime date) =>
+            Helpers.NextVisitHelper.TryParse(text, out date);
+
+        /// <summary>
+        /// قراءة الزيارة القادمة من أداة الاختيار: null = لا موعد، وإلا تاريخ بصيغة yyyy/MM/dd
+        /// (التقويم لا يقبل تاريخاً غير صحيح، لذلك لا تفشل القراءة)
+        /// </summary>
+        private bool TryReadNextVisit(out string? value)
+        {
+            NextVisitBox.CommitText();
+            value = Helpers.NextVisitHelper.Format(NextVisitBox.SelectedDate);
+            return true;
+        }
+
+        private void OnNextVisitSaved(int patientId, string? value)
+        {
+            var patient = allPatients.FirstOrDefault(p => p.Id == patientId);
+            if (patient != null) patient.NextVisit = value;
+            if (selectedPatient?.Id == patientId && !isEditMode)
+            {
+                selectedPatient.NextVisit = value;
+                NextVisitBox.SelectedDate = Helpers.NextVisitHelper.Parse(value);
+            }
+            RefreshVisitDashboard();
+        }
+
+        private void NextVisitBox_DateChanged(object? sender, EventArgs e)
+        {
+            if (isEditMode) SaveButton.IsEnabled = true;
+        }
+
         private void RefreshVisitDashboard()
         {
             var today = DateTime.Today;
             var visits = allPatients
                 .Select(patient => new
                 {
+                    Id = (int?)patient.Id,
                     Name = $"{patient.Fname} {patient.Midname} {patient.Lastname}".Trim(),
                     Date = DateTime.TryParse(patient.VisitDate, out var date) ? (DateTime?)date.Date : null
                 })
                 .ToList();
 
+            // Id يُستخدم لفتح صفحة المريض عند النقر على الاسم
             var todayNames = visits.Where(visit => visit.Date == today)
-                .Select(visit => visit.Name)
-                .OrderBy(name => name)
+                .Select(visit => new { visit.Id, visit.Name })
+                .OrderBy(visit => visit.Name)
                 .ToList();
             TodayVisitNames.ItemsSource = todayNames;
             TodayVisitSummary.Text = todayNames.Count == 0 ? "لا توجد زيارات مسجلة اليوم" : $"عدد الزيارات: {todayNames.Count}";
 
-            var nextDate = visits.Where(visit => visit.Date > today).Min(visit => visit.Date);
-            NextVisitSummary.Text = nextDate is DateTime dateValue
-                ? dateValue.ToString("yyyy/MM/dd", System.Globalization.CultureInfo.InvariantCulture)
-                : "لا توجد تواريخ زيارة مستقبلية مسجلة";
+            RefreshUpcomingVisits();
+        }
+
+        private static readonly string[] ArabicWeekdays =
+            { "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت" };
+
+        /// <summary>
+        /// الفترة المختارة لبطاقة "الزيارات القادمة". null في "إلى" = بلا نهاية
+        /// </summary>
+        private (DateTime From, DateTime? To, bool IsDefaultRange) GetUpcomingRange()
+        {
+            var today = DateTime.Today;
+            string tag = (UpcomingRangeCombo.SelectedItem as ComboBoxItem)?.Tag as string ?? "7";
+            return tag switch
+            {
+                "all" => (today, null, true),
+                "custom" => (UpcomingFromPicker.SelectedDate?.Date ?? today, UpcomingToPicker.SelectedDate?.Date, false),
+                _ => (today, today.AddDays(int.TryParse(tag, out int days) ? days : 7), false)
+            };
+        }
+
+        /// <summary>
+        /// الزيارات القادمة ضمن الفترة المختارة، مجمعة تحت عنوان كل يوم ومرتبة من الأقرب
+        /// </summary>
+        private void RefreshUpcomingVisits()
+        {
+            var today = DateTime.Today;
+            var (from, to, isAll) = GetUpcomingRange();
+
+            var visits = allPatients
+                .Select(patient => new
+                {
+                    Id = (int?)patient.Id,
+                    Name = $"{patient.Fname} {patient.Midname} {patient.Lastname}".Trim(),
+                    Day = TryParseVisitDate(patient.NextVisit, out var next) ? (DateTime?)next.Date : null
+                })
+                .Where(visit => visit.Day is DateTime d && d >= from && (to == null || d <= to))
+                .OrderBy(visit => visit.Day).ThenBy(visit => visit.Name)
+                .ToList();
+
+            DateTime? previousDay = null;
+            var rows = visits.Select(visit =>
+            {
+                var day = visit.Day!.Value;
+                bool first = day != previousDay;
+                previousDay = day;
+                string date = day.ToString("yyyy/MM/dd", System.Globalization.CultureInfo.InvariantCulture);
+                string header = day == today ? Localization.Loc.T("اليوم")
+                    : day == today.AddDays(1) ? Localization.Loc.T("غداً")
+                    : $"{Localization.Loc.T(ArabicWeekdays[(int)day.DayOfWeek])} {date}";
+                return new { visit.Id, visit.Name, DayHeader = "📅 " + header, ShowHeader = first };
+            }).ToList();
+
+            NextVisitNames.ItemsSource = rows;
+            NextVisitSummary.Text = rows.Count > 0
+                ? $"عدد المواعيد: {rows.Count}"
+                : isAll ? "لا توجد زيارات قادمة مسجلة" : "لا توجد مواعيد في هذه الفترة";
+        }
+
+        private void UpcomingRange_Changed(object sender, SelectionChangedEventArgs e)
+        {
+            if (!IsLoaded) return;
+            if (ReferenceEquals(sender, UpcomingRangeCombo))
+            {
+                bool custom = (UpcomingRangeCombo.SelectedItem as ComboBoxItem)?.Tag as string == "custom";
+                UpcomingCustomRange.Visibility = custom ? Visibility.Visible : Visibility.Collapsed;
+                if (custom && UpcomingFromPicker.SelectedDate == null)
+                {
+                    UpcomingFromPicker.SelectedDate = DateTime.Today;
+                    UpcomingToPicker.SelectedDate = DateTime.Today.AddDays(7);
+                }
+            }
+            RefreshUpcomingVisits();
         }
 
         private void RefreshVisitActivity()
@@ -753,19 +876,21 @@ namespace My_clinic
             var ranking = allPatients.Where(patient => visitDays.Contains(patient.Id))
                 .Select(patient => new
                 {
+                    patient.Id,
                     Name = $"{patient.Fname} {patient.Midname} {patient.Lastname}".Trim(),
                     LastVisit = visitDays[patient.Id].Max(),
                     Count = visitDays[patient.Id].Count()
                 })
                 .ToList();
 
-            var empty = new { Name = "لا توجد زيارات مسجلة", Detail = "" };
+            // Id يُستخدم لفتح صفحة المريض عند النقر على الاسم (null للسطر الفارغ)
+            var empty = new { Id = (int?)null, Name = "لا توجد زيارات مسجلة", Detail = "" };
             FrequentVisitors.ItemsSource = ranking.OrderByDescending(row => row.Count)
                 .ThenByDescending(row => row.LastVisit).ThenBy(row => row.Name).Take(5)
-                .Select(row => new { row.Name, Detail = $"{row.Count} أيام زيارة" }).DefaultIfEmpty(empty).ToList();
+                .Select(row => new { Id = (int?)row.Id, row.Name, Detail = $"{row.Count} أيام زيارة" }).DefaultIfEmpty(empty).ToList();
             RecentVisitors.ItemsSource = ranking.OrderByDescending(row => row.LastVisit)
                 .ThenBy(row => row.Name).Take(5)
-                .Select(row => new { row.Name, Detail = row.LastVisit.ToString("yyyy/MM/dd", System.Globalization.CultureInfo.InvariantCulture) })
+                .Select(row => new { Id = (int?)row.Id, row.Name, Detail = row.LastVisit.ToString("yyyy/MM/dd", System.Globalization.CultureInfo.InvariantCulture) })
                 .DefaultIfEmpty(empty).ToList();
 
             var firstDay = today.AddDays(-6);
@@ -958,11 +1083,13 @@ namespace My_clinic
                 }
                 catch { }
                 DisableEditMode();
+                HidePersonalInfo();
                 return;
             }
 
             dynamic selected = PatientsList.SelectedItem;
             selectedPatient = selected.Patient;
+            ShowPersonalInfo();
 
             // تعبئة الحقول بالبيانات مع التأكد من عدم وجود قيم null
             FnameBox.Text = selectedPatient.Fname ?? "";
@@ -973,7 +1100,7 @@ namespace My_clinic
             AddressBox.Text = selectedPatient.Address ?? "";
             HealthBox.Text = selectedPatient.HealthSt ?? "";
             VisitDateBox.Text = selectedPatient.VisitDate ?? "";
-            NextVisitBox.Text = selectedPatient.NextVisit?.ToString() ?? "";
+            NextVisitBox.SelectedDate = Helpers.NextVisitHelper.Parse(selectedPatient.NextVisit);
             AgeBox.Text = selectedPatient.Age?.ToString() ?? "";
 
             // تحديد العنصر المناسب في ComboBox
@@ -1084,6 +1211,7 @@ namespace My_clinic
                 {
                     return;
                 }
+                if (!TryReadNextVisit(out string? nextVisitDate)) return;
 
                 // التحقق من وجود مريض مطابق قبل الإضافة
                 string firstName = FnameBox.Text.Trim();
@@ -1126,7 +1254,7 @@ namespace My_clinic
                     Address = AddressBox.Text.Trim(),
                     HealthSt = HealthBox.Text.Trim(),
                     VisitDate = string.IsNullOrWhiteSpace(VisitDateBox.Text) ? DateTime.Now.ToString("yyyy/MM/dd") : VisitDateBox.Text.Trim(),
-                    NextVisit = int.TryParse(NextVisitBox.Text.Trim(), out int nextVisit) ? nextVisit : (int?)null,
+                    NextVisit = nextVisitDate,
                     Cycle = int.TryParse(CycleEditBox.Text.Trim(), out int cycle) ? cycle : 0
                 };
 
@@ -1165,6 +1293,7 @@ namespace My_clinic
                 {
                     return;
                 }
+                if (!TryReadNextVisit(out string? nextVisitDate)) return;
 
                 var dbPatient = context.Infos.FirstOrDefault(i => i.Id == selectedPatient.Id);
                 if (dbPatient == null) return;
@@ -1179,7 +1308,7 @@ namespace My_clinic
                 dbPatient.Address = AddressBox.Text.Trim();
                 dbPatient.HealthSt = HealthBox.Text.Trim();
                 dbPatient.VisitDate = VisitDateBox.Text.Trim();
-                dbPatient.NextVisit = int.TryParse(NextVisitBox.Text.Trim(), out int nextVisit) ? nextVisit : (int?)null;
+                dbPatient.NextVisit = nextVisitDate;
                 dbPatient.Cycle = int.TryParse(CycleEditBox.Text.Trim(), out int cycle) ? cycle : 0;
 
                 context.SaveChanges();
@@ -1331,13 +1460,167 @@ namespace My_clinic
             LoadFinancialData();
         }
 
+        /// <summary>
+        /// النقر على مريض محدد مسبقاً يعيد إظهار لوحة المعلومات بعد إخفائها
+        /// </summary>
+        private void PatientsList_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (PatientsList.SelectedItem == null) return;
+            if (ItemsControl.ContainerFromElement(PatientsList, e.OriginalSource as DependencyObject) is ListBoxItem)
+                ShowPersonalInfo();
+        }
+
+        private bool _personalInfoShown;
+
+        /// <summary>
+        /// إظهار لوحة المعلومات والدورات بنزول سلس مثل الستارة
+        /// </summary>
+        private void ShowPersonalInfo()
+        {
+            if (_personalInfoShown) return;
+            _personalInfoShown = true;
+
+            PersonalInfoHost.Visibility = Visibility.Visible;
+            double from = PersonalInfoHost.ActualHeight; // قد تكون في منتصف حركة إخفاء
+            PersonalInfoHost.UpdateLayout();
+            double width = PersonalInfoHost.ActualWidth > 0 ? PersonalInfoHost.ActualWidth : double.PositiveInfinity;
+            PersonalInfoPanel.Measure(new Size(width, double.PositiveInfinity));
+            double to = PersonalInfoPanel.DesiredSize.Height;
+
+            AnimateCurtain(from, to, () =>
+            {
+                // بعد انتهاء الحركة: ارتفاع تلقائي ليتكيف مع تغيّر المحتوى
+                PersonalInfoHost.BeginAnimation(HeightProperty, null);
+                PersonalInfoHost.Height = double.NaN;
+            });
+        }
+
+        /// <summary>
+        /// إخفاء لوحة المعلومات والدورات بصعود سلس مثل الستارة
+        /// </summary>
+        private void HidePersonalInfo()
+        {
+            if (!_personalInfoShown) return;
+            _personalInfoShown = false;
+
+            AnimateCurtain(PersonalInfoHost.ActualHeight, 0, () =>
+            {
+                PersonalInfoHost.BeginAnimation(HeightProperty, null);
+                PersonalInfoHost.Height = 0;
+                PersonalInfoHost.Visibility = Visibility.Collapsed; // لا تصلها Tab وهي مخفية
+            });
+        }
+
+        private void CurtainToggle_Click(object sender, RoutedEventArgs e)
+        {
+            if (_personalInfoShown) HidePersonalInfo();
+            else ShowPersonalInfo();
+        }
+
+        /// <summary>
+        /// تدوير سهم الستارة: للأسفل (▼) واللوحة مخفية، وللأعلى (▲) وهي ظاهرة
+        /// </summary>
+        private void RotateCurtainArrow(bool shown)
+        {
+            if (CurtainToggle.Template?.FindName("ChevronRotate", CurtainToggle) is not RotateTransform rotate)
+                return;
+            rotate.BeginAnimation(RotateTransform.AngleProperty,
+                new System.Windows.Media.Animation.DoubleAnimation(shown ? 180 : 0, TimeSpan.FromMilliseconds(350))
+                {
+                    EasingFunction = new System.Windows.Media.Animation.CubicEase
+                    {
+                        EasingMode = System.Windows.Media.Animation.EasingMode.EaseInOut
+                    }
+                });
+        }
+
+        private void AnimateCurtain(double from, double to, Action onCompleted)
+        {
+            RotateCurtainArrow(_personalInfoShown);
+            bool showing = _personalInfoShown;
+            var anim = new System.Windows.Media.Animation.DoubleAnimation(from, to, TimeSpan.FromMilliseconds(350))
+            {
+                EasingFunction = new System.Windows.Media.Animation.CubicEase
+                {
+                    EasingMode = System.Windows.Media.Animation.EasingMode.EaseInOut
+                }
+            };
+            anim.Completed += (s, e) =>
+            {
+                // تجاهل نهاية حركة قديمة إذا انعكس الاتجاه أثناءها
+                if (_personalInfoShown == showing) onCompleted();
+            };
+            PersonalInfoHost.BeginAnimation(HeightProperty, anim, System.Windows.Media.Animation.HandoffBehavior.SnapshotAndReplace);
+        }
+
+        /// <summary>
+        /// إخفاء لوحة المعلومات والدورات عند خروج الماوس منها،
+        /// إلا أثناء الإضافة/التعديل أو عند فتح قائمة منسدلة داخلها
+        /// </summary>
+        private void PersonalInfoPanel_MouseLeave(object sender, MouseEventArgs e)
+        {
+            if (isEditMode) return;
+            if (GenderCombo.IsDropDownOpen || CycleCombo.IsDropDownOpen) return;
+            HidePersonalInfo();
+        }
+
         private void PatientsList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (PatientsList.SelectedItem == null) return;
 
             dynamic selected = PatientsList.SelectedItem;
-            var patient = selected.Patient;
+            var patient = (Info)selected.Patient;
 
+            // النقر المزدوج يقع عند الضغط الثاني: نؤجل الفتح حتى رفع الزر
+            // حتى لا يقع الرفع على خريطة الأسنان في الصفحة الجديدة فيُحسب نقرة على سن
+            if (Mouse.LeftButton != MouseButtonState.Pressed)
+            {
+                OpenPatientDetails(patient);
+                return;
+            }
+
+            MouseButtonEventHandler? onUp = null;
+            onUp = (_, _) =>
+            {
+                PreviewMouseLeftButtonUp -= onUp;
+                // يُكمل الرفع طريقه في القائمة (تحرير الماوس)، والصفحة تُفتح بعده
+                Dispatcher.BeginInvoke(() => OpenPatientDetails(patient));
+            };
+            PreviewMouseLeftButtonUp += onUp;
+        }
+
+        /// <summary>
+        /// نقرة واحدة على اسم في بطاقات النافذة الرئيسية (زيارات اليوم، الزيارات القادمة،
+        /// أكثر المرضى زيارة، آخر المرضى زيارة) تفتح صفحة المريض
+        /// </summary>
+        private object? _pressedVisitRow;
+
+        /// <summary>
+        /// الضغط يسجّل السطر فقط؛ الفتح عند رفع الزر. لو فُتحت الصفحة عند الضغط لوقع رفع الزر
+        /// على خريطة الأسنان في الصفحة الجديدة وحُسب نقرة على السن الذي تحت المؤشر.
+        /// </summary>
+        private void VisitRankingRow_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            // النقرة الثانية من نقر مزدوج لا تفتح الصفحة مرة أخرى
+            _pressedVisitRow = e.ClickCount == 1 ? sender : null;
+        }
+
+        private void VisitRankingRow_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            bool sameRow = ReferenceEquals(sender, _pressedVisitRow);
+            _pressedVisitRow = null;
+            if (!sameRow) return;
+            if (sender is not FrameworkElement { DataContext: { } row }) return;
+            if (row.GetType().GetProperty("Id")?.GetValue(row) is not int id) return;
+
+            var patient = allPatients.FirstOrDefault(p => p.Id == id);
+            if (patient == null) return;
+            e.Handled = true;
+            OpenPatientDetails(patient);
+        }
+
+        private void OpenPatientDetails(Info patient)
+        {
             string fullName = $"{patient.Fname} {patient.Midname} {patient.Lastname}";
             var detailsWindow = new PatientDetailsWindow(fullName, patient);
 
@@ -1499,11 +1782,12 @@ namespace My_clinic
             AddressBox.Text = "";
             HealthBox.Text = "";
             VisitDateBox.Text = "";
-            NextVisitBox.Text = "";
+            NextVisitBox.SelectedDate = null;
             CycleEditBox.Text = "";
 
             selectedPatient = null;
             PatientsList.SelectedItem = null;
+            HidePersonalInfo();
         }
 
         #endregion

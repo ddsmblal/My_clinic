@@ -1,8 +1,9 @@
 <Window Icon="/Clinic.ico" x:Class="My_clinic.QuickSessionDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:My_clinic"
         Title="إنجاز مرحلة عمل"
-        Width="440"
+        Width="480"
         SizeToContent="Height"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner"
@@ -76,6 +77,19 @@
                          ToolTip="الساعة بصيغة 24 ساعة، مثل 14:30"/>
             </StackPanel>
         </Grid>
+
+        <!-- عدة أسنان: الدفعة تُسجل على سن واحد فقط حتى لا يتكرر المبلغ -->
+        <StackPanel x:Name="PayToothPanel" Orientation="Horizontal" Margin="0,0,0,12" Visibility="Collapsed">
+            <TextBlock Text="تسجيل الدفعة على السن:" FontWeight="Bold" FontSize="13"
+                       VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <ComboBox x:Name="PayToothCombo" Width="90" Height="30" FontSize="14"
+                      VerticalContentAlignment="Center"/>
+            <TextBlock Text="(باقي الأسنان بدون دفعة)" Foreground="#777" FontSize="12"
+                       VerticalAlignment="Center" Margin="8,0,0,0"/>
+        </StackPanel>
+
+        <TextBlock Text="📅 الموعد القادم" FontWeight="Bold" FontSize="13" Margin="0,0,0,5"/>
+        <local:NextVisitPicker x:Name="NextVisitBox" Margin="0,0,0,12"/>
 
         <CheckBox x:Name="EndStageCheck"
                   Content="✅ انتهت معالجة السن (end stage)"

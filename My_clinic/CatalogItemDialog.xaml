@@ -33,6 +33,16 @@
                  VerticalContentAlignment="Center"
                  Margin="0,0,0,12"/>
 
+        <TextBlock Text="الاسم بالإنجليزية" FontWeight="Bold" FontSize="13" Margin="0,0,0,5"/>
+        <TextBox x:Name="NameEnBox"
+                 FontSize="14"
+                 Height="34"
+                 Padding="8,4"
+                 MaxLength="100"
+                 VerticalContentAlignment="Center"
+                 FlowDirection="LeftToRight"
+                 Margin="0,0,0,12"/>
+
         <TextBlock Text="السعر" FontWeight="Bold" FontSize="13" Margin="0,0,0,5"/>
         <TextBox x:Name="PriceBox"
                  FontSize="14"

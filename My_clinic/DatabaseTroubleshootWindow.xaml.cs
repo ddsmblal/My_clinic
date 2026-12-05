@@ -177,7 +177,7 @@ namespace My_clinic
 
         private async void BtnRepairDatabase_Click(object sender, RoutedEventArgs e)
         {
-            var result = System.Windows.MessageBox.Show(
+            var result = MessageBox.Show(
                 "هل أنت متأكد من إصلاح قاعدة البيانات؟\nقد تستغرق هذه العملية وقتاً طويلاً.",
                 "تأكيد الإصلاح",
                 MessageBoxButton.YesNo,
@@ -272,8 +272,8 @@ namespace My_clinic
             try
             {
                 using var saveDialog = new WinForms.SaveFileDialog();
-                saveDialog.Title = "حفظ سجل استكشاف الأخطاء";
-                saveDialog.Filter = "ملفات نصية (*.txt)|*.txt|جميع الملفات (*.*)|*.*";
+                saveDialog.Title = Localization.Loc.T("حفظ سجل استكشاف الأخطاء");
+                saveDialog.Filter = Localization.Loc.T("ملفات نصية (*.txt)|*.txt|جميع الملفات (*.*)|*.*");
                 saveDialog.FileName = $"database_troubleshoot_{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.txt";
 
                 if (saveDialog.ShowDialog() == WinForms.DialogResult.OK)

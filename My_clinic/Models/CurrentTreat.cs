@@ -18,4 +18,7 @@ public partial class CurrentTreat
     public int? PaidAmount { get; set; }
 
     public int Cycle { get; set; }
+
+    /// <summary>الموعد القادم الذي حُدد عند تسجيل هذه الجلسة (yyyy/MM/dd)، null للجلسات القديمة</summary>
+    public string? NextVisit { get; set; }
 }

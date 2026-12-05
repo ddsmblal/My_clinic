@@ -43,7 +43,7 @@ namespace My_clinic.Models
                 entity.Property(e => e.Address).HasColumnName("address");
                 entity.Property(e => e.HealthSt).HasColumnName("health_st");
                 entity.Property(e => e.VisitDate).HasColumnName("visit_date");
-                entity.Property(e => e.NextVisit).HasColumnName("next_visit");
+                entity.Property(e => e.NextVisit).HasColumnName("next_visit").HasMaxLength(20);
                 entity.Property(e => e.Cycle).HasColumnName("cycle");
             });
 
@@ -74,6 +74,8 @@ namespace My_clinic.Models
                 entity.Property(e => e.CurrentTreat1).HasColumnName("current_treat");
                 entity.Property(e => e.PaidAmount).HasColumnName("paid_amount");
                 entity.Property(e => e.Cycle).HasColumnName("cycle");
+                // الموعد القادم المحدد مع الجلسة؛ يُضاف عند التشغيل عبر PatientSchemaHelper
+                entity.Property(e => e.NextVisit).HasColumnName("next_visit").HasMaxLength(20);
             });
 
             modelBuilder.Entity<List1>(entity =>
@@ -82,6 +84,7 @@ namespace My_clinic.Models
                 entity.ToTable("list1");
                 entity.Property(e => e.Id).HasColumnName("id").ValueGeneratedOnAdd();
                 entity.Property(e => e.Name).HasColumnName("name");
+                entity.Property(e => e.NameEn).HasColumnName("name_en").HasMaxLength(100);
                 entity.Property(e => e.Price).HasColumnName("price");
                 entity.Property(e => e.TreatmentCode).HasColumnName("TreatmentCode");
             });
@@ -92,6 +95,7 @@ namespace My_clinic.Models
                 entity.ToTable("list2");
                 entity.Property(e => e.Id).HasColumnName("id").ValueGeneratedOnAdd();
                 entity.Property(e => e.Name).HasColumnName("name");
+                entity.Property(e => e.NameEn).HasColumnName("name_en").HasMaxLength(100);
                 entity.Property(e => e.Price).HasColumnName("price");
                 entity.Property(e => e.TreatmentCode).HasColumnName("TreatmentCode");
             });
@@ -102,6 +106,7 @@ namespace My_clinic.Models
                 entity.ToTable("list3");
                 entity.Property(e => e.Id).HasColumnName("id").ValueGeneratedOnAdd();
                 entity.Property(e => e.Name).HasColumnName("name");
+                entity.Property(e => e.NameEn).HasColumnName("name_en").HasMaxLength(100);
                 entity.Property(e => e.Price).HasColumnName("price");
                 entity.Property(e => e.TreatmentCode).HasColumnName("TreatmentCode");
             });
@@ -112,6 +117,7 @@ namespace My_clinic.Models
                 entity.ToTable("list4");
                 entity.Property(e => e.Id).HasColumnName("id").ValueGeneratedOnAdd();
                 entity.Property(e => e.Name).HasColumnName("name");
+                entity.Property(e => e.NameEn).HasColumnName("name_en").HasMaxLength(100);
                 entity.Property(e => e.Price).HasColumnName("price");
                 entity.Property(e => e.TreatmentCode).HasColumnName("TreatmentCode");
             });
@@ -122,6 +128,7 @@ namespace My_clinic.Models
                 entity.ToTable("list5");
                 entity.Property(e => e.Id).HasColumnName("id").ValueGeneratedOnAdd();
                 entity.Property(e => e.Name).HasColumnName("name");
+                entity.Property(e => e.NameEn).HasColumnName("name_en").HasMaxLength(100);
                 entity.Property(e => e.Price).HasColumnName("price");
                 entity.Property(e => e.TreatmentCode).HasColumnName("TreatmentCode");
             });
@@ -132,6 +139,7 @@ namespace My_clinic.Models
                 entity.ToTable("list6");
                 entity.Property(e => e.Id).HasColumnName("id").ValueGeneratedOnAdd();
                 entity.Property(e => e.Name).HasColumnName("name");
+                entity.Property(e => e.NameEn).HasColumnName("name_en").HasMaxLength(100);
                 entity.Property(e => e.Price).HasColumnName("price");
                 entity.Property(e => e.TreatmentCode).HasColumnName("TreatmentCode");
             });
@@ -142,6 +150,7 @@ namespace My_clinic.Models
                 entity.ToTable("list7");
                 entity.Property(e => e.Id).HasColumnName("id").ValueGeneratedOnAdd();
                 entity.Property(e => e.Name).HasColumnName("name");
+                entity.Property(e => e.NameEn).HasColumnName("name_en").HasMaxLength(100);
                 entity.Property(e => e.Price).HasColumnName("price");
                 entity.Property(e => e.TreatmentCode).HasColumnName("TreatmentCode");
             });
@@ -152,6 +161,7 @@ namespace My_clinic.Models
                 entity.ToTable("list8");
                 entity.Property(e => e.Id).HasColumnName("id").ValueGeneratedOnAdd();
                 entity.Property(e => e.Name).HasColumnName("name");
+                entity.Property(e => e.NameEn).HasColumnName("name_en").HasMaxLength(100);
                 entity.Property(e => e.Price).HasColumnName("price");
                 entity.Property(e => e.TreatmentCode).HasColumnName("TreatmentCode");
             });

@@ -1,7 +1,7 @@
 <Window Icon="/Clinic.ico" x:Class="My_clinic.AboutWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="حول" Width="560" Height="495" MinWidth="380" MinHeight="300"
+        Title="حول" Width="560" Height="600" MinWidth="380" MinHeight="300"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         FlowDirection="RightToLeft" Background="#F8FAFC" FontFamily="Tahoma">
     <DockPanel Margin="24">
@@ -9,8 +9,32 @@
             <TextBlock Text="برنامج إدارة عيادة الأسنان" FontSize="24" FontWeight="Bold" Foreground="#102A43" TextWrapping="Wrap"/>
             <TextBlock Text="ميزات البرنامج" FontSize="16" Foreground="#486581" Margin="0,8,0,0"/>
         </StackPanel>
-        <Button DockPanel.Dock="Bottom" Content="إغلاق" IsCancel="True"
-                HorizontalAlignment="Left" Padding="24,8" Margin="0,16,0,0"/>
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0" LastChildFill="False">
+            <Button DockPanel.Dock="Left" Content="إغلاق" IsCancel="True" Padding="24,8"/>
+            <!-- رقم الإصدار + التحقق اليدوي من التحديثات -->
+            <Button DockPanel.Dock="Right" x:Name="CheckUpdatesButton" Content="🔄 التحقق من التحديثات"
+                    Click="CheckUpdates_Click" Padding="16,8" Cursor="Hand"/>
+            <TextBlock DockPanel.Dock="Right" x:Name="VersionText" VerticalAlignment="Center"
+                       Margin="0,0,12,0" FontSize="13" Foreground="#486581"/>
+        </DockPanel>
+        <Border DockPanel.Dock="Bottom" Margin="0,16,0,0" Padding="14,10"
+                Background="#EEF2F7" CornerRadius="6" BorderBrush="#D9E2EC" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="تواصل معنا" FontSize="15" FontWeight="Bold" Foreground="#102A43" Margin="0,0,0,8"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                    <TextBlock Text="البريد الإلكتروني:" FontSize="14" Foreground="#486581" Width="130"/>
+                    <TextBlock FontSize="14" FlowDirection="LeftToRight">
+                        <Hyperlink x:Name="EmailLink" Click="EmailLink_Click"><Run x:Name="EmailRun"/></Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+                <StackPanel x:Name="FacebookRow" Orientation="Horizontal">
+                    <TextBlock Text="صفحة الفيس بوك:" FontSize="14" Foreground="#486581" Width="130"/>
+                    <TextBlock FontSize="14" FlowDirection="LeftToRight">
+                        <Hyperlink x:Name="FacebookLink" Click="FacebookLink_Click"><Run x:Name="FacebookRun"/></Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+            </StackPanel>
+        </Border>
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel>
                 <StackPanel.Resources>

@@ -1,0 +1,1127 @@
+# Arabic<TAB>English. \n = newline. {0},{1}.. = placeholders. Lines starting with # are ignored.
+إغلاق	Close
+برنامج إدارة عيادة الأسنان	Dental Clinic Manager
+حول	About
+ميزات البرنامج	Features
+• إدارة صور الأشعة والصور الفوتوغرافية للمرضى.	• Manage patients' X-ray images and photos.
+• إنشاء نسخ احتياطية واستعادة البيانات.	• Create backups and restore data.
+• تسجيل بيانات المرضى وتعديلها والبحث بالاسم أو تصفية القائمة حسب الجلسات الحديثة.	• Register and edit patient records, search by name, or filter the list by recent sessions.
+• عرض تقارير مالية وعلاجية وإحصائيات المرضى مع رسوم بيانية.	• Financial and treatment reports and patient statistics with charts.
+• متابعة العلاجات والجلسات في ملفات المرضى.	• Track treatments and sessions in patient files.
+• متابعة تكاليف المعالجات والمدفوعات والأرصدة وعرض كشوف الحساب.	• Track treatment costs, payments and balances, and view account statements.
+• متابعة نشاط الزيارات على الصفحة الرئيسية، بما في ذلك أحدث الزيارات والأكثر تكراراً.	• Track visit activity on the home page, including the latest and most frequent visits.
+إظهار الدفعات	Show payments
+الأسنان التي عليها end stage فقط	Only teeth marked end stage
+الدورة:	Cycle:
+المعالجات المنجزة فقط	Completed treatments only
+حفظ الكشف كملف PDF باسم المريض مباشرة	Save the statement as a PDF named after the patient
+كشف حساب مريض	Patient account statement
+💾 حفظ PDF	💾 Save PDF
+🖨️ طباعة	🖨️ Print
+(إنهاء ✓)	(Finished ✓)
+(المنجزة فقط)	(completed only)
+|    المتبقي	|    Remaining
+|    المدفوع	|    Paid
+|    رصيد للمريض	|    Patient credit
+الإجمالي العام	Grand total
+التاريخ	Date
+التكلفة	Cost
+الجلسة / الدفعة	Session / payment
+الحالة	Status
+الدورة	Cycle
+الدورة {0}	Cycle {0}
+الدورة العلاجية {0}	Treatment cycle {0}
+السن	Tooth
+المجموع	Total
+المدفوع	Paid
+المريض	Patient
+المعالجة	Treatment
+الهاتف	Phone
+تم حفظ كشف الحساب:\n{0}\n\nهل تريد فتح الملف؟	Account statement saved:\n{0}\n\nDo you want to open the file?
+حفظ PDF	Save PDF
+حفظ كشف الحساب	Save account statement
+دفعة	Payment
+طابعة «Microsoft Print to PDF» غير مثبتة على هذا الجهاز.	The «Microsoft Print to PDF» printer is not installed on this computer.
+قيد العلاج	In progress
+كشف حساب - {0} - {1}	Account statement - {0} - {1}
+كل الدورات	All cycles
+لا توجد معالجات أو دفعات لهذا المريض.	No treatments or payments for this patient.
+لا توجد معالجات في هذه الدورة.	No treatments in this cycle.
+لا توجد معالجات منجزة في هذه الدورة.	No completed treatments in this cycle.
+مجموع الدفعات	Total payments
+مجموع السن {0}	Tooth {0} total
+مجموع المعالجات	Total treatments
+مجموع المعالجات المنجزة	Total completed treatments
+مريض	Patient
+ملخص الدورة {0}	Cycle {0} summary
+ملف PDF (*.pdf)|*.pdf	PDF file (*.pdf)|*.pdf
+منجزة ✓	Completed ✓
+يمكن تفعيلها من: لوحة التحكم ← تشغيل ميزات Windows أو إيقاف تشغيلها.	It can be enabled from: Control Panel → Turn Windows features on or off.
+✓ مسدد	✓ Paid off
+App() - تهيئة البرنامج	App() - application startup
+تعذر حفظ ملف التقرير.	Could not save the report file.
+تقرير خطأ	Error report
+تم حفظ تقرير مفصل في:\n{0}	A detailed report was saved to:\n{0}
+❌ فشل تشغيل البرنامج.\n\nالخطأ: {0}	❌ The application failed to start.\n\nError: {0}
+إدارة النسخ الاحتياطية لقاعدة البيانات	Database backup management
+إغلاق الاتصالات بقوة ثم النسخ	Force-close connections, then copy
+إنشاء نسخة احتياطية	Create backup
+اختر مجلد حفظ النسخة الاحتياطية:	Choose the backup destination folder:
+اختر ملف النسخة الاحتياطية	Choose backup file
+اختر ملف النسخة الاحتياطية للاستعادة:	Choose the backup file to restore:
+استعادة قاعدة البيانات	Restore database
+استعادة قاعدة البيانات بالطريقة العادية	Restore the database normally
+استعادة قسرية إذا فشلت الطريقة العادية	Forced restore if the normal method fails
+اسم ملف النسخة الاحتياطية:	Backup file name:
+النسخ الاحتياطي واستعادة قاعدة البيانات	Database backup and restore
+تصفح...	Browse...
+عرض معلومات النسخة الاحتياطية	Show backup information
+مسار ملف النسخة الاحتياطية (.mdf)	Backup file path (.mdf)
+معاينة	Preview
+نسخ خارجي (إذا فشلت الطرق الأخرى)	External copy (if other methods fail)
+⚠️ تحذير مهم: ستقوم هذه العملية بحذف جميع البيانات الحالية واستبدالها بالنسخة الاحتياطية المحددة!	⚠️ Important: this will delete all current data and replace it with the selected backup!
+⚡ استعادة قسرية	⚡ Forced restore
+✅ أؤكد أنني أريد استعادة النسخة الاحتياطية وحذف جميع البيانات الحالية	✅ I confirm I want to restore the backup and delete all current data
+🔄 استعادة قاعدة البيانات	🔄 Restore database
+🔧 استكشاف الأخطاء	🔧 Troubleshooting
+أدخل مسار مجلد النسخ الاحتياطية:	Enter the backup folder path:
+إعادة تشغيل SQL LocalDB...	Restarting SQL LocalDB...
+إغلاق اتصالات قاعدة البيانات...	Closing database connections...
+إغلاق الاتصالات بقوة...	Force-closing connections...
+إغلاق جميع اتصالات قاعدة البيانات...	Closing all database connections...
+اختر مجلد حفظ النسخة الاحتياطية	Choose the backup destination folder
+اختيار المجلد	Select folder
+استكشاف الأخطاء	Troubleshooting
+المرضى: {0} | العلاجات: {1} | حجم قاعدة البيانات: {2}	Patients: {0} | Treatments: {1} | Database size: {2}
+تأكد من سلامة الملف قبل المتابعة.	Make sure the file is intact before continuing.
+تأكيد الاستعادة	Confirm restore
+تأكيد الاستعادة القسرية	Confirm forced restore
+تحذير	Warning
+تم إعادة تشغيل SQL LocalDB بنجاح	SQL LocalDB restarted successfully
+تم إنشاء النسخة الاحتياطية بنجاح ({0})	Backup created successfully ({0})
+تم إنشاء النسخة الاحتياطية بنجاح بعد إغلاق الاتصالات	Backup created successfully after closing connections
+تم إنشاء النسخة الاحتياطية بنجاح!\nالمسار: {0}\nالحجم: {1}	Backup created successfully!\nPath: {0}\nSize: {1}
+تم إنشاء ملف النسخ	Copy script created
+تم إنشاء ملف النسخ الاحتياطي:\n{0}	Backup script created:\n{0}
+تم استعادة قاعدة البيانات بنجاح!	Database restored successfully!
+تم استعادة قاعدة البيانات بنجاح!\n\nهل تريد إعادة تشغيل التطبيق الآن؟	Database restored successfully!\n\nDo you want to restart the application now?
+تم الاستعادة القسرية بنجاح!	Forced restore completed successfully!
+تنظيف الذاكرة...	Cleaning up memory...
+جاري إنشاء النسخة الاحتياطية...	Creating backup...
+جاري استعادة قاعدة البيانات...	Restoring database...
+جاري الاستعادة القسرية...	Running forced restore...
+جاري فحص الملف...	Checking file...
+حدث خطأ أثناء إنشاء النسخة الاحتياطية:\n{0}	An error occurred while creating the backup:\n{0}
+حدث خطأ أثناء استعادة قاعدة البيانات:\n{0}	An error occurred while restoring the database:\n{0}
+حدث خطأ أثناء الاستعادة القسرية:\n{0}	An error occurred during the forced restore:\n{0}
+خطأ	Error
+خطأ في إنشاء النسخ الخارجي: {0}	Error creating the external copy: {0}
+خطأ في إنشاء مجلد النسخ الاحتياطية: {0}	Error creating the backup folder: {0}
+خطأ في اختيار الملف: {0}	Error selecting the file: {0}
+خطأ في الاتصال بقاعدة البيانات	Database connection error
+خطأ في تحميل معلومات قاعدة البيانات: {0}	Error loading database information: {0}
+خطأ في تهيئة قاعدة البيانات: {0}	Error initializing the database: {0}
+خطأ في قراءة معلومات الملف:\n{0}	Error reading file information:\n{0}
+خطأ: {0}	Error: {0}
+خطأ: لا يمكن الوصول لقاعدة البيانات	Error: cannot access the database
+سيتم إغلاق جميع اتصالات قاعدة البيانات بقوة.\nهل تريد المتابعة؟	All database connections will be force-closed.\nDo you want to continue?
+سيتم إغلاق جميع الاتصالات بقوة ثم استعادة قاعدة البيانات!	All connections will be force-closed and the database restored!
+سيتم إنشاء ملف .bat لنسخ قاعدة البيانات من خارج التطبيق.	A .bat file will be created to copy the database from outside the application.
+سيتم حذف جميع البيانات الحالية!	All current data will be deleted!
+غير محدد	Not specified
+فشل في إعادة التشغيل: {0}	Restart failed: {0}
+فشل في استعادة قاعدة البيانات: {0}	Failed to restore the database: {0}
+فشل في الاستعادة القسرية: {0}	Forced restore failed: {0}
+فشل في الاستعادة: {0}	Restore failed: {0}
+فشل في العملية:\n{0}	Operation failed:\n{0}
+فشل في نسخ قاعدة البيانات: {0}	Failed to copy the database: {0}
+فشل: {0}	Failed: {0}
+قد تفشل عملية الاستعادة أو تؤدي إلى فقدان البيانات.	The restore may fail or cause data loss.
+معاينة النسخة الاحتياطية	Backup preview
+ملف النسخة الاحتياطية غير موجود	Backup file not found
+ملفات قاعدة البيانات (*.mdf)|*.mdf|جميع الملفات (*.*)|*.*	Database files (*.mdf)|*.mdf|All files (*.*)|*.*
+نجح	Success
+نجحت الاستعادة	Restore succeeded
+نسخ خارجي	External copy
+نسخ ملف قاعدة البيانات...	Copying database file...
+هل أنت متأكد من استعادة قاعدة البيانات؟\nسيتم حذف جميع البيانات الحالية!	Are you sure you want to restore the database?\nAll current data will be deleted!
+هل أنت متأكد من الاستعادة القسرية؟	Are you sure you want to run a forced restore?
+هل تريد إعادة تشغيل SQL LocalDB لحل المشاكل؟	Do you want to restart SQL LocalDB to fix the problems?
+هل تريد إغلاق التطبيق وتشغيل ملف النسخ؟	Do you want to close the application and run the copy script?
+هل تريد إنشاء ملف النسخ؟	Do you want to create the copy script?
+يجب عليك إغلاق التطبيق وتشغيل الملف المُنشأ.	You must close the application and run the generated file.
+يرجى إدخال اسم للنسخة الاحتياطية	Please enter a name for the backup
+يرجى اختيار مجلد النسخ الاحتياطية أولاً	Please choose the backup folder first
+يرجى اختيار مجلد للنسخة الاحتياطية	Please choose a folder for the backup
+يرجى اختيار ملف النسخة الاحتياطية	Please choose the backup file
+يرجى اختيار ملف النسخة الاحتياطية أولاً	Please choose the backup file first
+يرجى تأكيد عملية الاستعادة	Please confirm the restore operation
+يمكنك المتابعة بأمان لاستعادة قاعدة البيانات.	You can safely continue restoring the database.
+⏰ تاريخ إنشاء الملف: {0}	⏰ File created: {0}
+✅ صحة الملف: {0}	✅ File health: {0}
+📁 اسم الملف: {0}	📁 File name: {0}
+📅 تاريخ النسخة: {0}	📅 Backup date: {0}
+📊 حجم الملف: {0}	📊 File size: {0}
+📋 معلومات النسخة الاحتياطية	📋 Backup information
+📝 ملف Log: {0}	📝 Log file: {0}
+🔄 آخر تعديل: {0}	🔄 Last modified: {0}
+🔴 تحذير: هذا الملف قد يكون تالف!	🔴 Warning: this file may be corrupted!
+🟢 هذا الملف صالح للاستعادة	🟢 This file is valid for restore
+أيقونة خريطة الأسنان	Tooth chart icon
+إلغاء	Cancel
+اسم المعالجة	Treatment name
+السعر	Price
+صنف معالجة	Treatment item
+✏️ تعديل صنف	✏️ Edit item
+💾 حفظ في الإعدادات	💾 Save to settings
+اسم المعالجة طويل، الحد الأقصى {0} حرفاً.	Treatment name is too long; the maximum is {0} characters.
+القائمة: {0}	List: {0}
+تنبيه	Notice
+يرجى إدخال سعر صحيح (رقم صحيح بدون كسور).	Please enter a valid price (a whole number without fractions).
+يرجى كتابة اسم المعالجة.	Please enter the treatment name.
+✏️ تعديل اسم المعالجة وسعرها	✏️ Edit treatment name and price
+➕ إضافة صنف جديد	➕ Add new item
+أدوات استكشاف الأخطاء وإصلاح قاعدة البيانات	Database troubleshooting and repair tools
+إصلاح قاعدة البيانات	Repair database
+إعادة تشغيل الخدمات	Restart services
+إغلاق الاتصالات بقوة	Force-close connections
+استكشاف أخطاء قاعدة البيانات وإصلاحها	Database troubleshooting and repair
+العثور على العمليات المانعة	Find blocking processes
+حفظ السجل	Save log
+فحص الاتصال	Test connection
+مسح السجل	Clear log
+=== انتهاء جلسة استكشاف الأخطاء ===	=== Troubleshooting session ended ===
+=== بدء جلسة استكشاف الأخطاء ===	=== Troubleshooting session started ===
+=== تم مسح السجل ===	=== Log cleared ===
+إصلاح الأخطاء المكتشفة...	Fixing detected errors...
+إصلاح قاعدة البيانات...	Repairing database...
+إعادة تشغيل الخدمات...	Restarting services...
+إعادة تشغيل خدمات قاعدة البيانات...	Restarting database services...
+إغلاق الاتصالات...	Closing connections...
+إمكانية الاتصال: {0}	Can connect: {0}
+الاتصال سليم	Connection is healthy
+الاستجابة: {0}	Response: {0}
+البحث عن العمليات التي تستخدم قاعدة البيانات...	Searching for processes using the database...
+البحث عن العمليات...	Searching for processes...
+الوقت: {0}	Time: {0}
+انتهت عملية إغلاق الاتصالات	Finished closing connections
+بدء عملية إصلاح قاعدة البيانات...	Starting database repair...
+تأكيد الإصلاح	Confirm repair
+تاريخ آخر تعديل: {0}	Last modified: {0}
+تحذير: ملف قاعدة البيانات غير موجود!	Warning: the database file does not exist!
+تم إصلاح قاعدة البيانات بنجاح	Database repaired successfully
+تم إعادة التشغيل بنجاح	Restarted successfully
+تم إعادة تشغيل خدمات قاعدة البيانات بنجاح	Database services restarted successfully
+تم إغلاق اتصالات Entity Framework بنجاح	Entity Framework connections closed successfully
+تم إغلاق الاتصالات	Connections closed
+تم إغلاق جميع اتصالات SQL Server	All SQL Server connections closed
+تم الإصلاح بنجاح	Repaired successfully
+تم العثور على {0} عملية	Found {0} process(es)
+تم العثور على {0} عملية:	Found {0} process(es):
+تم حفظ السجل	Log saved
+تم حفظ السجل في: {0}	Log saved to: {0}
+تم فحص قاعدة البيانات بنجاح	Database checked successfully
+تم مسح السجل	Log cleared
+جاري إغلاق جميع الاتصالات بقوة...	Force-closing all connections...
+جاري فحص الاتصال بقاعدة البيانات...	Testing the database connection...
+حالة الاتصال بعد إعادة التشغيل: {0}	Connection status after restart: {0}
+حالة الاتصال: {0}	Connection status: {0}
+حالة الملف: {0}	File status: {0}
+حجم ملف قاعدة البيانات: {0}	Database file size: {0}
+حفظ سجل استكشاف الأخطاء	Save troubleshooting log
+خطأ في إصلاح قاعدة البيانات: {0}	Error repairing the database: {0}
+خطأ في إعادة تشغيل الخدمات: {0}	Error restarting services: {0}
+خطأ في إغلاق الاتصالات: {0}	Error closing connections: {0}
+خطأ في البحث عن العمليات: {0}	Error searching for processes: {0}
+خطأ في حفظ السجل: {0}	Error saving the log: {0}
+خطأ في فحص الاتصال: {0}	Error testing the connection: {0}
+رسالة الخطأ: {0}	Error message: {0}
+عدد السجلات: {0}	Record count: {0}
+فحص الاتصال...	Testing connection...
+فحص العمليات العامة:	Checking general processes:
+فحص سلامة قاعدة البيانات...	Checking database integrity...
+فشل إعادة التشغيل	Restart failed
+فشل إغلاق الاتصالات	Failed to close connections
+فشل الإصلاح	Repair failed
+فشل البحث عن العمليات	Process search failed
+فشل حفظ السجل	Failed to save the log
+فشل فحص الاتصال	Connection test failed
+لا توجد عمليات مانعة	No blocking processes
+لم يتم العثور على عمليات تستخدم قاعدة البيانات	No processes using the database were found
+مسار قاعدة البيانات: {0}	Database path: {0}
+ملفات نصية (*.txt)|*.txt|جميع الملفات (*.*)|*.*	Text files (*.txt)|*.txt|All files (*.*)|*.*
+هل أنت متأكد من إصلاح قاعدة البيانات؟\nقد تستغرق هذه العملية وقتاً طويلاً.	Are you sure you want to repair the database?\nThis may take a long time.
+وجود قاعدة البيانات: {0}	Database exists: {0}
+يوجد مشاكل في الاتصال	There are connection problems
+حذف الصورة الأصلية	Delete original image
+ستُنقل إلى سلة المحذوفات، ويمكن استرجاعها منها.	It will be moved to the Recycle Bin and can be restored from there.
+لإظهار هذا السؤال مرة أخرى: اضغط Shift أثناء إفلات الصورة.	To show this question again: hold Shift while dropping the image.
+لا تسألني مجدداً (تذكّر اختياري)	Don't ask me again (remember my choice)
+لا، احتفظ بها	No, keep it
+🗑 حذف الصورة الأصلية؟	🗑 Delete the original image?
+🗑 نعم، احذف	🗑 Yes, delete
+تمت إضافة {0} صور إلى ملف المريض.\nهل تريد حذف الصور الأصلية من مكانها؟	{0} images were added to the patient file.\nDo you want to delete the original images from their location?
+تمت إضافة الصورة إلى ملف المريض.\nهل تريد حذف الصورة الأصلية من مكانها؟	The image was added to the patient file.\nDo you want to delete the original image from its location?
+⚠ {0} من الصور على قرص CD أو للقراءة فقط، ولا يمكن حذفها (ستبقى كما هي).	⚠ {0} of the images are on a CD or read-only and cannot be deleted (they will be left as they are).
+All-on-4 - فك واحد	All-on-4 - single jaw
+All-on-6 - فك واحد	All-on-6 - single jaw
+CatalogSchemaHelper - إعادة توزيع القوائم القديمة	CatalogSchemaHelper - regroup old lists
+CatalogSchemaHelper - إنشاء قوائم التقويم/اللثة/إعادة التأهيل	CatalogSchemaHelper - create ortho/perio/rehab lists
+إعادة تأهيل إطباقي بالتيجان - فك	Full-mouth occlusal rehabilitation with crowns - jaw
+إعادة لصق براكيت	Bracket re-bonding
+استشارة وتشخيص وسجلات تقويمية	Orthodontic consultation, diagnosis and records
+برغي تقويمي مصغر (Mini-screw)	Orthodontic mini-screw (Mini-screw)
+تبطين طقم	Denture relining
+تجبير أسنان متحركة	Splinting of mobile teeth
+تجديد عظمي موجه (GBR)	Guided bone regeneration (GBR)
+تجريف مفتوح (جراحة سديلة) - ربع فك	Open curettage (flap surgery) - quadrant
+تجريف وتسوية جذور - ربع فك	Scaling and root planing - quadrant
+تطويل تاج سريري	Clinical crown lengthening
+تقليح وتلميع - كامل الفم	Scaling and polishing - full mouth
+تقويم ثابت خزفي تجميلي - فكين	Fixed ceramic (aesthetic) braces - both jaws
+تقويم ثابت معدني - فك واحد	Fixed metal braces - single jaw
+تقويم ثابت معدني - فكين	Fixed metal braces - both jaws
+تقويم ذاتي الربط - فكين	Self-ligating braces - both jaws
+تقويم شفاف (Aligners)	Clear aligners (Aligners)
+تقويم لساني - فكين	Lingual braces - both jaws
+جبيرة إطباقية (Night guard)	Occlusal splint (Night guard)
+جسر ثابت كامل على زرعات - فك	Full fixed bridge on implants - jaw
+جهاز تقويم متحرك	Removable orthodontic appliance
+جهاز توسيع الفك (RPE)	Palatal expander (RPE)
+جهاز وظيفي (Twin Block)	Functional appliance (Twin Block)
+حافظ مسافة	Space maintainer
+زيارة متابعة وتفعيل	Follow-up and activation visit
+طعم لثوي حر	Free gingival graft
+طعم نسيج ضام	Connective tissue graft
+طقم جزئي متحرك أكريل	Removable partial acrylic denture
+طقم جزئي هيكلي (كروم كوبالت)	Cast partial denture (chrome cobalt)
+طقم على زرعات (Overdenture) - فك	Implant overdenture (Overdenture) - jaw
+طقم فوري	Immediate denture
+طقم كامل - فك واحد	Complete denture - single jaw
+طقم كامل - فكين	Complete denture - both jaws
+علاج داعم دوري	Periodontal maintenance therapy
+فحص وتقييم لثوي وتخطيط جيوب	Periodontal examination, assessment and pocket charting
+قطع لثة / تشذيب لثة	Gingivectomy / gingival trimming
+قناع وجهي / جهاز خارج فموي	Face mask / extraoral appliance
+مثبت ثابت (سلك لساني) - فك	Fixed retainer (lingual wire) - jaw
+مثبت متحرك (Retainer) - فك	Removable retainer (Retainer) - jaw
+الاتصال سليم - {0} سجل	Connection is healthy - {0} records
+حالة غير معروفة	Unknown status
+خطأ في إغلاق اتصالات Entity Framework: {0}	Error closing Entity Framework connections: {0}
+فشل الاتصال بقاعدة البيانات	Database connection failed
+فشل في إعادة تشغيل خدمات قاعدة البيانات: {0}	Failed to restart database services: {0}
+قاعدة البيانات غير موجودة	Database does not exist
+قاعدة البيانات لا تستجيب	Database is not responding
+فشل في إنشاء النسخة الاحتياطية التلقائية: {0}	Failed to create the automatic backup: {0}
+فشل في استخراج مسار قاعدة البيانات: {0}	Failed to extract the database path: {0}
+فشل في الحصول على إحصائيات قاعدة البيانات: {0}	Failed to get database statistics: {0}
+فشل في تنظيف النسخ الاحتياطية القديمة: {0}	Failed to clean up old backups: {0}
+آخر 10 أيام	Last 10 days
+آخر أسبوع	Last week
+آخر المرضى زيارة	Most recently visited patients
+أقرب تاريخ زيارة مستقبلي مسجل	Nearest upcoming visit date on record
+أكثر المرضى زيارة	Most frequent patients
+أنثى	Female
+إدارة المرضى - عيادة طبية	Patient management - medical clinic
+إضافة مريض	Add patient
+إظهار المرضى الذين أُضيفت لهم جلسات عمل خلال الفترة المحددة	Show patients who had work sessions added during the selected period
+اسم الاب:	Father's name:
+الإعدادات	Settings
+الاسم:	Name:
+الباقي	Remaining
+البحث عن مريض	Search for a patient
+التقارير	Reports
+الجنس:	Gender:
+الجوال:	Mobile:
+الحالة الصحية:	Health status:
+الزيارات خلال آخر ٧ أيام	Visits in the last 7 days
+الزيارة القادمة:	Next visit:
+العمر:	Age:
+العنوان:	Address:
+الكنية:	Surname:
+المبلغ الكلي	Total amount
+المرضى	Patients
+الهاتف:	Phone:
+تاريخ الزيارة:	Visit date:
+ذكر	Male
+رقم الدورة الحالية للمريض	The patient's current cycle number
+رقم الدورة:	Cycle number:
+زيارات اليوم المسجلة	Today's recorded visits
+عدد أيام…	Number of days…
+عدد الأيام	Number of days
+كل المرضى	All patients
+لوحة العيادة	Clinic dashboard
+ملف	File
+يبدأ بالاسم الأول فقط	Starts with first name only
+يبدأ بالاسم الثلاثي	Starts with full name
+يحتوي أي جزء من الاسم الثلاثي	Contains any part of the full name
+☀️ الستايل الفاتح الكلاسيكي	☀️ Classic light style
+⚙️ إعدادات الأسعار العامة	⚙️ General price settings
+✏️ تعديل المريض	✏️ Edit patient
+✏️ تعديل بيانات المريض	✏️ Edit patient details
+➕ إضافة مريض جديد	➕ Add new patient
+🌙 الستايل المظلم	🌙 Dark style
+🌿 الستايل الطبي الأخضر	🌿 Green medical style
+🎨 تغيير الستايل	🎨 Change style
+🏥 الستايل الطبي الأزرق	🏥 Blue medical style
+👥 قائمة المرضى	👥 Patient list
+💰 الدورات المحاسبية	💰 Billing cycles
+💰 تقرير المدفوعات	💰 Payments report
+💾 حفظ	💾 Save
+💾 حفظ البيانات	💾 Save data
+📁 إنشاء نسخة احتياطية	📁 Create backup
+📂 استعادة نسخة احتياطية	📂 Restore backup
+📅 تقرير الزيارات القادمة	📅 Upcoming visits report
+📅 جلسات خلال:	📅 Sessions within:
+📊 عرض كشف حساب	📊 Account statement
+📋 المعلومات الشخصية	📋 Personal information
+📋 تقرير المرضى اليومي	📋 Daily patients report
+📸 إدارة الصور الفوتوغرافية	📸 Manage photos
+🔍 خيارات البحث	🔍 Search options
+🔑 تفعيل النسخة الكاملة	🔑 Activate full version
+🗑️ حذف المريض	🗑️ Delete patient
+🚪 خروج	🚪 Exit
+🩻 إدارة صور الأشعة	🩻 Manage X-rays
+{0} {1} {2} ------- آخر جلسة: {3}	{0} {1} {2} ------- Last session: {3}
+{0} أيام زيارة	{0} visit days
+الاسم الأول	First name
+الاسم المدخل: {0} {1} {2}	Entered name: {0} {1} {2}
+الكنية	Surname
+المريض رقم {0}:	Patient #{0}:
+بيانات ناقصة	Missing data
+تأكيد الحذف	Confirm deletion
+تحذير: سيتم حذف جميع البيانات المرتبطة بهذا المريض بما في ذلك:	Warning: all data linked to this patient will be deleted, including:
+تفاصيل المرضى المطابقين:	Matching patient details:
+تم إلغاء عملية إضافة المريض.	Adding the patient was cancelled.
+تم الحذف	Deleted
+تم تطبيق الثيم الأخضر الطبي!	Green medical theme applied!
+تم تطبيق الثيم الأزرق الطبي!	Blue medical theme applied!
+تم تطبيق الثيم الفاتح الكلاسيكي!	Classic light theme applied!
+تم تطبيق الثيم المظلم!	Dark theme applied!
+تم حذف المريض {0} وجميع البيانات المرتبطة به بنجاح	Patient {0} and all linked data were deleted successfully
+تم عرض تفاصيل المرضى المطابقين في الرسالة السابقة.	Matching patient details were shown in the previous message.
+حدث خطأ أثناء حذف المريض:\n{0}	An error occurred while deleting the patient:\n{0}
+حدث خطأ في فتح نافذة النسخ الاحتياطي:\n{0}	An error occurred opening the backup window:\n{0}
+خطأ في إصلاح الأزرار: {0}	Error fixing buttons: {0}
+خطأ في الحذف	Delete error
+خطأ في تحديد المريض المراد حذفه	Error identifying the patient to delete
+خطأ في تطبيق الثيم: {0}	Error applying the theme: {0}
+خطأ في تغيير ألوان الحقول: {0}	Error changing field colors: {0}
+خطأ في تغيير ألوان الواجهة: {0}	Error changing interface colors: {0}
+خطأ في تغيير ألوان قسم المبالغ: {0}	Error changing the amounts section colors: {0}
+عدد الزيارات: {0}	Visit count: {0}
+عملية ملغاة	Operation cancelled
+فشل في حذف المريض: {0}	Failed to delete the patient: {0}
+لا توجد تواريخ زيارة مستقبلية مسجلة	No upcoming visit dates recorded
+لا توجد زيارات مسجلة	No visits recorded
+لا توجد زيارات مسجلة اليوم	No visits recorded today
+نجح التحديث	Update succeeded
+نجح الحفظ	Saved successfully
+هذا الإجراء لا يمكن التراجع عنه!	This action cannot be undone!
+هل أنت متأكد من حذف المريض:\n\n{0}	Are you sure you want to delete the patient:\n\n{0}
+هل تريد المتابعة وإضافة المريض على أي حال؟	Do you want to continue and add the patient anyway?
+وُجد {0} مريض مطابق	{0} matching patient(s) found
+يرجى تحديد مريض أولاً	Please select a patient first
+يرجى تحديد مريض أولاً للتعديل	Please select a patient to edit first
+يرجى تحديد مريض أولاً للحذف	Please select a patient to delete first
+يرجى ملء الحقول التالية:\n\n•	Please fill in the following fields:\n\n•
+• الاسم: {0} {1} {2}	• Name: {0} {1} {2}
+• الجوال: {0}	• Mobile: {0}
+• الدورة الحالية: {0}	• Current cycle: {0}
+• العمر: {0}	• Age: {0}
+• العنوان: {0}	• Address: {0}
+• النوع: {0}	• Gender: {0}
+• تاريخ الزيارة: {0}	• Visit date: {0}
+• جميع البيانات التاريخية	• All history
+• جميع العلاجات	• All treatments
+• جميع المدفوعات	• All payments
+• رقم المريض: {0}	• Patient ID: {0}
+⚠️ تحذير: وُجد {0} مريض مطابق!\nانقر للمزيد من التفاصيل.	⚠️ Warning: {0} matching patient(s) found!\nClick for more details.
+⚠️ تحذير: يوجد مريض مطابق بالاسم!	⚠️ Warning: a patient with the same name exists!
+⚡ ملاحظة: قد يؤدي هذا إلى تكرار في البيانات.	⚡ Note: this may create duplicate data.
+✅ تم حفظ التعديلات بنجاح!	✅ Changes saved successfully!
+✅ تمت إضافة المريض بنجاح!	✅ Patient added successfully!
+❌ إلغاء التعديل	❌ Cancel editing
+👥 قائمة المرضى - جلسات آخر {0} يوم ({1} مريض)	👥 Patient list - sessions in the last {0} days ({1} patients)
+🔍 مريض مطابق موجود	🔍 Matching patient exists
+اتجاه الصورة	Image orientation
+اضبط اتجاه الصورة لهذا الموقع من الفم	Set the image orientation for this location in the mouth
+↺ الأصل	↺ Original
+⇅ عكس عمودي	⇅ Flip vertical
+⇆ عكس أفقي	⇆ Flip horizontal
+⟲ تدوير لليسار	⟲ Rotate left
+⟳ تدوير لليمين	⟳ Rotate right
+⬆ التيجان	⬆ Crowns
+⬇ التيجان	⬇ Crowns
+💾 حفظ هذا الاتجاه لهذا الموقع واستخدامه	💾 Save and use this orientation for this location
+أسنان الفك السفلي: اجعل التيجان للأعلى والجذور للأسفل.	Lower teeth: crowns up, roots down.
+أسنان الفك العلوي: اجعل التيجان للأسفل والجذور للأعلى.	Upper teeth: crowns down, roots up.
+بعد الحفظ تُطبَّق هذه الحركة تلقائياً على كل صور هذا الموقع.	After saving, this transform is applied automatically to all images of this location.
+وبحسب العرض المعتاد للأشعة: يمين المريض على يسار الشاشة.	Standard radiographic view: the patient's right is on the left of the screen.
+({0} عنصر)	({0} items)
+(بدون اسم)	(no name)
+0 ل.س	0 SYP
+{0:N0} ل.س	{0:N0} SYP
+أفلت الصور هنا لإضافتها إلى صور الأشعة	Drop images here to add them to the X-rays
+أفلت فوق سن في خريطة الأسنان لربط الصورة بذلك السن	Drop onto a tooth in the chart to link the image to that tooth
+إخفاء الأسنان المنتهية	Hide finished teeth
+إضافة صور من ملفات (تشمل صور السنسور .iosb)	Add images from files (including sensor .iosb images)
+اسم الجلسة	Session name
+اسم المريض	Patient name
+اكتب رقم سن لعرض صوره فقط	Type a tooth number to show only its images
+الأسنان المحددة في الأعلى	Teeth selected above
+الدفعة	Payment
+الدورة العلاجية:	Treatment cycle:
+السن:	Tooth:
+الفك السفلي	Lower jaw
+الفك العلوي	Upper jaw
+الفكين	Both jaws
+الفكين (كامل الفم)	Both jaws (full mouth)
+المبلغ المدفوع	Amount paid
+المعالجات	Treatments
+النوع:	Type:
+اليسار	Left
+اليمين	Right
+انقر لعرض الصورة	Click to view the image
+انقر مرتين على الصنف لإضافته إلى المعالجات المختارة	Double-click an item to add it to the selected treatments
+بدون تاريخ	No date
+بدون تجميع	No grouping
+بيانات مالية	Financial data
+تطبيق المعالجة على:	Apply treatment to:
+تعديل	Edit
+تعديل المعالجة المقترحة	Edit proposed treatment
+حذف	Delete
+حسب التاريخ	By date
+حسب الدورة	By cycle
+حسب السن	By tooth
+حفظ التعديل	Save changes
+دورة {0}	Cycle {0}
+رقم السن	Tooth number
+فك سفلي	Lower jaw
+فك علوي	Upper jaw
+كود المعالجة:	Treatment code:
+لا توجد صور أشعة لهذا المريض بعد.\nاسحب الصور من سطح المكتب أو الفلاشة وأفلتها هنا.	No X-rays for this patient yet.\nDrag images from the desktop or a USB drive and drop them here.
+مجموع التكلفة: 0	Total cost: 0
+مخطط بشكل خريطة الأسنان يبيّن الأسنان التي لها صور أشعة	Tooth-chart view showing which teeth have X-rays
+معالجات جديدة	New treatments
+ملف المريض - عيادة الأسنان	Patient file - dental clinic
+ملف المريض الطبي - عيادة الأسنان	Patient medical file - dental clinic
+من سطح المكتب أو الفلاشة أو أي مجلد، ويمكن الإفلات في أي مكان من صفحة المريض. الإفلات فوق سن في خريطة الأسنان يربط الصورة بذلك السن تلقائياً.	From the desktop, a USB drive or any folder; you can drop anywhere on the patient page. Dropping onto a tooth in the chart links the image to that tooth automatically.
+يخفي بطاقات الأسنان المنتهية (end stage) والمسددة من المعالجات الجارية والمقترحة\nالسن المنتهي الذي عليه باقي حساب لا يُخفى	Hides finished (end stage) and paid-off tooth cards from the current and proposed treatments\nA finished tooth with an outstanding balance is not hidden
+يخفي بطاقات الأسنان المنتهية والمسددة من المعالجات المقترحة والجارية\nالسن منتهٍ إذا احتوى اسم جلسة أو معالجة له في نفس الدورة على: end stage\nالسن المنتهي الذي عليه باقي حساب لا يُخفى (يظهر برتقالياً في الخريطة)	Hides finished and paid-off tooth cards from the proposed and current treatments\nA tooth is finished if a session or treatment name for it in the same cycle contains: end stage\nA finished tooth with an outstanding balance is not hidden (shown in orange on the chart)
+يضيف عبارة end stage إلى آخر اسم الجلسة	Appends end stage to the end of the session name
+يطلب رقم السن ثم ينتظر الصورة من برنامج السنسور ويضيفها تلقائياً	Asks for the tooth number, then waits for the image from the sensor software and adds it automatically
+⚕️ المعالجات الجارية	⚕️ Current treatments
+✅ end stage (انتهت معالجة السن)	✅ end stage (tooth treatment finished)
+✅ إضافة end stage	✅ Add end stage
+✅ المعالجات المختارة	✅ Selected treatments
+✏️ انقر للتعديل	✏️ Click to edit
+✏️ تعديل البيانات	✏️ Edit details
+✏️ تعديل البيانات (الاسم/النوع/السن)	✏️ Edit details (name/type/tooth)
+✏️ تعديل الجلسة الجارية	✏️ Edit current session
+✨ التجميل	✨ Cosmetic
+❌ إلغاء	❌ Cancel
+➕ إضافة جلسة جديدة	➕ Add new session
+➕ من ملف	➕ From file
+👑 التيجان والجسور والأوتاد	👑 Crowns, bridges and posts
+💰 الملخص المالي	💰 Financial summary
+💾 إضافة جلسة	💾 Add session
+💾 حفظ المعالجات	💾 Save treatments
+📁 إظهار في المجلد	📁 Show in folder
+📂 فتح بالبرنامج الافتراضي	📂 Open with default program
+📂 مجلد المريض	📂 Patient folder
+📅 بدون تاريخ	📅 No date
+📊 الدورة:	📊 Cycle:
+📊 تجميع حسب:	📊 Group by:
+📋 أنواع المعالجات	📋 Treatment types
+📋 المعالجات المقترحة	📋 Proposed treatments
+📸 التقاط من السنسور	📸 Capture from sensor
+🔄 تعديل رقم الدورة	🔄 Change cycle number
+🔍 عرض	🔍 View
+🔒 إغلاق الدورة العلاجية وفتح دورة جديدة	🔒 Close the treatment cycle and open a new one
+🔪 الجراحة والقلع والزرع	🔪 Surgery, extraction and implants
+🖼 اسحب صور الأشعة وأفلتها هنا	🖼 Drag and drop X-rays here
+🖼 صور الأشعة	🖼 X-rays
+🗑️ حذف	🗑️ Delete
+🗑️ مسح الكل	🗑️ Clear all
+😁 تقويم ومعالجات شاملة للفكين	😁 Orthodontics and full-jaw treatments
+🦴 إعادة تأهيل فك كامل	🦴 Full-arch rehabilitation
+🦷 اختيار الأسنان	🦷 Select teeth
+🦷 السن {0}	🦷 Tooth {0}
+🦷 المعالجات اللبية	🦷 Endodontics
+🦷 بدون سن	🦷 No tooth
+🦷 تقويم الأسنان والفكين	🦷 Orthodontics
+🦷 خريطة الأسنان	🦷 Tooth chart
+🦷 مخطط الأسنان المصورة	🦷 X-ray tooth chart
+🩸 معالجة لثوية	🩸 Periodontics
+🪥 الحشوات والتشخيص	🪥 Fillings and diagnosis
+(دورة {0})	(cycle {0})
+All-on-4 (جسر كامل على 4 زرعات)	All-on-4 (full bridge on 4 implants)
+All-on-6 (جسر كامل على 6 زرعات)	All-on-6 (full bridge on 6 implants)
+Enter للحفظ • Esc للإلغاء	Enter to save • Esc to cancel
+{0} ({1} زرعات)	{0} ({1} implants)
+{0} صورة	{0} images
+{0} من {1} صورة	{0} of {1} images
+|كل الملفات|*.*	|All files|*.*
+«{0}» معالجة لفك واحد.\nعلى أي فك تريد تطبيقها؟	«{0}» is a single-jaw treatment.\nWhich jaw do you want to apply it to?
+أضف معالجة أولاً، أو أضف جلسة جارية مع اختيار end stage.	Add a treatment first, or add a current session with end stage selected.
+أفلت لإضافة الصور وربطها بالسن {0}	Drop to add the images and link them to tooth {0}
+أو اتركه فارغاً لجلسة بدون سن.	Or leave it empty for a session without a tooth.
+إعادة معالجة لبية	Endodontic retreatment
+اختر صور الأشعة	Choose X-ray images
+اختيار الفك	Choose jaw
+اسم الجلسة لا يمكن أن يكون فارغاً.	Session name cannot be empty.
+اسم المعالجة (قابل للتعديل)	Treatment name (editable)
+اسم المعالجة لا يمكن أن يكون فارغاً.	Treatment name cannot be empty.
+الأيقونة التي تظهر على صورة السن في خريطة الأسنان	The icon shown on the tooth image in the tooth chart
+الأيقونة التي تظهر على كل أسنان	The icon shown on every tooth
+الإجمالي الكامل ← مجموع العلاج: {0} | المدفوع: {1} | المتبقي: {2}	Full total → treatment total: {0} | paid: {1} | remaining: {2}
+التقاط صورة من السنسور	Capture image from sensor
+الزر الأيسر: إنجاز مرحلة عمل مع دفعة  |  الزر الأيمن: إضافة معالجة  |  Ctrl + الزر الأيسر: تحديد عدة أسنان	Left click: complete a work stage with payment  |  Right click: add treatment  |  Ctrl + left click: select several teeth
+السعر (قابل للتعديل)	Price (editable)
+السن {0}	Tooth {0}
+الفك السفلي:	Lower jaw:
+الفك العلوي:	Upper jaw:
+الكل	All
+المعالجات الجارية	Current treatments
+انثقاب جذر	Root perforation
+انقر مرتين للإضافة إلى المعالجات المختارة\nالزر الأيمن: تعديل الاسم والسعر والأيقونة أو إضافة صنف	Double-click to add to the selected treatments\nRight click: edit name, price and icon, or add an item
+بتر لب	Pulpotomy
+بدون أيقونة	No icon
+بدون المنتهية ← مجموع العلاج: {0} | المدفوع: {1} | المتبقي: {2}	Excluding finished → treatment total: {0} | paid: {1} | remaining: {2}
+برغي	Screw
+تأكيد إلغاء الإنهاء	Confirm undo finish
+تاج زيركون	Zirconia crown
+تاج مؤقت	Temporary crown
+تاج معدني	Metal crown
+تبييض	Whitening
+تثبيت تاج	Crown cementation
+تجريف مفتوح	Open curettage
+تشذيب لثة	Gingival trimming
+تضحيك (فصل جذري الرحى)	Bicuspidization (molar root separation)
+تطويل تاج	Crown lengthening
+تعديل رقم الدورة	Change cycle number
+تعديل رقم الدورة للجلسة: {0}\n\nرقم الدورة الحالي: {1}	Change cycle number for session: {0}\n\nCurrent cycle number: {1}
+تعديل رقم الدورة للمعالجة: {0}\n\nرقم الدورة الحالي: {1}	Change cycle number for treatment: {0}\n\nCurrent cycle number: {1}
+تعذر إضافة:	Could not add:
+تعذر تحميل صور الأشعة:	Could not load X-rays:
+تعذر تعديل الصورة:	Could not edit the image:
+تعذر حذف {0}: {1}	Could not delete {0}: {1}
+تعذر حذف:	Could not delete:
+تعذر حفظ الصنف: {0}	Could not save the item: {0}
+تعذر حفظ الصورة في ملف المريض:	Could not save the image to the patient file:
+تعذر فتح المجلد:	Could not open the folder:
+تعذر فتح الملف:	Could not open the file:
+تقويم (براكيت)	Orthodontics (brackets)
+تم إغلاق الدورة العلاجية وفتح دورة جديدة.	The treatment cycle was closed and a new cycle opened.
+تم تجاهل ملفات ليست صوراً:	Ignored files that are not images:
+تم تحديث رقم الدورة من {0} إلى {1}\n\n✅ تم تحديث قائمة الدورات!	Cycle number changed from {0} to {1}\n\n✅ Cycle list updated!
+تم حفظ جميع المعالجات!	All treatments saved!
+جذر	Root
+جسر كامل على {0} زرعات	Full bridge on {0} implants
+جسر كامل على زرعات	Full bridge on implants
+جلسة	Session
+حدد الأسنان ثم انقر مرتين على المعالجة لإضافتها هنا.\nبعدها يمكنك تعديل الاسم والسعر واختيار أيقونة الخريطة.	Select teeth, then double-click a treatment to add it here.\nYou can then edit the name and price and choose a chart icon.
+حذف كل معالجات	Delete all treatments for
+حذف هذه المعالجة	Delete this treatment
+حشوة	Filling
+حفظ (Enter)	Save (Enter)
+ختم وقائي (سيلانت)	Fissure sealant
+دمية (مكان سن مقلوع)	Pontic (extracted tooth site)
+ذروة مفتوحة MTA	Open apex MTA
+رقم السن غير صحيح.\nالأسنان الدائمة: 11-18، 21-28، 31-38، 41-48\nالأسنان اللبنية: 51-55، 61-65، 71-75، 81-85	Invalid tooth number.\nPermanent teeth: 11-18, 21-28, 31-38, 41-48\nPrimary teeth: 51-55, 61-65, 71-75, 81-85
+زرعة	Implant
+زرعة معدنية (جسم + دعامة)	Metal implant (fixture + abutment)
+زرعة معدنية مع تاج	Metal implant with crown
+ستُزال عبارة end stage من معالجات هذا السن وجلساته في نفس الدورة.	The words end stage will be removed from this tooth's treatments and sessions in the same cycle.
+سرج	Saddle
+سن {0}:	Tooth {0}:
+سن مفقود	Missing tooth
+صور الأشعة|	X-rays|
+صورة	Image
+صورة أشعة	X-ray
+صورة ذروية	Periapical X-ray
+عدد الزرعات	Number of implants
+عدد الزرعات في كل فك:	Implants per jaw:
+عدد الزرعات:	Number of implants:
+في خريطة الأسنان	in the tooth chart
+فينير (قشرة)	Veneer
+قطع ذروة	Apicoectomy
+قلع	Extraction
+لا توجد جلسات منجزة	No completed sessions
+لا توجد معالجات مقترحة للسن {0} في الدورة {1}.	No proposed treatments for tooth {0} in cycle {1}.
+لا توجد معالجة مطلوبة	No treatment required
+لا يمكن إضافة معالجة عندما يكون خيار 'كل الدورات' محددًا، يرجى اختيار دورة محددة.	You cannot add a treatment while 'All cycles' is selected; please choose a specific cycle.
+لا يوجد بيانات للمريض.	No data for this patient.
+لبية عفنة	Necrotic pulp
+لم يتم العثور على الملف:	File not found:
+لم يتم العثور على صور صالحة.\nالأنواع المقبولة:	No valid images found.\nAccepted types:
+لم يُعثر على الصنف في قاعدة البيانات (ربما حُذف). سيتم تحديث القائمة.	The item was not found in the database (it may have been deleted). The list will be refreshed.
+مجموع التكلفة: {0}	Total cost: {0}
+مجموع العلاج: {0} | المدفوع: {1} | المتبقي: {2}	Treatment total: {0} | paid: {1} | remaining: {2}
+معالجة لبية	Root canal treatment
+معالجة لثوية	Periodontal treatment
+معاينة السن في الخريطة	Tooth preview in the chart
+ملف المريض	Patient file
+نجاح	Success
+نجاح العملية	Operation succeeded
+نخر	Caries
+نزع تاج	Crown removal
+هل أنت متأكد من حذف هذه الجلسة؟	Are you sure you want to delete this session?
+هل أنت متأكد من حذف هذه المعالجة؟	Are you sure you want to delete this treatment?
+هل تريد حذف {0} صور نهائياً؟	Do you want to permanently delete {0} images?
+هل تريد حذف الصورة «{0}» نهائياً؟	Do you want to permanently delete the image «{0}»?
+وتد وقلب	Post and core
+يرجى إدخال رقم دورة صحيح أكبر من 0.	Please enter a valid cycle number greater than 0.
+يرجى إدخال رقم صحيح أكبر من 0	Please enter a whole number greater than 0
+يرجى إدخال سعر صحيح.	Please enter a valid price.
+يرجى إدخال مبلغ صحيح (رقم صحيح بدون كسور).	Please enter a valid amount (a whole number without fractions).
+يرجى اختيار جلسة للتعديل	Please select a session to edit
+يرجى اختيار دورة علاجية محددة أولاً (وليس 'كل الدورات').	Please choose a specific treatment cycle first (not 'All cycles').
+يرجى تحديد دورة علاجية!	Please select a treatment cycle!
+يرجى تحديد سن واحد على الأقل من "اختيار الأسنان" أولاً.	Please select at least one tooth from "Select teeth" first.
+يمكنك الفرز فقط على الأعمدة المرتبطة بخصائص البيانات.	You can only sort by columns bound to data properties.
+↩️ إزالة end stage	↩️ Remove end stage
+↩️ هل تريد إلغاء إنهاء معالجة السن {0} في الدورة {1}؟	↩️ Undo the finished treatment of tooth {0} in cycle {1}?
+⚠️ الملف غير موجود	⚠️ File not found
+✅ انتهت المعالجة لكن ⚠️ عليه باقي حساب: {0} (لن يُخفى حتى يُسدد)	✅ Treatment finished but ⚠️ has an outstanding balance: {0} (not hidden until paid)
+✅ انتهت المعالجة ومسددة (end stage)	✅ Treatment finished and paid (end stage)
+✅ تم إضافة الجلسة بنجاح وتحديث الجدول	✅ Session added and table updated
+✅ تم حذف الجلسة بنجاح وتحديث الجدول	✅ Session deleted and table updated
+✅ تم حفظ التعديلات بنجاح وتحديث الجدول	✅ Changes saved and table updated
+✏️ تعديل الاسم والسعر والأيقونة	✏️ Edit name, price and icon
+✔ موافق	✔ OK
+✔️ المعالجات المنجزة	✔️ Completed treatments
+➕ إضافة صنف جديد لهذه القائمة	➕ Add a new item to this list
+⬆️ الفك العلوي	⬆️ Upper jaw
+⬇️ الفك السفلي	⬇️ Lower jaw
+📋 المعالجة المطلوبة	📋 Required treatment
+🔄 الدورة {0}	🔄 Cycle {0}
+🖼 صور أشعة لهذا السن: {0} (في تبويب صور الأشعة)	🖼 X-rays for this tooth: {0} (in the X-rays tab)
+🦷 السن {0} - {1}	🦷 Tooth {0} - {1}
+🦷 مواقع الزرعات:	🦷 Implant sites:
+إنجاز مرحلة عمل	Complete a work stage
+الساعة	Time
+الساعة بصيغة 24 ساعة، مثل 14:30	Time in 24-hour format, e.g. 14:30
+المرحلة المنجزة (اختر من معالجات السن أو اكتب اسماً جديداً)	Completed stage (choose from the tooth's treatments or type a new name)
+↩️ إلغاء إنهاء المعالجة	↩️ Undo finished treatment
+✅ انتهت معالجة السن (end stage)	✅ Tooth treatment finished (end stage)
+✔️ إنجاز مرحلة عمل للسن	✔️ Complete a work stage for the tooth
+باقي الحساب على هذا السن: {0}	Outstanding balance on this tooth: {0}
+ستُضاف الجلسة إلى الدورة رقم {0}	The session will be added to cycle {0}
+يرجى إدخال الساعة بصيغة 24 ساعة، مثل 09:30 أو 14:30.	Please enter the time in 24-hour format, e.g. 09:30 or 14:30.
+يرجى إدخال مبلغ دفعة صحيح (رقم صحيح بدون كسور).	Please enter a valid payment amount (a whole number without fractions).
+يرجى كتابة اسم المرحلة المنجزة أو إدخال دفعة.	Please enter the completed stage name or a payment.
+✅ معالجة هذا السن منتهية (end stage)	✅ This tooth's treatment is finished (end stage)
+✔️ إنجاز مرحلة عمل للسن {0}	✔️ Complete a work stage for tooth {0}
+إضافة معالجة	Add treatment
+المعالجة (اختر من القائمة أو اكتب اسماً جديداً)	Treatment (choose from the list or type a new name)
+🦷 إضافة معالجة للسن	🦷 Add treatment for the tooth
+ستُضاف المعالجة إلى الدورة رقم {0}	The treatment will be added to cycle {0}
+يرجى إدخال تكلفة صحيحة.	Please enter a valid cost.
+يرجى اختيار أو كتابة اسم المعالجة.	Please choose or type the treatment name.
+🦷 إضافة معالجة للسن {0}	🦷 Add treatment for tooth {0}
+أعلى ١٠ مرضى حسب عدد سجلات المعالجة	Top 10 patients by number of treatment records
+إحصائيات المرضى	Patient statistics
+إحصائيات النوع	Gender statistics
+إلى:	To:
+الأكثر زيارة	Most visits
+الجدول	Table
+الرسم المالي	Financial chart
+الرسوم البيانية	Charts
+الفئات العمرية	Age groups
+المرضى الجدد	New patients
+المرضى الجدد حسب اليوم	New patients per day
+المرضى المدينون	Patients with debt
+المسددون بالكامل	Fully paid
+الملخص العام	Overall summary
+النوع والإجماليات	Gender and totals
+بيان مالي	Financial statement
+تقارير العيادة	Clinic reports
+عدد المعالجات حسب اليوم	Treatments per day
+عرض الإحصائيات	Show statistics
+عرض التقرير	Show report
+معالجة حسب النوع	Treatment by type
+من:	From:
+نوع المعالجة:	Treatment type:
+💵 الدفعات (المبلغ المقبوض فعلياً)	💵 Payments (amount actually received)
+📋 المعالجات المضافة (المبلغ المطلوب)	📋 Treatments added (amount due)
+أكثر {0} مريض زيارة في الفترة المحددة	Top {0} most frequent patients in the selected period
+إجمالي الإيرادات في الفترة: {0} ل.س	Total revenue in the period: {0} SYP
+إجمالي المرضى في النظام: {0} مريض	Total patients in the system: {0}
+إجمالي المعالجات في الفترة: {0} معالجة	Total treatments in the period: {0}
+اعرض التقرير لرؤية الرسم البياني	Show the report to see the chart
+الفرق: {0} ل.س	Difference: {0} SYP
+المطلوب	Due
+المطلوب (المعالجات): {0} ل.س	Due (treatments): {0} SYP
+المقبوض فعلياً	Actually received
+المقبوض فعلياً: {0} ل.س ({1} دفعة)	Actually received: {0} SYP ({1} payments)
+تعذر تحديث التقرير: {0}	Could not refresh the report: {0}
+تقديرية	Estimated
+توزيع المرضى حسب تاريخ الزيارة الأولى (إجمالي: {0} مريض)	Patients by first visit date (total: {0} patients)
+حدث خطأ أثناء إنشاء التقرير: {0}	An error occurred while generating the report: {0}
+خطأ في تحميل أنواع المعالجات: {0}	Error loading treatment types: {0}
+شهر {0} - {1}	Month {0} - {1}
+عدد المرضى الجدد: {0} مريض	New patients: {0}
+ل.س	SYP
+لا توجد أكواد معالجة	No treatment codes
+لا توجد بيانات للفترة المحددة	No data for the selected period
+لم يتم العثور على المريض	Patient not found
+لم يتم العثور على بيانات المريض	Patient data not found
+متوسط المعالجات لكل مريض: {0} | مرضى جدد في الفترة: {1}	Average treatments per patient: {0} | New patients in the period: {1}
+يرجى تحديد تاريخ البداية والنهاية.	Please select the start and end dates.
+يرجى تحديد نوع المعالجة والتواريخ.	Please select the treatment type and the dates.
+💵 الدفعات (المبلغ المقبوض فعلياً) — {0}	💵 Payments (amount actually received) — {0}
+📋 المعالجات المضافة (المبلغ المطلوب) — {0}	📋 Treatments added (amount due) — {0}
+إعادة ضبط تدوير/عكس الصورة لهذا الموقع من الفم مع الصورة القادمة	Reset the image rotation/flip for this mouth location with the next image
+اتجاه الصورة:	Image orientation:
+اختيار المجلد الذي يحفظ فيه برنامج السنسور الصور	Choose the folder where the sensor software saves images
+التقط الصورة الآن ببرنامج السنسور، وستُضاف تلقائياً إلى ملف المريض.	Take the image now in the sensor software; it will be added to the patient file automatically.
+بانتظار صورة السنسور...	Waiting for the sensor image...
+تغيير...	Change...
+درجة النعومة:	Smoothing level:
+مجلد السنسور:	Sensor folder:
+مقارنة درجات النعومة على الصورة القادمة واختيار درجة جديدة	Compare smoothing levels on the next image and choose a new level
+نوع الملف الذي يحفظه برنامج السنسور. التلقائي يقبل كل الأنواع ويفضّل .iosb على المصغرات	File type saved by the sensor software. Automatic accepts all types and prefers .iosb over thumbnails
+نوع الملف المنتظر:	Expected file type:
+(محفوظ)	(saved)
+--- بدء الانتظار. المجلد: {0} (موجود: {1})	--- Waiting started. Folder: {0} (exists: {1})
+أُلغي الانتظار من المستخدم	Waiting cancelled by the user
+إعادة تسمية	Renamed
+إعادة تسمية: {0} → {1}	Renamed: {0} → {1}
+إن كان برنامج السنسور يحفظ هذا النوع فغيّر "نوع الملف المنتظر" أو اختر "تلقائي".	If the sensor software saves this type, change "Expected file type" or choose "Automatic".
+إنشاء	Created
+اختر مجلد صور السنسور	Choose the sensor images folder
+اختفى الملف (نقله أو حذفه برنامج السنسور قبل قراءته)	The file disappeared (moved or deleted by the sensor software before it could be read)
+الاتجاه ({0}): {1}	Orientation ({0}): {1}
+الملف غير مكتمل بعد ({0} بايت)	File not complete yet ({0} bytes)
+الملف مقفل من برنامج السنسور:	The file is locked by the sensor software:
+انتظار .iosb قبل أخذ الصورة العادية: {0}	Waiting for .iosb before taking the regular image: {0}
+بدون (لم يُحدد سن)	None (no tooth selected)
+بدون تغيير (محفوظ)	No change (saved)
+تجاهل ({0} ليس النوع المختار: {1}): {2}	Ignored ({0} is not the selected type: {1}): {2}
+تجاهل (يوجد ملف .iosb له الأولوية - غالباً مصغرة): {0}	Ignored (a .iosb file takes priority - probably a thumbnail): {0}
+تدوير {0}°	Rotate {0}°
+تعذر تشغيل المراقبة الفورية:	Could not start live watching:
+تعذر قراءة الصورة.	Could not read the image.
+تم التحويل:	Converted:
+حُذف/نُقل: {0}	Deleted/moved: {0}
+خطأ في المراقبة:	Watch error:
+درجة النعومة: {0}	Smoothing level: {0}
+ستختار درجة النعومة عند وصول الصورة	You will choose the smoothing level when the image arrives
+ستضبطه عند وصول الصورة (أول مرة لهذا الموقع)	You will set it when the image arrives (first time for this location)
+صور موجودة مسبقاً: {0}	Existing images: {0}
+صورة {0}×{1} {2}	Image {0}×{1} {2}
+عكس أفقي	Flip horizontal
+فحص دوري	Periodic check
+فشل أخذ لقطة من {0}: {1}	Failed to snapshot {0}: {1}
+فشل تحويل {0}: {1}	Failed to convert {0}: {1}
+لا توجد صلاحية لقراءة الملف:	No permission to read the file:
+لقطة مكتملة: {0} بايت	Snapshot complete: {0} bytes
+ما زال البرنامج ينتظر صورة جديدة...	Still waiting for a new image...
+ملف بدون تحويل:	File without conversion:
+⚠️ تعذر تحويل الصورة:	⚠️ Could not convert the image:
+⚠️ تعذر قراءة الصورة: {0}\nما زال البرنامج ينتظر... يمكنك الالتقاط مرة أخرى.	⚠️ Could not read the image: {0}\nStill waiting... you can capture again.
+⚠️ مجلد السنسور غير موجود. اضغط "تغيير..." واختر المجلد الذي يحفظ فيه برنامج السنسور الصور.	⚠️ The sensor folder does not exist. Click "Change..." and choose the folder where the sensor software saves images.
+⚠️ وصل ملف {0} لكنه ليس النوع المختار ({1}).	⚠️ A {0} file arrived but it is not the selected type ({1}).
+🎚️ اختر درجة النعومة المناسبة...	🎚️ Choose a suitable smoothing level...
+📥 وصلت صورة جديدة، جارٍ قراءتها...	📥 New image arrived, reading it...
+🔄 اضبط اتجاه الصورة لهذا الموقع...	🔄 Set the image orientation for this location...
+🔄 جارٍ تحويل الصورة...	🔄 Converting the image...
+🔎 وصلت صورة عادية، جارٍ التأكد من عدم وجود ملف السنسور الأصلي (.iosb)...	🔎 A regular image arrived; checking that there is no original sensor file (.iosb)...
+تم إنشاء نسخة احتياطية تلقائية: {0}	Automatic backup created: {0}
+خطأ في النسخ الاحتياطي التلقائي: {0}	Automatic backup error: {0}
+فشل في إنشاء النسخة الاحتياطية الفورية: {0}	Failed to create the immediate backup: {0}
+اختر درجة النعومة المناسبة لصور السنسور	Choose a suitable smoothing level for sensor images
+اختيار درجة النعومة	Choose smoothing level
+نفس الجزء من الصورة الملتقطة بالحجم الحقيقي. انقر على الأوضح لك، وستُستخدم هذه الدرجة تلقائياً لكل الصور القادمة (يمكن تغييرها لاحقاً من نافذة انتظار السنسور).	The same part of the captured image at actual size. Click the clearest one; this level will be used automatically for all future images (you can change it later from the sensor waiting window).
+⏳ جارٍ تجهيز المعاينة...	⏳ Preparing preview...
+💾 حفظ كدرجة افتراضية واستخدامها	💾 Save as default level and use it
+(الحالية)	(current)
+المختارة: {0} - {1}	Selected: {0} - {1}
+إجراءات	Actions
+إضافة جديد	Add new
+إعدادات النظام - إدارة المعالجات والأسعار	System settings - treatments and prices
+المعرف	ID
+حفظ	Save
+كود المعالجة	Treatment code
+أي ملف|*.*	Any file|*.*
+اختر ملفاً داخل المجلد المطلوب اعتباره كود معالجة	Choose a file inside the folder to use as the treatment code
+تم الحذف بنجاح	Deleted successfully
+تم الحفظ بنجاح	Saved successfully
+خطأ أثناء الإضافة: {0}	Error while adding: {0}
+خطأ أثناء الحذف: {0}	Error while deleting: {0}
+خطأ أثناء الحفظ: {0}	Error while saving: {0}
+خطأ أثناء تحميل البيانات: {0}	Error while loading data: {0}
+هل أنت متأكد من حذف هذا العنصر؟	Are you sure you want to delete this item?
+يرجى إدخال اسم المعالجة والسعر	Please enter the treatment name and price
+.iosb فقط (ملف السنسور الأصلي)	.iosb only (original sensor file)
+BMP فقط	BMP only
+DICOM فقط	DICOM only
+JPG فقط	JPG only
+PNG فقط	PNG only
+TIFF فقط	TIFF only
+تلقائي - الأولوية لـ .iosb	Automatic - .iosb first
+أبعاد صورة DICOM غير صالحة.	Invalid DICOM image dimensions.
+بيانات صورة DICOM ناقصة.	Incomplete DICOM image data.
+صيغة ضغط DICOM غير مدعومة داخل البرنامج ({0}). افتح الملف بالبرنامج الافتراضي.	Unsupported DICOM compression format ({0}). Open the file with the default program.
+لا توجد بيانات صورة مضغوطة.	No compressed image data.
+لا توجد صورة داخل ملف DICOM.	No image inside the DICOM file.
+{0} - {1} - الأسنان {2}	{0} - {1} - teeth {2}
+الأمامية (قواطع وناب)	Anterior (incisors and canine)
+الخلفية (ضواحك وأرحاء)	Posterior (premolars and molars)
+الملف ليس بصيغة zstd صحيحة.	The file is not a valid zstd file.
+بدون	None
+بنية ملف السنسور غير متوقعة (العرض {0}، الارتفاع {1}، حجم الصورة {2}، حجم البيانات {3}).	Unexpected sensor file structure (width {0}, height {1}, image size {2}, data size {3}).
+خفيفة	Light
+فشل فك الضغط:	Decompression failed:
+قصوى	Maximum
+قوية	Strong
+قوية جداً	Very strong
+متوسطة	Medium
+ملف السنسور قصير جداً.	The sensor file is too short.
+أخرى	Other
+بانوراما	Panoramic
+سيفالومترية	Cephalometric
+صورة فوتوغرافية	Photo
+صورة مجنحة	Bitewing
+انقر السن لعرض صوره في الأسفل، ومرتين لفتحها في العارض، وبالزر الأيمن لالتقاط صورة جديدة له	Click a tooth to show its images below, double-click to open them in the viewer, right-click to capture a new image for it
+بدون صور	No images
+حذف الصورة المحددة في الأسفل نهائياً (أو زر Delete)	Permanently delete the image selected below (or the Delete key)
+سن له صور أشعة (الرقم = عدد الصور)	Tooth with X-rays (number = image count)
+مخطط الأسنان المصورة	X-ray tooth chart
+يسار المريض	Patient's left
+يمين المريض	Patient's right
+🗑️ حذف الصورة المحددة	🗑️ Delete selected image
+{0} صورة: {1} سن مصوَّر، و{2} صورة بدون سن (بانوراما أو غيرها)	{0} images: {1} teeth imaged, and {2} images without a tooth (panoramic or other)
+الزر الأيمن: التقاط صورة جديدة لهذا السن	Right click: capture a new image for this tooth
+السن {0} - {1} صورة	Tooth {0} - {1} images
+السن {0} - لا توجد صور	Tooth {0} - no images
+تعذر حذف الصورة: {0}	Could not delete the image: {0}
+حدد صورة من الصور في الأسفل أولاً.	Select an image below first.
+لا توجد صور	No images
+لا توجد صور أشعة لهذا المريض بعد — انقر بالزر الأيمن على سن لالتقاط صورة له	No X-rays for this patient yet — right-click a tooth to capture an image for it
+مخطط الأسنان المصورة - {0}	X-ray tooth chart - {0}
+ملاحظة: بعض الصور مربوطة بأكثر من سن وستُحذف من كل الأسنان.	Note: some images are linked to more than one tooth and will be deleted from all of them.
+هل تريد حذف هذه الصورة ({0} - {1}) نهائياً؟	Do you want to permanently delete this image ({0} - {1})?
+… و{0} أخرى	… and {0} more
+📸 التقاط صورة جديدة للسن {0}	📸 Capture a new image for tooth {0}
+🔍 عرض صور السن {0} ({1})	🔍 View images of tooth {0} ({1})
+🖼 صور بدون سن ({0})	🖼 Images without a tooth ({0})
+🦷 صور السن {0} ({1})	🦷 Images of tooth {0} ({1})
+🦷 مخطط الأسنان المصورة - {0}	🦷 X-ray tooth chart - {0}
+اسم الملف	File name
+السن (اختياري)	Tooth (optional)
+مثال: 16 أو 11,21 — اتركه فارغاً لصورة بانوراما أو للفم كاملاً	Example: 16 or 11,21 — leave empty for a panoramic or full-mouth image
+نوع الصورة	Image type
+🖼 إضافة صور أشعة	🖼 Add X-rays
+{0} صور — النوع والسن يُطبقان على كل الصور	{0} images — type and tooth apply to all images
+صورة واحدة — حدد نوعها والسن (إن وُجد)	One image — set its type and tooth (if any)
+عدّل الاسم أو النوع أو السن المرتبط بالصورة	Edit the name, type or tooth linked to the image
+يرجى إدخال رقم سن صحيح (11–48)، أو عدة أسنان مفصولة بفاصلة مثل 11,21.	Please enter a valid tooth number (11–48), or several teeth separated by commas, e.g. 11,21.
+يرجى كتابة اسم الملف.	Please enter the file name.
+✏️ تعديل بيانات الصورة	✏️ Edit image details
+إزالة حبيبات الصورة مع الحفاظ على الحواف: 0 بدون … 5 قصوى (إضافة إلى نعومة الصورة المحفوظة)	Remove image grain while preserving edges: 0 none … 5 maximum (in addition to the saved image smoothing)
+إلغاء التكبير والتدوير والسطوع والتباين	Reset zoom, rotation, brightness and contrast
+التالية ◀	Next ▶
+الصورة التالية (→)	Next image (→)
+الصورة السابقة (←)	Previous image (←)
+تدوير 90°	Rotate 90°
+تصغير (عجلة الفأرة)	Zoom out (mouse wheel)
+تكبير (عجلة الفأرة)	Zoom in (mouse wheel)
+عارض صور الأشعة	X-ray viewer
+عكس الألوان (Negative)	Invert colors (Negative)
+قلب الصورة أفقياً (مرآة)	Flip image horizontally (mirror)
+ملاءمة الصورة للنافذة	Fit image to window
+↺ إعادة ضبط	↺ Reset
+⇆ قلب أفقي	⇆ Flip horizontal
+≈ النعومة	≈ Smoothing
+▶ السابقة	◀ Previous
+◐ عكس الألوان	◐ Invert colors
+◑ التباين	◑ Contrast
+☀ السطوع	☀ Brightness
+⛶ ملاءمة	⛶ Fit
+⟳ تدوير	⟳ Rotate
+تعذر فتح الصورة	Could not open the image
+لا توجد صور لعرضها	No images to show
+🖼 صور الأشعة - {0}	🖼 X-rays - {0}
+# Report columns (anonymous-type property names, '_' shown as space)
+آخر زيارة	Last visit
+إجمالي الإيرادات	Total revenue
+الرصيد	Balance
+العدد	Count
+الكود	Code
+المبلغ المقبوض	Amount received
+المستحق	Due
+النسبة	Ratio
+النسبة المئوية	Percentage
+النوع	Gender
+تاريخ أول زيارة	First visit date
+رقم الهاتف	Phone number
+سنة أول زيارة	First visit year
+عدد الزيارات	Visits
+عدد المرضى	Patients count
+عدد المعالجات	Treatments count
+رقم	Number
+معالجة	Treatment
+غير محدد	Not specified
+# Language switch
+اللغة	Language
+سيُعاد تشغيل البرنامج لتطبيق اللغة الجديدة.\nهل تريد المتابعة؟	The application will restart to apply the new language.\nDo you want to continue?
+الاسم بالإنجليزية	English name
+# ── أسماء أصناف قوائم الأسعار (تُنسخ إلى العمود name_en في قاعدة البيانات عند أول تشغيل) ──
+محافظة	Conservative treatment
+حشوة تجميلية	Composite filling
+حشوة املغم	Amalgam filling
+حشوة أملغم	Amalgam filling
+حشوة كومبوزيت	Composite filling
+حشوة ضوئية	Light-cure composite filling
+حشوة مؤقتة	Temporary filling
+حشوة عادية	Filling
+حشوة عصب	Root canal filling
+اسمنت زجاجي	Glass ionomer cement
+إسمنت زجاجي	Glass ionomer cement
+اسمنت زجاجي غني بالفضة	Silver-reinforced glass ionomer
+إسمنت زجاجي غني بالفضة	Silver-reinforced glass ionomer
+صورة اشعة	X-ray
+صورة شعاعية	X-ray
+لبية حية	Vital root canal treatment
+لبية	Root canal treatment
+اعادة معالجة	Endodontic retreatment
+إعادة معالجة	Endodontic retreatment
+اعادة معالجة لبية	Endodontic retreatment
+تغطية مباشرة	Direct pulp capping
+تغطية غير مباشرة	Indirect pulp capping
+تغطية لبية	Pulp capping
+قلب ووتد مصبوب	Cast post and core
+وتد مصبوب	Cast post
+وتد فيبر	Fiber post
+وتد	Post
+تاج خزف على معدن	Porcelain-fused-to-metal crown
+خزف على معدن	Porcelain-fused-to-metal crown
+خزف على زيركون	Porcelain-fused-to-zirconia crown
+تاج خزف	Porcelain crown
+تاج زيركونيا	Zirconia crown
+تاج ايماكس	E.max crown
+تاج إيماكس	E.max crown
+تاج	Crown
+جسر	Bridge
+جسر ثابت	Fixed bridge
+دمية	Pontic
+تبيض داخلي	Internal bleaching
+تبييض داخلي	Internal bleaching
+تبيض	Whitening
+تبيض خارجي	External whitening
+تبييض خارجي	External whitening
+فينير ايماكس	E.max veneer
+فينير إيماكس	E.max veneer
+فينير زيركون	Zirconia veneer
+فينير كومبوزيت	Composite veneer
+فينير خزف	Porcelain veneer
+فينير	Veneer
+قلع جراحي	Surgical extraction
+قلع منطمر	Impacted tooth extraction
+قلع ضرس عقل	Wisdom tooth extraction
+قلع لبني	Primary tooth extraction
+قلع بسيط	Simple extraction
+تطويل تاج مع قطع عظمي	Crown lengthening with osteotomy
+تضحيك	Bicuspidization
+زرعة سنية	Dental implant
+رفع جيب فكي	Sinus lift
+طعم عظمي	Bone graft
+تنظيف	Cleaning
+تنظيف أسنان	Teeth cleaning
+تنظيف اسنان	Teeth cleaning
+تقليح	Scaling
+تقليح وتلميع	Scaling and polishing
+تلميع	Polishing
+فلورايد	Fluoride
+فلور	Fluoride
+ختم وقائي	Fissure sealant
+سيلانت	Sealant
+استشارة	Consultation
+كشف	Examination
+فحص	Examination
+بتر لب لبني	Primary pulpotomy
+استئصال لب لبني	Primary pulpectomy
+تاج ستانلس ستيل	Stainless steel crown
+تاج معدني لبني	Stainless steel crown
+طقم	Denture
+طقم جزئي	Partial denture
+طقم كامل	Complete denture
+تصليح طقم	Denture repair
+إصلاح طقم	Denture repair
+تواصل معنا	Contact us
+البريد الإلكتروني:	Email:
+صفحة الفيس بوك:	Facebook page:
+تعذر فتح الرابط:\n{0}	Could not open the link:\n{0}
+🦷 إضافة معالجة للأسنان {0}	🦷 Add treatment for teeth {0}
+ستُضاف المعالجة لكل سن ({0} أسنان) في الدورة رقم {1} - التكلفة لكل سن	The treatment will be added to each tooth ({0} teeth) in cycle {1} - price per tooth
+✖ إلغاء التحديد	✖ Clear selection
+الأسنان المحددة: {0}  —  انقر لإضافة/إزالة سن، وانقر مرتين لإضافة جلسة عمل لها، والزر الأيمن لإضافة معالجة لها	Selected teeth: {0}  —  click to add/remove a tooth, double-click to add a work session to them, right-click to add a treatment to them
+إظهار / إخفاء المعلومات الشخصية	Show / hide personal information
+🔍 البحث عن مريض	🔍 Search for a patient
+📊 التقارير	📊 Reports
+📅 الزيارات القادمة	📅 Upcoming visits
+لا توجد زيارات قادمة مسجلة	No upcoming visits recorded
+عدد المواعيد: {0}	Appointments: {0}
+اليوم	Today
+تاريخ الزيارة القادمة غير صحيح.\nاكتبه بالشكل: 2026/12/31	The next visit date is invalid.\nWrite it as: 2026/12/31
+📅 الموعد القادم:	📅 Next appointment:
+📅 الموعد القادم	📅 Next appointment
++أسبوع	+1 week
++أسبوعين	+2 weeks
++شهر	+1 month
+إلغاء الموعد	Cancel appointment
+غداً	Tomorrow
+بعد {0} يوم	In {0} days
+فات منذ {0} يوم	Overdue by {0} days
+تعذر حفظ الموعد القادم: {0}	Could not save the next appointment: {0}
+الآن	Now
+تاريخ وساعة الآن	Current date and time
+الساعة بصيغة 24 ساعة، مثل 14:30 (اتركها فارغة لتاريخ بدون ساعة)	24-hour time, e.g. 14:30 (leave empty for a date without time)
+يرجى اختيار تاريخ الجلسة.	Please choose the session date.
+الموعد القادم	Next appointment
+خلال أسبوع	Within a week
+خلال أسبوعين	Within 2 weeks
+خلال شهر	Within a month
+كل المواعيد	All appointments
+فترة محددة…	Custom range…
+من	From
+إلى	To
+لا توجد مواعيد في هذه الفترة	No appointments in this period
+الأحد	Sunday
+الاثنين	Monday
+الثلاثاء	Tuesday
+الأربعاء	Wednesday
+الخميس	Thursday
+الجمعة	Friday
+السبت	Saturday
+تسجيل الدفعة على السن:	Record the payment on tooth:
+(باقي الأسنان بدون دفعة)	(other teeth without payment)
+✔️ إنجاز مرحلة عمل للأسنان {0}	✔️ Complete a work stage for teeth {0}
+ستُضاف جلسة لكل سن ({0} جلسات) في الدورة رقم {1}	A session will be added for each tooth ({0} sessions) in cycle {1}
+باقي الحساب على هذه الأسنان: {0}	Remaining balance on these teeth: {0}
+✅ انتهت معالجة هذه الأسنان (end stage)	✅ Treatment of these teeth is finished (end stage)
+📅 الموعد التالي: {0}	📅 Next appointment: {0}
+📅 + إضافة موعد	📅 + Add appointment
+✖ إزالة الموعد	✖ Remove appointment
+تحديث البرنامج	Program update
+🔄 يتوفر إصدار جديد	🔄 A new version is available
+الإصدار الحالي: {0}   ←   الإصدار الجديد: {1}	Current version: {0}   →   New version: {1}
+ما الجديد:	What's new:
+تحسينات وإصلاحات.	Improvements and fixes.
+تؤخذ نسخة احتياطية من قاعدة البيانات قبل التحديث. بيانات المرضى وصور الأشعة لا تتأثر.	The database is backed up before updating. Patient data and X-rays are not affected.
+⬇️ تحديث الآن	⬇️ Update now
+لاحقاً	Later
+جاري أخذ نسخة احتياطية من قاعدة البيانات…	Backing up the database…
+جاري تنزيل التحديث…	Downloading the update…
+جاري تنزيل التحديث… {0}	Downloading the update… {0}
+جاري تثبيت التحديث، سيُعاد فتح البرنامج تلقائياً…	Installing the update, the program will reopen automatically…
+تعذر التحقق من التحديثات.\nتأكد من الاتصال بالإنترنت ثم حاول مجدداً.	Could not check for updates.\nCheck the internet connection and try again.
+التحديثات	Updates
+✅ أنت تستخدم أحدث إصدار ({0}).	✅ You are using the latest version ({0}).
+تعذر أخذ نسخة احتياطية:\n{0}\n\nهل تريد متابعة التحديث بدون نسخة احتياطية؟	Could not create a backup:\n{0}\n\nContinue the update without a backup?
+تعذر إكمال التحديث:\n{0}	Could not complete the update:\n{0}
+🔄 التحقق من التحديثات	🔄 Check for updates
+الإصدار {0}	Version {0}

@@ -15,15 +15,53 @@ namespace My_clinic
         public string TreatDate { get; private set; } = "";
         public bool IsEndStage { get; private set; }
 
+        /// <summary>الموعد القادم المختار (null = بلا موعد)</summary>
+        public DateTime? NextVisit { get; private set; }
+
+        /// <summary>هل غيّر المستخدم الموعد القادم عن قيمته الأصلية</summary>
+        public bool NextVisitChanged { get; private set; }
+
+        private readonly DateTime? _originalNextVisit;
+
+        /// <summary>عدة أسنان: السن الذي تُسجل عليه الدفعة (null = سن واحد، أي السن نفسه)</summary>
+        public int? PaidTooth { get; private set; }
+
+        /// <summary>
+        /// جلسة عمل واحدة لعدة أسنان: تُضاف جلسة لكل سن، والدفعة على سن واحد فقط يختاره المستخدم
+        /// </summary>
+        public QuickSessionDialog(IReadOnlyList<int> teeth, int clickedTooth, int cycle,
+                                  IEnumerable<string> requiredTreatments, decimal teethBalance,
+                                  DateTime? nextVisit = null)
+            : this(clickedTooth, cycle, requiredTreatments, isFinished: false, toothBalance: null, nextVisit)
+        {
+            string list = string.Join("، ", teeth);
+            TitleText.Text = $"✔️ إنجاز مرحلة عمل للأسنان {list}";
+
+            string info = $"ستُضاف جلسة لكل سن ({teeth.Count} جلسات) في الدورة رقم {cycle}";
+            if (teethBalance > 0)
+                info += $"\nباقي الحساب على هذه الأسنان: {teethBalance:N0}";
+            InfoText.Text = info;
+
+            EndStageCheck.Content = "✅ انتهت معالجة هذه الأسنان (end stage)";
+            EndStageCheck.Visibility = Visibility.Visible;
+            UnfinishButton.Visibility = Visibility.Collapsed;
+
+            PayToothCombo.ItemsSource = teeth;
+            PayToothCombo.SelectedItem = teeth.Contains(clickedTooth) ? clickedTooth : teeth[0];
+            PayToothPanel.Visibility = Visibility.Visible;
+        }
+
         /// <summary>اختار المستخدم إلغاء إنهاء معالجة السن بدل إضافة جلسة</summary>
         public bool UnfinishRequested { get; private set; }
 
         /// <param name="requiredTreatments">المعالجات المقترحة لهذا السن في الدورة (اقتراحات لاسم المرحلة)</param>
         /// <param name="toothBalance">باقي الحساب على السن (null = غير معروف)</param>
         public QuickSessionDialog(int toothNumber, int cycle, IEnumerable<string> requiredTreatments,
-                                  bool isFinished, decimal? toothBalance)
+                                  bool isFinished, decimal? toothBalance, DateTime? nextVisit = null)
         {
             InitializeComponent();
+            _originalNextVisit = nextVisit?.Date;
+            NextVisitBox.SelectedDate = _originalNextVisit;
             TitleText.Text = $"✔️ إنجاز مرحلة عمل للسن {toothNumber}";
 
             string info = $"ستُضاف الجلسة إلى الدورة رقم {cycle}";
@@ -106,6 +144,11 @@ namespace My_clinic
             TreatDate = ((DatePickerBox.SelectedDate ?? DateTime.Today).Date + time)
                 .ToString("yyyy/MM/dd HH:mm", System.Globalization.CultureInfo.InvariantCulture);
             IsEndStage = EndStageCheck.IsChecked == true;
+            if (PayToothPanel.Visibility == Visibility.Visible)
+                PaidTooth = PayToothCombo.SelectedItem as int?;
+            NextVisitBox.CommitText();
+            NextVisit = NextVisitBox.SelectedDate;
+            NextVisitChanged = NextVisit != _originalNextVisit;
             DialogResult = true;
         }
 

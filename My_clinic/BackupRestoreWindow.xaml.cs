@@ -147,7 +147,7 @@ namespace My_clinic
             {
                 var folderDialog = new OpenFolderDialog
                 {
-                    Title = "اختر مجلد حفظ النسخة الاحتياطية",
+                    Title = Localization.Loc.T("اختر مجلد حفظ النسخة الاحتياطية"),
                     InitialDirectory = txtBackupPath.Text
                 };
 
@@ -177,8 +177,8 @@ namespace My_clinic
             {
                 var openFileDialog = new OpenFileDialog
                 {
-                    Title = "اختر ملف النسخة الاحتياطية",
-                    Filter = "ملفات قاعدة البيانات (*.mdf)|*.mdf|جميع الملفات (*.*)|*.*",
+                    Title = Localization.Loc.T("اختر ملف النسخة الاحتياطية"),
+                    Filter = Localization.Loc.T("ملفات قاعدة البيانات (*.mdf)|*.mdf|جميع الملفات (*.*)|*.*"),
                     InitialDirectory = txtBackupPath.Text
                 };
 

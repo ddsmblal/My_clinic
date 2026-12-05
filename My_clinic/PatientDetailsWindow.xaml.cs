@@ -260,7 +260,7 @@ namespace My_clinic
 
             panel.Children.Add(new TextBlock
             {
-                Text = "الزر الأيسر: إنجاز مرحلة عمل مع دفعة  |  الزر الأيمن: إضافة معالجة",
+                Text = "الزر الأيسر: إنجاز مرحلة عمل مع دفعة  |  الزر الأيمن: إضافة معالجة  |  Ctrl + الزر الأيسر: تحديد عدة أسنان",
                 FontSize = 11,
                 Foreground = Brushes.Gray,
                 TextWrapping = TextWrapping.Wrap,
@@ -304,12 +304,18 @@ namespace My_clinic
             };
             TextOptions.SetTextFormattingMode(label.Child, TextFormattingMode.Display);
 
+            // السن غير المعالج (لا معالجة مطلوبة ولا منجزة ولا صور أشعة) لا يُظهر تلميحاً
+            bool hasInfo = isFinished || hasTreatment
+                || (history?.Required.Count ?? 0) > 0
+                || (history?.Done.Count ?? 0) > 0
+                || (_xrayCountByTooth.TryGetValue(num, out int xrayCount) && xrayCount > 0);
+
             var cell = new StackPanel
             {
                 Tag = num,
                 Background = Brushes.Transparent, // لالتقاط النقر على كامل الخلية
                 Cursor = Cursors.Hand,
-                ToolTip = BuildToothToolTip(num,
+                ToolTip = !hasInfo ? null : BuildToothToolTip(num,
                     finishedWithBalance
                         ? $"✅ انتهت المعالجة لكن ⚠️ عليه باقي حساب: {owing:N0} (لن يُخفى حتى يُسدد)"
                         : isFinished ? "✅ انتهت المعالجة ومسددة (end stage)" : "",
@@ -333,9 +339,80 @@ namespace My_clinic
             }
 
             cell.MouseRightButtonUp += ToothImage_MouseRightButtonUp;
+            cell.MouseLeftButtonDown += ToothImage_MouseLeftButtonDown;
             cell.MouseLeftButtonUp += ToothImage_MouseLeftButtonUp;
+
+            _toothCells[num] = cell;
+            ApplyToothSelectionLook(cell, _multiSelectedTeeth.Contains(num));
             return cell;
         }
+
+        #region اختيار عدة أسنان (Ctrl + نقر)
+
+        /// <summary>الأسنان المحددة بـ Ctrl + النقر بالزر الأيسر لإضافة معالجة واحدة لها جميعاً</summary>
+        private readonly SortedSet<int> _multiSelectedTeeth = new();
+        private readonly Dictionary<int, FrameworkElement> _toothCells = new();
+
+        private static readonly Brush SelectedToothBrush = CreateFrozenBrush(Color.FromArgb(0x55, 0x19, 0x76, 0xD2));
+
+        private static Brush CreateFrozenBrush(Color c)
+        {
+            var b = new SolidColorBrush(c);
+            b.Freeze();
+            return b;
+        }
+
+        private static void ApplyToothSelectionLook(FrameworkElement cell, bool selected)
+        {
+            if (cell is Panel panel)
+                panel.Background = selected ? SelectedToothBrush : Brushes.Transparent; // شفاف لالتقاط النقر
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern short GetAsyncKeyState(int vKey);
+        private const int VK_CONTROL = 0x11;
+
+        /// <summary>
+        /// حالة Ctrl: من WPF ومن الحالة الفعلية للوحة المفاتيح معاً، لأن حالة WPF قد لا تتحدث
+        /// أحياناً بين نقرتين متتاليتين مع إبقاء Ctrl مضغوطاً
+        /// </summary>
+        private static bool IsCtrlDown() =>
+            (Keyboard.Modifiers & ModifierKeys.Control) != 0 || (GetAsyncKeyState(VK_CONTROL) & 0x8000) != 0;
+
+        private void ToggleToothSelection(int toothNumber)
+        {
+            bool selected = _multiSelectedTeeth.Add(toothNumber);
+            if (!selected) _multiSelectedTeeth.Remove(toothNumber);
+            if (_toothCells.TryGetValue(toothNumber, out var cell))
+                ApplyToothSelectionLook(cell, selected);
+            UpdateToothSelectionBar();
+        }
+
+        private void ClearToothSelection()
+        {
+            foreach (int n in _multiSelectedTeeth)
+                if (_toothCells.TryGetValue(n, out var cell))
+                    ApplyToothSelectionLook(cell, false);
+            _multiSelectedTeeth.Clear();
+            UpdateToothSelectionBar();
+        }
+
+        private void UpdateToothSelectionBar()
+        {
+            if (ToothSelectionBar == null) return;
+            if (_multiSelectedTeeth.Count == 0)
+            {
+                ToothSelectionBar.Visibility = Visibility.Collapsed;
+                return;
+            }
+            ToothSelectionText.Text =
+                $"الأسنان المحددة: {string.Join("، ", _multiSelectedTeeth)}  —  انقر لإضافة/إزالة سن، وانقر مرتين لإضافة جلسة عمل لها، والزر الأيمن لإضافة معالجة لها";
+            ToothSelectionBar.Visibility = Visibility.Visible;
+        }
+
+        private void ClearToothSelection_Click(object sender, RoutedEventArgs e) => ClearToothSelection();
+
+        #endregion
 
         #region تجميع وإخفاء المعالجات المقترحة
 
@@ -753,7 +830,47 @@ namespace My_clinic
             popup.Child = frame;
 
             bool isDate = field.EndsWith("Date");
-            if (isDate)
+            if (field == "SessionNextVisitDate")
+            {
+                // الموعد القادم المحفوظ مع الجلسة: تقويم + زر إزالة، يُحفظ فور الاختيار
+                DateTime? currentNext = Helpers.NextVisitHelper.Parse(GetProp(item, "NextVisit") as string);
+                var nextCalendar = new Calendar
+                {
+                    SelectedDate = currentNext,
+                    DisplayDate = currentNext ?? DateTime.Today
+                };
+                nextCalendar.SelectedDatesChanged += (_, __) =>
+                {
+                    if (nextCalendar.SelectedDate is not DateTime picked) return;
+                    popup.IsOpen = false;
+                    SaveInlineEdit(field, id, Helpers.NextVisitHelper.Format(picked)!);
+                };
+                nextCalendar.PreviewMouseUp += (_, __) => { if (Mouse.Captured is System.Windows.Controls.Primitives.CalendarItem) Mouse.Capture(null); };
+
+                var panel = new StackPanel();
+                panel.Children.Add(nextCalendar);
+                if (currentNext != null)
+                {
+                    var remove = new Button
+                    {
+                        Content = "✖ إزالة الموعد",
+                        Margin = new Thickness(0, 6, 0, 0),
+                        Padding = new Thickness(10, 4, 10, 4),
+                        Foreground = Brushes.White,
+                        Background = new SolidColorBrush(Color.FromRgb(0xB9, 0x1C, 0x1C)),
+                        BorderThickness = new Thickness(0),
+                        Cursor = Cursors.Hand
+                    };
+                    remove.Click += (_, __) =>
+                    {
+                        popup.IsOpen = false;
+                        SaveInlineEdit(field, id, "");
+                    };
+                    panel.Children.Add(remove);
+                }
+                frame.Child = panel;
+            }
+            else if (isDate)
             {
                 // اختيار التاريخ من تقويم - يُحفظ فور الاختيار
                 string? current = GetProp(item, "TreatDate") as string;
@@ -782,8 +899,8 @@ namespace My_clinic
             {
                 string currentText = field switch
                 {
-                    "TreatmentName" => GetProp(item, "Treatment1") as string ?? "",
-                    "SessionName" => GetProp(item, "CurrentTreat1") as string ?? "",
+                    "TreatmentName" => Localization.Loc.Data(GetProp(item, "Treatment1") as string),
+                    "SessionName" => Localization.Loc.Data(GetProp(item, "CurrentTreat1") as string),
                     "TreatmentPrice" => Convert.ToDecimal(GetProp(item, "Price") ?? 0m).ToString("0.##"),
                     "SessionPaid" => GetProp(item, "PaidAmount")?.ToString() ?? "",
                     "TreatmentTooth" => GetProp(item, "Tooth") as string ?? "",
@@ -822,6 +939,7 @@ namespace My_clinic
                 {
                     string value = box.Text.Trim();
                     if (value == currentText) { popup.IsOpen = false; return; }
+                    if (field is "TreatmentName" or "SessionName") value = Localization.Loc.ToStored(value);
                     if (SaveInlineEdit(field, id, value))
                         popup.IsOpen = false;
                     else
@@ -874,6 +992,7 @@ namespace My_clinic
         {
             using var context = App.ServiceProvider.GetService<ClinicContext>()!;
             bool cycleChanged = false;
+            bool sessionNextVisitChanged = false;
 
             if (field.StartsWith("Treatment"))
             {
@@ -923,6 +1042,10 @@ namespace My_clinic
                     case "SessionDate":
                         s.TreatDate = value;
                         break;
+                    case "SessionNextVisitDate":
+                        s.NextVisit = string.IsNullOrWhiteSpace(value) ? null : value;
+                        sessionNextVisitChanged = true;
+                        break;
                     case "SessionTooth":
                         // الجلسة يمكن أن تكون بدون سن (مثل التنظيف)
                         if (string.IsNullOrWhiteSpace(value)) { s.ToothNumber = null; break; }
@@ -933,6 +1056,20 @@ namespace My_clinic
             }
 
             context.SaveChanges();
+
+            // تعديل موعد آخر جلسة مسجلة للمريض = تعديل موعده القادم أيضاً (رأس الصفحة والنافذة الرئيسية)
+            if (sessionNextVisitChanged)
+            {
+                int latestSessionId = context.CurrentTreats
+                    .Where(c => c.Pid == patientInfo.Id)
+                    .Max(c => (int?)c.Id) ?? 0;
+                if (latestSessionId == id)
+                {
+                    var date = Helpers.NextVisitHelper.Parse(value);
+                    SaveNextVisit(date);
+                    ShowNextVisit(date);
+                }
+            }
 
             // تحديث قائمة الدورات إذا ظهرت دورة جديدة (نفس سلوك "تعديل رقم الدورة")
             if (cycleChanged)
@@ -986,18 +1123,66 @@ namespace My_clinic
             if (sender is not FrameworkElement { Tag: int toothNumber }) return;
             e.Handled = true;
 
-            if (TryGetSelectedCycle(out int cycle))
-                OpenQuickTreatmentDialog(toothNumber, cycle);
+            if (!TryGetSelectedCycle(out int cycle)) return;
+
+            // إذا كانت هناك أسنان محددة بـ Ctrl تُضاف المعالجة لها جميعاً (مع السن الذي نُقر عليه)
+            var teeth = new SortedSet<int>(_multiSelectedTeeth) { toothNumber };
+            OpenQuickTreatmentDialog(teeth.ToList(), cycle);
         }
 
         /// <summary>
         /// النقر بالزر الأيسر على سن في الخريطة: تسجيل إنجاز مرحلة عمل (جلسة) مع دفعة،
         /// مع خيار إنهاء معالجة السن (end stage)، أو إلغاء الإنهاء إذا كان السن منتهياً
         /// </summary>
+        /// <summary>آخر سن تغيّر تحديده بنقرة (لاكتشاف النقر المزدوج في وضع التحديد)</summary>
+        private int? _lastToggledTooth;
+
+        /// <summary>سن نُقر عليه مرتين في وضع التحديد: تُفتح جلسة الأسنان المحددة عند رفع الزر</summary>
+        private int? _pendingMultiSessionTooth;
+
+        /// <summary>
+        /// النقر المزدوج على سن أثناء تحديد عدة أسنان: جلسة عمل واحدة لكل الأسنان المحددة.
+        /// النقرة الأولى غيّرت تحديد السن، فنُرجعه محدداً؛ والنافذة تُفتح عند رفع الزر الثاني.
+        /// </summary>
+        private void ToothImage_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ClickCount != 2 || sender is not FrameworkElement { Tag: int toothNumber }) return;
+            if (_multiSelectedTeeth.Count == 0 && _lastToggledTooth != toothNumber) return;
+
+            e.Handled = true;
+            if (_multiSelectedTeeth.Add(toothNumber))
+            {
+                if (_toothCells.TryGetValue(toothNumber, out var cell))
+                    ApplyToothSelectionLook(cell, true);
+                UpdateToothSelectionBar();
+            }
+            _pendingMultiSessionTooth = toothNumber;
+        }
+
         private void ToothImage_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             if (sender is not FrameworkElement { Tag: int toothNumber }) return;
             e.Handled = true;
+
+            // رفع الزر الثاني من النقر المزدوج: جلسة لكل الأسنان المحددة
+            if (_pendingMultiSessionTooth is int pending)
+            {
+                _pendingMultiSessionTooth = null;
+                _lastToggledTooth = null;
+                if (pending == toothNumber)
+                    OpenMultiToothSession(toothNumber);
+                return;
+            }
+
+            // Ctrl + نقر يبدأ التحديد المتعدد؛ وما دام هناك أسنان محددة فالنقر (مع Ctrl أو بدونه)
+            // يضيف/يزيل السن من التحديد بدل فتح نافذة الجلسة. الإلغاء: زر "إلغاء التحديد" أو Esc
+            if (IsCtrlDown() || _multiSelectedTeeth.Count > 0)
+            {
+                ToggleToothSelection(toothNumber);
+                _lastToggledTooth = toothNumber;
+                return;
+            }
+            _lastToggledTooth = null;
 
             if (!TryGetSelectedCycle(out int cycle)) return;
 
@@ -1012,11 +1197,12 @@ namespace My_clinic
                 names = context.Treatments
                     .Where(t => t.Pid == patientInfo.Id && t.Cycle == cycle && t.Tooth == tooth)
                     .OrderBy(t => t.Id)
-                    .Select(t => t.Treatment1 ?? "")
+                    .Select(t => Localization.Loc.Data(t.Treatment1 ?? ""))
                     .ToList();
             }
 
-            var dialog = new QuickSessionDialog(toothNumber, cycle, names, finished, balance) { Owner = this };
+            var dialog = new QuickSessionDialog(toothNumber, cycle, names, finished, balance,
+                                                HeaderNextVisit.SelectedDate) { Owner = this };
             if (dialog.ShowDialog() != true) return;
 
             if (dialog.UnfinishRequested)
@@ -1039,15 +1225,136 @@ namespace My_clinic
                     Pid = patientInfo.Id,
                     Cycle = cycle,
                     ToothNumber = toothNumber,
-                    CurrentTreat1 = dialog.IsEndStage ? AddEndStage(dialog.SessionName) : dialog.SessionName,
+                    CurrentTreat1 = dialog.IsEndStage ? AddEndStage(Localization.Loc.ToStored(dialog.SessionName)) : Localization.Loc.ToStored(dialog.SessionName),
                     PaidAmount = dialog.PaidAmount,
-                    TreatDate = dialog.TreatDate
+                    TreatDate = dialog.TreatDate,
+                    NextVisit = SessionNextVisitValue(dialog.NextVisit)
                 });
                 context.SaveChanges();
             }
 
+            // الموعد القادم المختار في نافذة الجلسة: يُحفظ ويُحدَّث في رأس الصفحة
+            if (dialog.NextVisitChanged)
+            {
+                SaveNextVisit(dialog.NextVisit);
+                ShowNextVisit(dialog.NextVisit);
+            }
+
             LoadTreatmentsAndTeethImages(cycle);
             UpdateFinancialSummary();
+        }
+
+        /// <summary>
+        /// جلسة عمل واحدة لكل الأسنان المحددة: نفس الاسم والتاريخ (و end stage إن اختير)،
+        /// والدفعة تُسجل على سن واحد فقط حتى لا يتكرر المبلغ في الحساب
+        /// </summary>
+        private void OpenMultiToothSession(int clickedTooth)
+        {
+            if (!TryGetSelectedCycle(out int cycle)) return;
+            var teeth = _multiSelectedTeeth.ToList();
+            if (teeth.Count == 0) return;
+
+            var balances = GetToothBalances();
+            decimal balance = teeth.Sum(t => balances.TryGetValue((t, cycle), out var b) && b > 0 ? b : 0);
+
+            // اقتراحات اسم المرحلة: معالجات كل الأسنان المحددة في الدورة
+            List<string> names;
+            using (var context = App.ServiceProvider.GetService<ClinicContext>()!)
+            {
+                var toothTexts = teeth.Select(t => t.ToString()).ToList();
+                names = context.Treatments
+                    .Where(t => t.Pid == patientInfo.Id && t.Cycle == cycle && toothTexts.Contains(t.Tooth!))
+                    .OrderBy(t => t.Id)
+                    .Select(t => t.Treatment1 ?? "")
+                    .ToList()
+                    .Select(n => Localization.Loc.Data(n))
+                    .ToList();
+            }
+
+            var dialog = new QuickSessionDialog(teeth, clickedTooth, cycle, names, balance,
+                                                HeaderNextVisit.SelectedDate) { Owner = this };
+            if (dialog.ShowDialog() != true) return;
+
+            string name = Localization.Loc.ToStored(dialog.SessionName);
+            if (dialog.IsEndStage) name = AddEndStage(name);
+            int paidTooth = dialog.PaidTooth ?? clickedTooth;
+
+            using (var context = App.ServiceProvider.GetService<ClinicContext>()!)
+            {
+                foreach (int tooth in teeth)
+                {
+                    context.CurrentTreats.Add(new CurrentTreat
+                    {
+                        Pid = patientInfo.Id,
+                        Cycle = cycle,
+                        ToothNumber = tooth,
+                        CurrentTreat1 = name,
+                        PaidAmount = tooth == paidTooth ? dialog.PaidAmount : null,
+                        TreatDate = dialog.TreatDate,
+                        NextVisit = SessionNextVisitValue(dialog.NextVisit)
+                    });
+                }
+                context.SaveChanges();
+            }
+
+            if (dialog.NextVisitChanged)
+            {
+                SaveNextVisit(dialog.NextVisit);
+                ShowNextVisit(dialog.NextVisit);
+            }
+
+            ClearToothSelection();
+            LoadTreatmentsAndTeethImages(cycle);
+            UpdateFinancialSummary();
+        }
+
+        /// <summary>
+        /// الموعد الذي يُحفظ مع الجلسة الجديدة: الموعد القادم الحالي إن كان اليوم أو بعده
+        /// (موعد فات لا معنى لربطه بجلسة جديدة)
+        /// </summary>
+        private static string? SessionNextVisitValue(DateTime? next) =>
+            next is DateTime d && d.Date >= DateTime.Today ? Helpers.NextVisitHelper.Format(d) : null;
+
+        /// <summary>كل أدوات الموعد القادم في الصفحة (تعرض القيمة نفسها)</summary>
+        private NextVisitPicker[] NextVisitPickers =>
+            new[] { HeaderNextVisit, AddSessionNextVisit, EditSessionNextVisit };
+
+        private void NextVisitPicker_DateChanged(object? sender, EventArgs e)
+        {
+            if (sender is not NextVisitPicker picker) return;
+            SaveNextVisit(picker.SelectedDate);
+            ShowNextVisit(picker.SelectedDate);
+        }
+
+        /// <summary>عرض الموعد القادم في كل الأدوات (بدون حفظ)</summary>
+        private void ShowNextVisit(DateTime? date)
+        {
+            foreach (var picker in NextVisitPickers)
+                picker.SelectedDate = date;
+        }
+
+        /// <summary>
+        /// بعد حذف جلسة: يُلغى الموعد القادم للمريض مباشرة (بدون سؤال)
+        /// لأن الموعد غالباً حُدد مع تلك الجلسة
+        /// </summary>
+        private void CancelNextVisit()
+        {
+            if (HeaderNextVisit.SelectedDate == null) return;
+            SaveNextVisit(null);
+            ShowNextVisit(null);
+        }
+
+        private void SaveNextVisit(DateTime? date)
+        {
+            try
+            {
+                Helpers.NextVisitHelper.Save(patientInfo.Id, date, patientInfo);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"تعذر حفظ الموعد القادم: {ex.Message}", "خطأ",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private bool TryGetSelectedCycle(out int cycle)
@@ -1067,7 +1374,7 @@ namespace My_clinic
         /// <summary>
         /// نافذة إضافة معالجة وتكلفتها مباشرة لسن محدد
         /// </summary>
-        private void OpenQuickTreatmentDialog(int toothNumber, int cycle)
+        private void OpenQuickTreatmentDialog(IReadOnlyList<int> teeth, int cycle)
         {
             using var context = App.ServiceProvider.GetService<ClinicContext>()!;
 
@@ -1083,27 +1390,34 @@ namespace My_clinic
                 .Where(x => !string.IsNullOrWhiteSpace(x.Name))
                 .Select(x => new QuickTreatmentDialog.CatalogItem
                 {
-                    Name = x.Name!.Trim(),
+                    Name = Localization.Loc.Data(x.Name!.Trim()),
                     Price = Convert.ToDecimal(x.Price ?? 0),
                     Code = x.TreatmentCode?.ToString()?.Trim() ?? ""
                 })
                 .ToList();
 
-            var dialog = new QuickTreatmentDialog(toothNumber, cycle, catalog) { Owner = this };
+            var dialog = new QuickTreatmentDialog(teeth, cycle, catalog) { Owner = this };
             if (dialog.ShowDialog() != true) return;
 
-            context.Treatments.Add(new Treatment
+            // نفس المعالجة والتكلفة لكل سن محدد (صف مستقل لكل سن)
+            string date = DateTime.Now.ToString("yyyy-MM-dd");
+            foreach (int toothNumber in teeth)
             {
-                Pid = patientInfo.Id,
-                Tooth = toothNumber.ToString(),
-                Treatment1 = dialog.TreatmentName,
-                Price = dialog.Price,
-                TreatmentCode = dialog.TreatmentCode,
-                Cycle = cycle,
-                TreatDate = DateTime.Now.ToString("yyyy-MM-dd")
-            });
+                context.Treatments.Add(new Treatment
+                {
+                    Pid = patientInfo.Id,
+                    Tooth = toothNumber.ToString(),
+                    Treatment1 = Localization.Loc.ToStored(dialog.TreatmentName),
+                    Price = dialog.Price,
+                    TreatmentCode = dialog.TreatmentCode,
+                    Cycle = cycle,
+                    TreatDate = date
+                });
+            }
             context.SaveChanges();
 
+            _multiSelectedTeeth.Clear(); // تُعاد رسم الخريطة بعد قليل بدون تحديد
+            UpdateToothSelectionBar();
             LoadTreatmentsAndTeethImages(cycle);
             UpdateFinancialSummary();
         }
@@ -1245,6 +1559,15 @@ namespace My_clinic
 
             // إخفاء قسم تعديل الجلسات افتراضياً
             SessionEditPanel.Visibility = Visibility.Collapsed;
+            // Esc يلغي تحديد الأسنان المتعدد
+            this.PreviewKeyDown += (_, ke) =>
+            {
+                if (ke.Key == Key.Escape && _multiSelectedTeeth.Count > 0)
+                {
+                    ClearToothSelection();
+                    ke.Handled = true;
+                }
+            };
             this.PreviewMouseMove += (_, __) => ShowNavButtons();
             this.PreviewMouseWheel += (_, __) => ShowNavButtons();
             PrevTabBtn.MouseEnter += (_, __) => ShowNavButtons();
@@ -1366,7 +1689,8 @@ namespace My_clinic
                     t.CurrentTreat1,
                     t.Cycle,
                     t.PaidAmount,
-                    t.TreatDate
+                    t.TreatDate,
+                    t.NextVisit
                 })
                 .ToList();
 
@@ -1397,9 +1721,9 @@ namespace My_clinic
 
             // ملء بيانات التعديل
             EditSessionToothTextBox.Text = selected.ToothNumber?.ToString() ?? "";
-            EditSessionNameTextBox.Text = selected.CurrentTreat1 ?? "";
+            EditSessionNameTextBox.Text = Localization.Loc.Data(selected.CurrentTreat1);
             EditSessionPayTextBox.Text = selected.PaidAmount?.ToString() ?? "";
-            EditSessionDateTextBox.Text = selected.TreatDate ?? "";
+            EditSessionDatePicker.SetStamp(selected.TreatDate);
 
             // إظهار قسم التعديل
             SessionEditPanel.Visibility = Visibility.Visible;
@@ -1603,6 +1927,17 @@ namespace My_clinic
                 .Select(s => s!.Trim()));
             Title = string.IsNullOrEmpty(fullName) ? "ملف المريض" : fullName;
 
+            // الموعد القادم في رأس الصفحة: يُحفظ فور تغييره
+            // ونفس القيمة في بطاقتي "إضافة جلسة" و"تعديل الجلسة"؛ تغيير أي منها يُحفظ ويحدّث البقية
+            ShowNextVisit(Helpers.NextVisitHelper.Parse(patient.NextVisit));
+            foreach (var picker in NextVisitPickers)
+                picker.DateChanged += NextVisitPicker_DateChanged;
+            // اعتماد تاريخ مكتوب يدوياً لم يُضغط بعده Enter (يُحفظ عبر DateChanged)
+            Closing += (_, __) =>
+            {
+                foreach (var picker in NextVisitPickers) picker.CommitText();
+            };
+
             // إخفاء أقسام التعديل افتراضياً
             if (SessionEditPanel != null)
                 SessionEditPanel.Visibility = Visibility.Collapsed;
@@ -1618,7 +1953,7 @@ namespace My_clinic
             RenderSelectedTreatments(); // عرض تلميح "المعالجات المختارة" الفارغة
             SetupCatalogContextMenus(); // الزر الأيمن على قوائم المعالجات: تعديل/إضافة صنف
             GenerateHorizontalTeethControls();
-            SessionDateTextBox.Text = NowSessionStamp();
+            AddSessionDatePicker.SetNow();
             ((GridView)TreatmentListView.View).AllowsColumnReorder = true;
             TreatmentListView.AddHandler(GridViewColumnHeader.ClickEvent,
                 new RoutedEventHandler(TreatmentListView_ColumnHeaderClick));
@@ -1701,14 +2036,14 @@ namespace My_clinic
             My_clinic.Helpers.CatalogSchemaHelper.EnsureExtraCatalogs(context);
 
             // RawName = الاسم الأصلي (قد يحتوي "-" مثل "تقويم ثابت - فكين") و Name = نص العرض
-            List1Box.ItemsSource = context.List1s.Select(x => new { x.Id, Name = $"{x.Name} - {x.Price}", RawName = x.Name, x.Price, x.TreatmentCode }).ToList();
-            List2Box.ItemsSource = context.List2s.Select(x => new { x.Id, Name = $"{x.Name} - {x.Price}", RawName = x.Name, x.Price, x.TreatmentCode }).ToList();
-            List3Box.ItemsSource = context.List3s.Select(x => new { x.Id, Name = $"{x.Name} - {x.Price}", RawName = x.Name, x.Price, x.TreatmentCode }).ToList();
-            List4Box.ItemsSource = context.List4s.Select(x => new { x.Id, Name = $"{x.Name} - {x.Price}", RawName = x.Name, x.Price, x.TreatmentCode }).ToList();
-            List5Box.ItemsSource = context.List5s.Select(x => new { x.Id, Name = $"{x.Name} - {x.Price}", RawName = x.Name, x.Price, x.TreatmentCode }).ToList();
-            List6Box.ItemsSource = context.List6s.ToList().Select(x => new { x.Id, Name = $"{x.Name} - {x.Price:N0}", RawName = x.Name, x.Price, x.TreatmentCode }).ToList();
-            List7Box.ItemsSource = context.List7s.ToList().Select(x => new { x.Id, Name = $"{x.Name} - {x.Price:N0}", RawName = x.Name, x.Price, x.TreatmentCode }).ToList();
-            List8Box.ItemsSource = context.List8s.ToList().Select(x => new { x.Id, Name = $"{x.Name} - {x.Price:N0}", RawName = x.Name, x.Price, x.TreatmentCode }).ToList();
+            List1Box.ItemsSource = context.List1s.Select(x => new { x.Id, Name = $"{x.Name} - {x.Price}", RawName = x.Name, x.NameEn, x.Price, x.TreatmentCode }).ToList();
+            List2Box.ItemsSource = context.List2s.Select(x => new { x.Id, Name = $"{x.Name} - {x.Price}", RawName = x.Name, x.NameEn, x.Price, x.TreatmentCode }).ToList();
+            List3Box.ItemsSource = context.List3s.Select(x => new { x.Id, Name = $"{x.Name} - {x.Price}", RawName = x.Name, x.NameEn, x.Price, x.TreatmentCode }).ToList();
+            List4Box.ItemsSource = context.List4s.Select(x => new { x.Id, Name = $"{x.Name} - {x.Price}", RawName = x.Name, x.NameEn, x.Price, x.TreatmentCode }).ToList();
+            List5Box.ItemsSource = context.List5s.Select(x => new { x.Id, Name = $"{x.Name} - {x.Price}", RawName = x.Name, x.NameEn, x.Price, x.TreatmentCode }).ToList();
+            List6Box.ItemsSource = context.List6s.ToList().Select(x => new { x.Id, Name = $"{x.Name} - {x.Price:N0}", RawName = x.Name, x.NameEn, x.Price, x.TreatmentCode }).ToList();
+            List7Box.ItemsSource = context.List7s.ToList().Select(x => new { x.Id, Name = $"{x.Name} - {x.Price:N0}", RawName = x.Name, x.NameEn, x.Price, x.TreatmentCode }).ToList();
+            List8Box.ItemsSource = context.List8s.ToList().Select(x => new { x.Id, Name = $"{x.Name} - {x.Price:N0}", RawName = x.Name, x.NameEn, x.Price, x.TreatmentCode }).ToList();
         }
 
         private void GenerateHorizontalTeethControls()
@@ -2123,6 +2458,7 @@ namespace My_clinic
             string name = selected != null ? (GetProp(selected, "RawName") as string)?.Trim() ?? "" : "";
             int price = selected != null && GetProp(selected, "Price") is int p ? p : 0;
             string code = selected != null ? (GetProp(selected, "TreatmentCode") as string)?.Trim() ?? "" : "";
+            string? nameEn = selected != null ? (GetProp(selected, "NameEn") as string)?.Trim() : null;
 
             var options = GetToothIconOptions().ToList();
             if (code.Length > 0 && !options.Any(o => o.Code.Equals(code, StringComparison.OrdinalIgnoreCase)))
@@ -2132,7 +2468,7 @@ namespace My_clinic
             // عمود الاسم: nvarchar(30) في القوائم القديمة و nvarchar(100) في الجديدة
             int maxName = listNo <= 5 ? 30 : 100;
             var dialog = new CatalogItemDialog(CatalogTitles[listNo], isNew, name, price, maxName,
-                                               options, currentIcon, CreateIconItemTemplate(16)) { Owner = this };
+                                               options, currentIcon, CreateIconItemTemplate(16), nameEn) { Owner = this };
             if (dialog.ShowDialog() != true) return;
             string newCode = (dialog.SelectedIcon as ToothIconOption)?.Code ?? "";
 
@@ -2159,9 +2495,12 @@ namespace My_clinic
                 }
 
                 type.GetProperty("Name")!.SetValue(entity, dialog.ItemName);
+                type.GetProperty("NameEn")!.SetValue(entity, dialog.ItemNameEn);
                 type.GetProperty("Price")!.SetValue(entity, dialog.Price);
                 type.GetProperty("TreatmentCode")!.SetValue(entity, newCode);
                 context.SaveChanges();
+                // تحديث ترجمة اسم الصنف (أو تعبئتها تلقائياً إن تُركت فارغة)
+                My_clinic.Helpers.CatalogSchemaHelper.EnsureEnglishNames(context);
             }
             catch (Exception ex)
             {
@@ -2392,7 +2731,7 @@ namespace My_clinic
             // الاسم
             var nameBox = new TextBox
             {
-                Text = item.Name,
+                Text = Localization.Loc.Data(item.Name),
                 FontSize = 13,
                 Height = 28,
                 Padding = new Thickness(4, 2, 4, 2),
@@ -2570,7 +2909,7 @@ namespace My_clinic
                 var treatments = kvp.Value;
                 if (treatments.Count == 0) continue;
 
-                string names = string.Join(" + ", treatments.Select(x => x.Name?.Trim()).Where(n => !string.IsNullOrEmpty(n)));
+                string names = string.Join(" + ", treatments.Select(x => Localization.Loc.ToStored(x.Name?.Trim())).Where(n => !string.IsNullOrEmpty(n)));
                 decimal total = treatments.Sum(x => x.Price);
                 string codes = FormatCodes(treatments);
                 var treatment = new Treatment
@@ -2666,6 +3005,8 @@ namespace My_clinic
         private void CycleComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             int selectedCycle = (int)CycleComboBox.SelectedItem;
+            _multiSelectedTeeth.Clear();
+            UpdateToothSelectionBar();
             LoadTreatmentsAndTeethImages(selectedCycle);
             UpdateFinancialSummary();
             LoadTreatmentList();
@@ -2715,7 +3056,7 @@ namespace My_clinic
             if (treatment == null) return;
 
             treatment.Tooth = ToothTextBox.Text.Trim();
-            treatment.Treatment1 = SessionNameTextBox.Text.Trim();
+            treatment.Treatment1 = Localization.Loc.ToStored(SessionNameTextBox.Text.Trim());
             treatment.Price = decimal.TryParse(PayTextBox.Text.Trim(), out decimal pr) ? pr : (decimal?)null;
 
             context.SaveChanges();
@@ -2726,7 +3067,7 @@ namespace My_clinic
             SessionNameTextBox.Text = "";
             EndStageCheckBox.IsChecked = false;
             PayTextBox.Text = "";
-            SessionDateTextBox.Text = NowSessionStamp();
+            AddSessionDatePicker.SetNow();
 
             LoadTreatmentList();
             UpdateFinancialSummary();
@@ -2739,7 +3080,7 @@ namespace My_clinic
             editingTreatmentId = selected.Id;
 
             EditToothTextBox.Text = selected.Tooth ?? "";
-            EditTreatmentNameTextBox.Text = selected.Treatment1 ?? "";
+            EditTreatmentNameTextBox.Text = Localization.Loc.Data(selected.Treatment1);
             EditPriceTextBox.Text = selected.Price?.ToString() ?? "";
 
             TreatmentEditPanel.Visibility = Visibility.Visible;
@@ -2754,9 +3095,9 @@ namespace My_clinic
 
             // ملء بيانات التعديل
             EditSessionToothTextBox.Text = selected.ToothNumber?.ToString() ?? "";
-            EditSessionNameTextBox.Text = selected.CurrentTreat1 ?? "";
+            EditSessionNameTextBox.Text = Localization.Loc.Data(selected.CurrentTreat1);
             EditSessionPayTextBox.Text = selected.PaidAmount?.ToString() ?? "";
-            EditSessionDateTextBox.Text = selected.TreatDate ?? "";
+            EditSessionDatePicker.SetStamp(selected.TreatDate);
 
             // إظهار قسم التعديل فقط عند النقر مرتين
             SessionEditPanel.Visibility = Visibility.Visible;
@@ -2826,13 +3167,14 @@ namespace My_clinic
             if (selectedCycle == 0) return;
 
             int? toothNumber = int.TryParse(ToothTextBox.Text.Trim(), out int tn) ? tn : (int?)null;
-            string sessionName = SessionNameTextBox.Text.Trim();
+            string sessionName = Localization.Loc.ToStored(SessionNameTextBox.Text.Trim());
             // خيار end stage: إضافة العبارة إلى آخر اسم الجلسة (مثلاً "حشوة تجميلية end stage")
             if (EndStageCheckBox.IsChecked == true)
                 sessionName = AddEndStage(sessionName);
             int? paidAmount = int.TryParse(PayTextBox.Text, out int payVal) ? payVal : (int?)null;
-            // التاريخ مع الساعة لحظة الحفظ (الخانة للقراءة فقط وتعرض اليوم دائماً)
-            string treatDate = NowSessionStamp();
+            // التاريخ والساعة من أداة الاختيار (افتراضياً الآن، ويمكن اختيار تاريخ سابق)
+            if (!AddSessionDatePicker.TryGetStamp(out string treatDate)) return;
+            AddSessionNextVisit.CommitText();
 
             var newSession = new CurrentTreat
             {
@@ -2841,7 +3183,8 @@ namespace My_clinic
                 ToothNumber = toothNumber,
                 CurrentTreat1 = sessionName,
                 PaidAmount = paidAmount,
-                TreatDate = treatDate
+                TreatDate = treatDate,
+                NextVisit = SessionNextVisitValue(AddSessionNextVisit.SelectedDate)
             };
 
             context.CurrentTreats.Add(newSession);
@@ -2861,7 +3204,7 @@ namespace My_clinic
             SessionNameTextBox.Text = "";
             EndStageCheckBox.IsChecked = false;
             PayTextBox.Text = "";
-            SessionDateTextBox.Text = NowSessionStamp();
+            AddSessionDatePicker.SetNow();
 
             // رسالة نجاح
             MessageBox.Show("✅ تم إضافة الجلسة بنجاح وتحديث الجدول", "نجاح العملية",
@@ -2887,7 +3230,8 @@ namespace My_clinic
                     s.CurrentTreat1,
                     s.Cycle,
                     s.PaidAmount,
-                    s.TreatDate
+                    s.TreatDate,
+                    s.NextVisit
                 })
                 .ToList();
 
@@ -2912,7 +3256,7 @@ namespace My_clinic
             if (treatment == null) return;
 
             treatment.Tooth = EditToothTextBox.Text.Trim();
-            treatment.Treatment1 = EditTreatmentNameTextBox.Text.Trim();
+            treatment.Treatment1 = Localization.Loc.ToStored(EditTreatmentNameTextBox.Text.Trim());
             treatment.Price = decimal.TryParse(EditPriceTextBox.Text, out decimal pr) ? pr : (decimal?)null;
 
             context.SaveChanges();
@@ -2931,11 +3275,19 @@ namespace My_clinic
             var session = context.CurrentTreats.FirstOrDefault(c => c.Id == editingSessionId.Value);
             if (session == null) return;
 
+            // التاريخ: جلسة قديمة بدون تاريخ تبقى كذلك ما لم يُختر لها تاريخ
+            string? newDate = session.TreatDate;
+            if (EditSessionDatePicker.HasDate)
+            {
+                if (!EditSessionDatePicker.TryGetStamp(out string stamp)) return;
+                newDate = stamp;
+            }
+
             // حفظ التعديلات
             session.ToothNumber = int.TryParse(EditSessionToothTextBox.Text.Trim(), out int tn) ? tn : (int?)null;
-            session.CurrentTreat1 = EditSessionNameTextBox.Text.Trim();
+            session.CurrentTreat1 = Localization.Loc.ToStored(EditSessionNameTextBox.Text.Trim());
             session.PaidAmount = int.TryParse(EditSessionPayTextBox.Text.Trim(), out int payVal) ? payVal : (int?)null;
-            session.TreatDate = EditSessionDateTextBox.Text.Trim();
+            session.TreatDate = newDate;
 
             context.SaveChanges();
 
@@ -2983,6 +3335,8 @@ namespace My_clinic
                 RefreshTeethChart(); // خريطة الأسنان تتأثر بالجلسات (end stage / باقي الحساب / التلميح)
                 UpdateFinancialSummary();
 
+                CancelNextVisit();
+
                 // رسالة نجاح
                 MessageBox.Show("✅ تم حذف الجلسة بنجاح وتحديث الجدول", "نجاح العملية",
                               MessageBoxButton.OK, MessageBoxImage.Information);
@@ -3012,7 +3366,7 @@ namespace My_clinic
             EditSessionToothTextBox.Text = "";
             EditSessionNameTextBox.Text = "";
             EditSessionPayTextBox.Text = "";
-            EditSessionDateTextBox.Text = "";
+            EditSessionDatePicker.SetStamp(null);
 
             // إخفاء قسم التعديل
             SessionEditPanel.Visibility = Visibility.Collapsed;
@@ -3059,7 +3413,7 @@ namespace My_clinic
             editingTreatmentId = selected.Id;
 
             EditToothTextBox.Text = selected.Tooth ?? "";
-            EditTreatmentNameTextBox.Text = selected.Treatment1 ?? "";
+            EditTreatmentNameTextBox.Text = Localization.Loc.Data(selected.Treatment1);
             EditPriceTextBox.Text = selected.Price?.ToString() ?? "";
 
             TreatmentEditPanel.Visibility = Visibility.Visible;
@@ -3203,9 +3557,9 @@ namespace My_clinic
         {
             var dialog = new OpenFileDialog
             {
-                Title = "اختر صور الأشعة",
+                Title = Localization.Loc.T("اختر صور الأشعة"),
                 Multiselect = true,
-                Filter = "صور الأشعة|" + string.Join(";", PatientFilesManager.AcceptedExtensions.Select(x => "*" + x)) + "|كل الملفات|*.*"
+                Filter = Localization.Loc.T("صور الأشعة|") + string.Join(";", PatientFilesManager.AcceptedExtensions.Select(x => "*" + x)) + Localization.Loc.T("|كل الملفات|*.*")
             };
             if (dialog.ShowDialog() == true)
                 ImportXrays(dialog.FileNames, tooth: null);

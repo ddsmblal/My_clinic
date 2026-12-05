@@ -87,6 +87,13 @@ namespace My_clinic
 
         private FlowDocument BuildDocument()
         {
+            var doc = BuildDocumentCore();
+            Localization.Loc.Apply(doc); // ترجمة الكشف في الوضع الإنجليزي
+            return doc;
+        }
+
+        private FlowDocument BuildDocumentCore()
+        {
             int selectedCycle = (CycleFilterCombo.SelectedItem as ComboBoxItem)?.Tag is int c ? c : 0;
             bool finishedOnly = FinishedOnlyCheck.IsChecked == true;
             bool showPayments = ShowPaymentsCheck.IsChecked == true;
@@ -483,11 +490,11 @@ namespace My_clinic
 
             var save = new Microsoft.Win32.SaveFileDialog
             {
-                Title = "حفظ كشف الحساب",
+                Title = Localization.Loc.T("حفظ كشف الحساب"),
                 InitialDirectory = folder,
                 FileName = StatementFileName() + ".pdf",
                 DefaultExt = ".pdf",
-                Filter = "ملف PDF (*.pdf)|*.pdf",
+                Filter = Localization.Loc.T("ملف PDF (*.pdf)|*.pdf"),
                 AddExtension = true,
                 OverwritePrompt = true
             };

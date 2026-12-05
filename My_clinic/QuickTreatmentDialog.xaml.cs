@@ -22,11 +22,20 @@ namespace My_clinic
         public decimal Price { get; private set; }
         public string TreatmentCode { get; private set; } = "";
 
-        public QuickTreatmentDialog(int toothNumber, int cycle, IEnumerable<CatalogItem> catalog)
+        public QuickTreatmentDialog(IReadOnlyList<int> teeth, int cycle, IEnumerable<CatalogItem> catalog)
         {
             InitializeComponent();
-            TitleText.Text = $"🦷 إضافة معالجة للسن {toothNumber}";
-            CycleText.Text = $"ستُضاف المعالجة إلى الدورة رقم {cycle}";
+            if (teeth.Count == 1)
+            {
+                TitleText.Text = $"🦷 إضافة معالجة للسن {teeth[0]}";
+                CycleText.Text = $"ستُضاف المعالجة إلى الدورة رقم {cycle}";
+            }
+            else
+            {
+                // عدة أسنان محددة بـ Ctrl: صف معالجة لكل سن بنفس التكلفة
+                TitleText.Text = $"🦷 إضافة معالجة للأسنان {string.Join("، ", teeth)}";
+                CycleText.Text = $"ستُضاف المعالجة لكل سن ({teeth.Count} أسنان) في الدورة رقم {cycle} - التكلفة لكل سن";
+            }
             TreatmentCombo.ItemsSource = catalog.ToList();
             Loaded += (_, __) => TreatmentCombo.Focus();
         }

@@ -77,6 +77,14 @@ namespace My_clinic
                 context.Database.EnsureCreated();
             }
 
+            // عمود name_en في قوائم الأسعار + تعبئة الترجمات (قبل أي استعلام على القوائم)
+            using (var catalogContext = ServiceProvider.GetRequiredService<ClinicContext>())
+                My_clinic.Helpers.CatalogSchemaHelper.EnsureEnglishNames(catalogContext);
+
+            // عمود الزيارة القادمة: من int إلى تاريخ نصي (قبل أي استعلام على المرضى)
+            using (var patientContext = ServiceProvider.GetRequiredService<ClinicContext>())
+                My_clinic.Helpers.PatientSchemaHelper.EnsureNextVisitIsDate(patientContext);
+
             _autoBackupService = ServiceProvider.GetRequiredService<AutoBackupService>();
             _autoBackupService.Start();
         }
@@ -118,6 +126,9 @@ namespace My_clinic
 
             Thread.CurrentThread.CurrentCulture = customCulture;
             Thread.CurrentThread.CurrentUICulture = customCulture;
+
+            // لغة الواجهة (عربي/إنجليزي) - تُطبق على كل النوافذ عند تحميلها
+            My_clinic.Localization.Loc.Initialize();
 
             base.OnStartup(e);
         }

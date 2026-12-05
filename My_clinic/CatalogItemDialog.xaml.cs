@@ -13,12 +13,13 @@ namespace My_clinic
         private readonly int _maxNameLength;
 
         public string ItemName { get; private set; } = "";
+        public string? ItemNameEn { get; private set; }
         public int Price { get; private set; }
         public object? SelectedIcon => IconCombo.SelectedItem;
 
         /// <param name="icons">خيارات الأيقونات (يُعرض كل خيار بقالب iconTemplate)</param>
         public CatalogItemDialog(string listTitle, bool isNew, string name, int price, int maxNameLength,
-                                 IEnumerable icons, object? selectedIcon, DataTemplate iconTemplate)
+                                 IEnumerable icons, object? selectedIcon, DataTemplate iconTemplate, string? nameEn = null)
         {
             InitializeComponent();
             _maxNameLength = maxNameLength;
@@ -26,6 +27,7 @@ namespace My_clinic
             ListText.Text = $"القائمة: {listTitle}";
             NameBox.Text = name;
             NameBox.MaxLength = maxNameLength;
+            NameEnBox.Text = nameEn ?? "";
             PriceBox.Text = price.ToString("N0");
             IconCombo.ItemTemplate = iconTemplate;
             IconCombo.ItemsSource = icons;
@@ -62,6 +64,7 @@ namespace My_clinic
             }
 
             ItemName = name;
+            ItemNameEn = string.IsNullOrWhiteSpace(NameEnBox.Text) ? null : NameEnBox.Text.Trim();
             Price = price;
             DialogResult = true;
         }

@@ -478,7 +478,7 @@ namespace My_clinic
         {
             var dialog = new OpenFolderDialog
             {
-                Title = "اختر مجلد صور السنسور",
+                Title = Localization.Loc.T("اختر مجلد صور السنسور"),
                 InitialDirectory = Directory.Exists(_folder) ? _folder : @"C:\"
             };
             if (dialog.ShowDialog(this) != true) return;

@@ -1,6 +1,7 @@
 <Window Icon="/Clinic.ico" x:Class="My_clinic.XrayChartWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:My_clinic.Localization"
         Title="مخطط الأسنان المصورة"
         Width="1350" Height="860" MinHeight="420"
         WindowStartupLocation="CenterOwner"
@@ -79,7 +80,7 @@
         <Border Background="White" CornerRadius="12" Padding="16" BorderBrush="#DDE3EA" BorderThickness="1">
             <!-- يصغر المخطط تلقائياً على الشاشات الصغيرة -->
             <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
-            <Grid VerticalAlignment="Center" Width="1250">
+            <Grid VerticalAlignment="Center" Width="1250" FlowDirection="RightToLeft" loc:Loc.KeepRtl="True">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>

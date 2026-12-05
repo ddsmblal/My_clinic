@@ -43,6 +43,8 @@ namespace My_clinic
         {
             try
             {
+                // تحديث ترجمات أسماء المعالجات بعد أي حفظ/حذف
+                My_clinic.Helpers.CatalogSchemaHelper.EnsureEnglishNames(_context);
                 List1Grid.ItemsSource = new BindingList<List1>(_context.List1s.ToList());
                 List2Grid.ItemsSource = new BindingList<List2>(_context.List2s.ToList());
                 List3Grid.ItemsSource = new BindingList<List3>(_context.List3s.ToList());
@@ -70,8 +72,8 @@ private void TreatmentCodeText_MouseDown(object sender, MouseButtonEventArgs e)
 
         var dialog = new OpenFileDialog
         {
-            Filter = "أي ملف|*.*",
-            Title = "اختر ملفاً داخل المجلد المطلوب اعتباره كود معالجة",
+            Filter = Localization.Loc.T("أي ملف|*.*"),
+            Title = Localization.Loc.T("اختر ملفاً داخل المجلد المطلوب اعتباره كود معالجة"),
             CheckFileExists = true,
             CheckPathExists = true,
             InitialDirectory = AppDomain.CurrentDomain.BaseDirectory

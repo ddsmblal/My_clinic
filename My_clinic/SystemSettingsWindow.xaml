@@ -1,11 +1,18 @@
 ﻿<Window Icon="/Clinic.ico" x:Class="My_clinic.SystemSettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:My_clinic.Localization"
         Title="إعدادات النظام - إدارة المعالجات والأسعار"
         Height="600"
         Width="1150"
         WindowStartupLocation="CenterScreen"
         FlowDirection="RightToLeft">
+    <Window.Resources>
+        <!-- الاسم العربي الأصلي لا يُترجم عند العرض حتى يُعرف ما يقابله في عمود الاسم الإنجليزي -->
+        <Style x:Key="RawText" TargetType="TextBlock">
+            <Setter Property="loc:Loc.Raw" Value="True"/>
+        </Style>
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -38,7 +45,8 @@
                               Margin="5">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource RawText}"/>
+                            <DataGridTextColumn Header="الاسم بالإنجليزية" Binding="{Binding NameEn}" Width="*"/>
                             <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
                             <DataGridTemplateColumn Header="كود المعالجة" Width="150">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -91,7 +99,8 @@
                               Margin="5">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource RawText}"/>
+                            <DataGridTextColumn Header="الاسم بالإنجليزية" Binding="{Binding NameEn}" Width="*"/>
                             <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
                             <DataGridTemplateColumn Header="كود المعالجة" Width="150">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -142,7 +151,8 @@
                               Margin="5">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource RawText}"/>
+                            <DataGridTextColumn Header="الاسم بالإنجليزية" Binding="{Binding NameEn}" Width="*"/>
                             <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
                             <DataGridTemplateColumn Header="كود المعالجة" Width="150">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -192,7 +202,8 @@
                               Margin="5">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource RawText}"/>
+                            <DataGridTextColumn Header="الاسم بالإنجليزية" Binding="{Binding NameEn}" Width="*"/>
                             <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
                             <DataGridTemplateColumn Header="كود المعالجة" Width="150">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -242,7 +253,8 @@
                               Margin="5">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource RawText}"/>
+                            <DataGridTextColumn Header="الاسم بالإنجليزية" Binding="{Binding NameEn}" Width="*"/>
                             <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
                             <DataGridTemplateColumn Header="كود المعالجة" Width="150">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -292,7 +304,8 @@
                               Margin="5">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource RawText}"/>
+                            <DataGridTextColumn Header="الاسم بالإنجليزية" Binding="{Binding NameEn}" Width="*"/>
                             <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
                             <DataGridTemplateColumn Header="كود المعالجة" Width="150">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -342,7 +355,8 @@
                               Margin="5">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource RawText}"/>
+                            <DataGridTextColumn Header="الاسم بالإنجليزية" Binding="{Binding NameEn}" Width="*"/>
                             <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
                             <DataGridTemplateColumn Header="كود المعالجة" Width="150">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -392,7 +406,8 @@
                               Margin="5">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="المعرف" Binding="{Binding Id}" Width="80" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="اسم المعالجة" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource RawText}"/>
+                            <DataGridTextColumn Header="الاسم بالإنجليزية" Binding="{Binding NameEn}" Width="*"/>
                             <DataGridTextColumn Header="السعر" Binding="{Binding Price}" Width="120"/>
                             <DataGridTemplateColumn Header="كود المعالجة" Width="150">
                                 <DataGridTemplateColumn.CellTemplate>

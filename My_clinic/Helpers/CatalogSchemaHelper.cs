@@ -72,8 +72,12 @@ namespace My_clinic.Helpers
 
             try
             {
+                bool created = false;
                 if (CreateTableIfMissing(context, "list6"))
+                {
                     Seed(context, context.List6s, OrthoDefaults, (n, p) => new List6 { Name = n, Price = p, TreatmentCode = "" });
+                    created = true;
+                }
                 // أصناف التقويم الثابت (الحاصرات) تأخذ أيقونة البراكيت لتظهر على أسنان الفك في الخريطة
                 context.Database.ExecuteSqlRaw(OrthoIconsSql);
                 // صنف All-on-4 يأخذ أيقونته (جسر على لثة وردية + 4 زرعات) مرة واحدة
@@ -82,9 +86,17 @@ namespace My_clinic.Helpers
                 // الجسر الكامل على زرعات: عند إضافته يُسأل عن عدد الزرعات وتُوزَّع على الفك
                 context.Database.ExecuteSqlRaw(FullArchIconSql);
                 if (CreateTableIfMissing(context, "list7"))
+                {
                     Seed(context, context.List7s, PerioDefaults, (n, p) => new List7 { Name = n, Price = p, TreatmentCode = "" });
+                    created = true;
+                }
                 if (CreateTableIfMissing(context, "list8"))
+                {
                     Seed(context, context.List8s, RehabDefaults, (n, p) => new List8 { Name = n, Price = p, TreatmentCode = "" });
+                    created = true;
+                }
+                // الأصناف المضافة الآن تحتاج أسماءها الإنجليزية
+                if (created) EnsureEnglishNames(context);
             }
             catch (Exception ex)
             {
@@ -308,6 +320,81 @@ namespace My_clinic.Helpers
             END
 ";
 
+        /// <summary>
+        /// الأسماء الإنجليزية لأصناف قوائم الأسعار (list1..list8):
+        /// 1) يضيف العمود name_en إن لم يكن موجوداً.
+        /// 2) يملأ الأسماء الفارغة من قاموس الترجمة (Localization/en.tsv) حين يكون الاسم العربي معروفاً.
+        ///    الأسماء التي يكتبها المستخدم بنفسه في الإعدادات لا تُستبدل أبداً.
+        /// 3) يسجل كل الأزواج (عربي ← إنجليزي) في Loc فتُعرض أسماء المعالجات بالإنجليزية في كل البرنامج
+        ///    (القوائم، المعالجات والجلسات المحفوظة، التقارير) مع بقاء الاسم العربي هو المخزن.
+        /// </summary>
+        public static void EnsureEnglishNames(ClinicContext context)
+        {
+            try
+            {
+                var connection = context.Database.GetDbConnection();
+                bool opened = false;
+                if (connection.State != System.Data.ConnectionState.Open)
+                {
+                    connection.Open();
+                    opened = true;
+                }
+                try
+                {
+                    var pairs = new List<KeyValuePair<string, string>>();
+                    for (int n = 1; n <= 8; n++)
+                    {
+                        string table = "dbo.list" + n; // ثابت داخلي وليس إدخالاً من المستخدم
+                        using (var cmd = connection.CreateCommand())
+                        {
+                            cmd.CommandText =
+                                $"IF OBJECT_ID(N'{table}', N'U') IS NULL SELECT 0 ELSE BEGIN " +
+                                $"IF COL_LENGTH(N'{table}', N'name_en') IS NULL ALTER TABLE {table} ADD name_en NVARCHAR(100) NULL; " +
+                                "SELECT 1 END";
+                            if (Convert.ToInt32(cmd.ExecuteScalar()) == 0) continue;
+                        }
+
+                        var rows = new List<(int Id, string Name, string? NameEn)>();
+                        using (var cmd = connection.CreateCommand())
+                        {
+                            cmd.CommandText = $"SELECT id, name, name_en FROM {table} WHERE name IS NOT NULL";
+                            using var reader = cmd.ExecuteReader();
+                            while (reader.Read())
+                                rows.Add((reader.GetInt32(0), reader.GetString(1).Trim(),
+                                          reader.IsDBNull(2) ? null : reader.GetString(2).Trim()));
+                        }
+
+                        foreach (var row in rows)
+                        {
+                            string? english = row.NameEn;
+                            if (string.IsNullOrEmpty(english))
+                            {
+                                english = Localization.Loc.Lookup(row.Name);
+                                if (english == null) continue;
+                                using var cmd = connection.CreateCommand();
+                                cmd.CommandText = $"UPDATE {table} SET name_en = @en WHERE id = @id";
+                                var pEn = cmd.CreateParameter(); pEn.ParameterName = "@en"; pEn.Value = english; cmd.Parameters.Add(pEn);
+                                var pId = cmd.CreateParameter(); pId.ParameterName = "@id"; pId.Value = row.Id; cmd.Parameters.Add(pId);
+                                cmd.ExecuteNonQuery();
+                            }
+                            if (row.Name.Length > 0)
+                                pairs.Add(new(row.Name, english));
+                        }
+                    }
+                    Localization.Loc.SetDataTranslations(pairs);
+                }
+                finally
+                {
+                    if (opened) connection.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                // لا نوقف البرنامج: تبقى أسماء المعالجات بالعربية فقط
+                CrashLogger.WriteReport(ex, "CatalogSchemaHelper - الأسماء الإنجليزية لقوائم الأسعار");
+            }
+        }
+
         /// <returns>true إذا أُنشئ الجدول الآن (جدول جديد يحتاج تعبئة)</returns>
         private static bool CreateTableIfMissing(ClinicContext context, string table)
         {
@@ -323,6 +410,7 @@ namespace My_clinic.Helpers
                 $"CREATE TABLE dbo.{table} (" +
                 "id INT IDENTITY(1,1) NOT NULL PRIMARY KEY, " +
                 "name NVARCHAR(100) NULL, " +
+                "name_en NVARCHAR(100) NULL, " +
                 "price INT NULL, " +
                 "TreatmentCode NVARCHAR(100) NULL)");
 #pragma warning restore EF1002

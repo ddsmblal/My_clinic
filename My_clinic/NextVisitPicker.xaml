@@ -1,0 +1,51 @@
+﻿<UserControl x:Class="My_clinic.NextVisitPicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             TextOptions.TextFormattingMode="Display">
+    <!-- اختيار الموعد القادم: تقويم + أزرار سريعة (+أسبوع، +أسبوعين، +شهر، إلغاء) -->
+    <UserControl.Resources>
+        <Style x:Key="Chip" TargetType="Button">
+            <Setter Property="Margin" Value="4,0,0,0"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Foreground" Value="#4338CA"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="15" Background="#EEF2FF"
+                                BorderBrush="#C7D2FE" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#4F46E5"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#4F46E5"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#3730A3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <WrapPanel VerticalAlignment="Center">
+        <DatePicker x:Name="Picker" Width="140" Height="30" FontSize="14" Foreground="#1F2937" Background="White"
+                    VerticalContentAlignment="Center"
+                    SelectedDateChanged="Picker_SelectedDateChanged"/>
+        <Button Content="+أسبوع" Tag="7" Style="{StaticResource Chip}" Click="Quick_Click"/>
+        <Button Content="+أسبوعين" Tag="14" Style="{StaticResource Chip}" Click="Quick_Click"/>
+        <Button Content="+شهر" Tag="month" Style="{StaticResource Chip}" Click="Quick_Click"/>
+        <Button x:Name="ClearButton" Content="✖" Style="{StaticResource Chip}" Click="Clear_Click"
+                Foreground="#B91C1C" ToolTip="إلغاء الموعد"/>
+        <TextBlock x:Name="RelativeText" VerticalAlignment="Center" Margin="10,0,0,0"
+                   FontSize="13" FontWeight="SemiBold" Foreground="#6B7280"/>
+    </WrapPanel>
+</UserControl>
