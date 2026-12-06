@@ -128,6 +128,7 @@ namespace My_clinic
                 btnForceClose.IsEnabled = enabled;
                 btnExternalBackup.IsEnabled = enabled;
                 btnRestoreDatabase.IsEnabled = enabled;
+                btnImportLegacy.IsEnabled = enabled;
             }
             else
             {
@@ -137,6 +138,7 @@ namespace My_clinic
                     btnForceClose.IsEnabled = enabled;
                     btnExternalBackup.IsEnabled = enabled;
                     btnRestoreDatabase.IsEnabled = enabled;
+                    btnImportLegacy.IsEnabled = enabled;
                 });
             }
         }
@@ -883,6 +885,83 @@ pause > nul
                 {
                     UpdateProgress(false);
                 }
+            }
+        }
+
+        // ===== استيراد من البرنامج القديم =====
+
+        private void BtnBrowseLegacy_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new OpenFileDialog
+            {
+                Title = Localization.Loc.T("اختر نسخة البرنامج القديم"),
+                Filter = Localization.Loc.T("نسخ البرنامج القديم (*.bak;*.mdf)|*.bak;*.mdf|جميع الملفات (*.*)|*.*")
+            };
+            if (dialog.ShowDialog() == true)
+                txtLegacyPath.Text = dialog.FileName;
+        }
+
+        private async void BtnImportLegacy_Click(object sender, RoutedEventArgs e)
+        {
+            string path = txtLegacyPath.Text;
+            if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+            {
+                MessageBox.Show("يرجى اختيار ملف نسخة البرنامج القديم أولاً", "خطأ", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (MessageBox.Show(
+                    "سيتم استيراد المرضى والمعالجات والجلسات والصور من الملف المختار وإضافتها إلى البيانات الحالية.\n" +
+                    "لن يُحذف شيء من البيانات الحالية، وستُؤخذ نسخة احتياطية قبل البدء.\n\nهل تريد المتابعة؟",
+                    "استيراد من البرنامج القديم", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
+
+            UpdateButtonState(false);
+            try
+            {
+                var progress = new Progress<string>(msg => UpdateProgress(true, msg));
+                var r = await LegacyImportHelper.ImportAsync(path, chkLegacyPrices.IsChecked == true, progress);
+
+                var sb = new StringBuilder();
+                sb.AppendLine("✅ تم الاستيراد بنجاح");
+                sb.AppendLine();
+                sb.AppendLine($"المرضى المستوردون: {r.PatientsImported}");
+                if (r.PatientsSkipped > 0)
+                    sb.AppendLine($"مرضى موجودون مسبقاً (لم يتكرروا): {r.PatientsSkipped}");
+                sb.AppendLine($"المعالجات: {r.Treatments}");
+                sb.AppendLine($"الجلسات: {r.Sessions}");
+                sb.AppendLine($"الصور: {r.Images}");
+                if (r.ImageFailures > 0)
+                    sb.AppendLine($"صور تعذر استيرادها: {r.ImageFailures}");
+                if (chkLegacyPrices.IsChecked == true)
+                {
+                    sb.AppendLine($"الأسعار المحدّثة: {r.PricesUpdated}");
+                    if (r.UnmatchedPrices.Count > 0)
+                        sb.AppendLine($"معالجات قديمة بلا اسم مطابق (لم تُضف): {string.Join("، ", r.UnmatchedPrices)}");
+                }
+                sb.AppendLine();
+                sb.AppendLine($"النسخة الاحتياطية قبل الاستيراد: {r.BackupPath}");
+                sb.AppendLine();
+                sb.Append("هل تريد إعادة تشغيل البرنامج الآن لعرض البيانات المستوردة؟");
+
+                UpdateStatus("تم الاستيراد بنجاح", System.Windows.Media.Brushes.Green);
+                if (MessageBox.Show(sb.ToString(), "نجح الاستيراد", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+                {
+                    Process.Start(Process.GetCurrentProcess().MainModule?.FileName ?? "");
+                    Application.Current.Shutdown();
+                }
+            }
+            catch (Exception ex)
+            {
+                CrashLogger.WriteReport(ex, "LegacyImport");
+                UpdateStatus($"فشل الاستيراد: {ex.Message}", System.Windows.Media.Brushes.Red);
+                MessageBox.Show($"فشل الاستيراد:\n{ex.Message}\n\nالنسخة الاحتياطية المأخوذة قبل الاستيراد (إن وُجدت) في مجلد:\nDocuments\\Clinic Backups\\Before Import",
+                    "خطأ", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                UpdateButtonState(true);
+                UpdateProgress(false);
             }
         }
 

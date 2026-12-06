@@ -1127,3 +1127,38 @@ TIFF فقط	TIFF only
 الإصدار {0}	Version {0}
 إعلان	Ad
 إخفاء الإعلان	Hide ad
+استيراد من البرنامج القديم	Import from the old program
+ينقل المرضى والمعالجات والجلسات والصور من نسخة البرنامج القديم (.bak أو .mdf) ويضيفها إلى البيانات الحالية دون حذف شيء. المريض الموجود مسبقاً (نفس الاسم والجوال) لا يتكرر، وتُؤخذ نسخة احتياطية تلقائياً قبل الاستيراد.	Moves patients, treatments, sessions and images from an old-program backup (.bak or .mdf) and adds them to the current data without deleting anything. A patient who already exists (same name and mobile) is not duplicated, and a backup is taken automatically before importing.
+تحديث أسعار المعالجات من النسخة القديمة (للأسماء المطابقة فقط)	Update treatment prices from the old copy (matching names only)
+📥 استيراد البيانات	📥 Import data
+اختر نسخة البرنامج القديم	Choose the old program's backup
+نسخ البرنامج القديم (*.bak;*.mdf)|*.bak;*.mdf|جميع الملفات (*.*)|*.*	Old program backups (*.bak;*.mdf)|*.bak;*.mdf|All files (*.*)|*.*
+يرجى اختيار ملف نسخة البرنامج القديم أولاً	Please choose the old program's backup file first
+سيتم استيراد المرضى والمعالجات والجلسات والصور من الملف المختار وإضافتها إلى البيانات الحالية.	Patients, treatments, sessions and images will be imported from the selected file and added to the current data.
+لن يُحذف شيء من البيانات الحالية، وستُؤخذ نسخة احتياطية قبل البدء.	Nothing in the current data will be deleted, and a backup will be taken first.
+هل تريد المتابعة؟	Do you want to continue?
+✅ تم الاستيراد بنجاح	✅ Import completed successfully
+المرضى المستوردون: {0}	Imported patients: {0}
+مرضى موجودون مسبقاً (لم يتكرروا): {0}	Already existing patients (not duplicated): {0}
+المعالجات: {0}	Treatments: {0}
+الجلسات: {0}	Sessions: {0}
+الصور: {0}	Images: {0}
+صور تعذر استيرادها: {0}	Images that could not be imported: {0}
+الأسعار المحدّثة: {0}	Updated prices: {0}
+معالجات قديمة بلا اسم مطابق (لم تُضف): {0}	Old treatments with no matching name (not added): {0}
+النسخة الاحتياطية قبل الاستيراد: {0}	Backup taken before import: {0}
+هل تريد إعادة تشغيل البرنامج الآن لعرض البيانات المستوردة؟	Restart the program now to show the imported data?
+تم الاستيراد بنجاح	Import completed successfully
+نجح الاستيراد	Import succeeded
+فشل الاستيراد: {0}	Import failed: {0}
+فشل الاستيراد:	Import failed:
+النسخة الاحتياطية المأخوذة قبل الاستيراد (إن وُجدت) في مجلد:	The backup taken before importing (if any) is in:
+جاري فتح النسخة القديمة...	Opening the old backup...
+جاري أخذ نسخة احتياطية من البيانات الحالية...	Backing up the current data...
+جاري استيراد المرضى والمعالجات والجلسات...	Importing patients, treatments and sessions...
+جاري استيراد الصور...	Importing images...
+جاري تحديث الأسعار...	Updating prices...
+يجب اختيار ملف نسخة احتياطية (.bak) أو ملف قاعدة بيانات (.mdf)	Please choose a backup file (.bak) or a database file (.mdf)
+الملف المختار ليس قاعدة بيانات لبرنامج العيادة (لا يوجد جدول المرضى info)	The selected file is not a clinic program database (no info patients table)
+ملف النسخة الاحتياطية فارغ أو تالف	The backup file is empty or damaged
+تعذر إنشاء نسخة احتياطية من البيانات الحالية، لم يتم الاستيراد	Could not back up the current data; nothing was imported

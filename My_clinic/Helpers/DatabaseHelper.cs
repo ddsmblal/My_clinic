@@ -198,7 +198,37 @@ namespace My_clinic.Helpers
         /// </summary>
         private static async Task CopyFileWithRetryAsync(string sourcePath, string destinationPath, int maxRetries = 5)
         {
-           
+            if (!File.Exists(sourcePath))
+                throw new FileNotFoundException("ملف قاعدة البيانات غير موجود", sourcePath);
+
+            for (int attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    // FileShare.ReadWrite: الملف قد يكون مفتوحاً من LocalDB
+                    await using (var source = new FileStream(sourcePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                    await using (var destination = new FileStream(destinationPath, FileMode.Create, FileAccess.Write, FileShare.None))
+                        await source.CopyToAsync(destination);
+
+                    if (new FileInfo(destinationPath).Length != new FileInfo(sourcePath).Length)
+                        throw new IOException("حجم النسخة لا يطابق حجم الملف الأصلي");
+                    return;
+                }
+                catch (IOException) when (attempt < maxRetries)
+                {
+                    await Task.Delay(1000 * attempt);
+                }
+                catch (UnauthorizedAccessException) when (attempt < maxRetries)
+                {
+                    await Task.Delay(1000 * attempt);
+                }
+                catch
+                {
+                    // لا نترك نسخة ناقصة تبدو كأنها سليمة
+                    try { if (File.Exists(destinationPath)) File.Delete(destinationPath); } catch { }
+                    throw;
+                }
+            }
         }
 
         /// <summary>
