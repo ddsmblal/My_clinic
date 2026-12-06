@@ -779,6 +779,25 @@
                     </Grid>
                 </Border>
 
+                <!-- شريط إعلان (يُقرأ من ads.json على GitHub، مخفي إن لم يوجد إعلان) -->
+                <Border x:Name="AdBanner" Visibility="Collapsed"
+                        Background="#FFF8E1" BorderBrush="#E0C97F" BorderThickness="1"
+                        CornerRadius="12" Padding="14,10" Margin="15,5,15,0"
+                        Cursor="Hand" MouseLeftButtonUp="AdBanner_Click">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Left" Content="✖" Padding="6,2" Margin="0,0,10,0"
+                                Background="Transparent" BorderThickness="0" Cursor="Hand"
+                                VerticalAlignment="Top" ToolTip="إخفاء الإعلان"
+                                Click="AdClose_Click"/>
+                        <TextBlock DockPanel.Dock="Left" Text="إعلان" FontSize="11" Foreground="#8D6E63"
+                                   VerticalAlignment="Top" Margin="0,0,10,0"/>
+                        <Image x:Name="AdImage" DockPanel.Dock="Right" MaxHeight="60" MaxWidth="160"
+                               Margin="12,0,0,0" Visibility="Collapsed" Stretch="Uniform"/>
+                        <TextBlock x:Name="AdText" loc:Loc.Raw="True" FontSize="16" FontWeight="SemiBold"
+                                   Foreground="#4E342E" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    </DockPanel>
+                </Border>
+
                 <!-- خريطة الأسنان مع الرموز -->
                 <Border Background="{StaticResource SurfaceColor}"
                        CornerRadius="15"

@@ -1537,8 +1537,66 @@ namespace My_clinic
             return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, baseDir, imgName);
         }
 
+        // ===== شريط الإعلان فوق خريطة الأسنان =====
+        private Uri? _adLink;
+
+        private async void LoadAdAsync()
+        {
+            try
+            {
+                var ad = await Services.AdService.PickAsync();
+                if (ad == null || !IsLoaded) return;
+
+                AdText.Text = Localization.Loc.IsEnglish && !string.IsNullOrWhiteSpace(ad.TextEn) ? ad.TextEn : ad.Text;
+                _adLink = Services.AdService.SafeUri(ad.Link);
+                AdBanner.Cursor = _adLink != null ? Cursors.Hand : Cursors.Arrow;
+                AdBanner.ToolTip = _adLink?.Host;
+
+                if (!string.IsNullOrWhiteSpace(ad.Color))
+                {
+                    try { AdBanner.Background = (Brush)new BrushConverter().ConvertFromString(ad.Color.Trim())!; }
+                    catch { /* لون غير صالح: يبقى اللون الافتراضي */ }
+                }
+
+                var img = Services.AdService.SafeUri(ad.Image);
+                if (img != null)
+                {
+                    var bmp = new BitmapImage();
+                    bmp.BeginInit();
+                    bmp.UriSource = img;
+                    bmp.CacheOption = BitmapCacheOption.OnLoad;
+                    bmp.EndInit();
+                    AdImage.Source = bmp;
+                    AdImage.Visibility = Visibility.Visible;
+                }
+
+                AdBanner.Visibility = Visibility.Visible;
+            }
+            catch
+            {
+                AdBanner.Visibility = Visibility.Collapsed; // الإعلان لا يجوز أن يعطّل صفحة المريض
+            }
+        }
+
+        private void AdBanner_Click(object sender, MouseButtonEventArgs e)
+        {
+            if (_adLink == null) return;
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(_adLink.AbsoluteUri) { UseShellExecute = true });
+            }
+            catch { }
+        }
+
+        private void AdClose_Click(object sender, RoutedEventArgs e)
+        {
+            AdBanner.Visibility = Visibility.Collapsed;
+            e.Handled = true;
+        }
+
         private void PatientDetailsWindow_Loaded(object sender, RoutedEventArgs e)
         {
+            LoadAdAsync();
             var context = App.ServiceProvider.GetService<ClinicContext>();
             var patientInfoRow = context.Infos.FirstOrDefault(i => i.Id == patientInfo.Id);
 
