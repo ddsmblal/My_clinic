@@ -1,0 +1,397 @@
+<Window Icon="/Clinic.ico" x:Class="My_clinic.TipsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="جولة تعريفية"
+        Height="600" Width="860"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        FlowDirection="RightToLeft"
+        Background="#F8FAFB">
+    <Window.Resources>
+        <!-- لوحة الرسم التوضيحي في كل شريحة -->
+        <Style x:Key="Stage" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E5E7EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Height" Value="270"/>
+            <Setter Property="Margin" Value="0,0,0,18"/>
+            <Setter Property="Padding" Value="16"/>
+        </Style>
+        <Style x:Key="SlideTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#1E3A8A"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+        <Style x:Key="SlideText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="#374151"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="24"/>
+        </Style>
+        <!-- عناصر الواجهة المرسومة -->
+        <Style x:Key="FakeButton" TargetType="Border">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="12,6"/>
+        </Style>
+        <Style x:Key="Callout" TargetType="Border">
+            <Setter Property="Background" Value="#FEF3C7"/>
+            <Setter Property="BorderBrush" Value="#F59E0B"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="10,6"/>
+        </Style>
+        <Style x:Key="Pill" TargetType="Border">
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="8,1"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,2"/>
+        </Style>
+        <Style x:Key="PillText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="28,22,28,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="Slides">
+
+            <!-- 1. الترحيب: سير العمل في ثلاث خطوات -->
+            <StackPanel>
+                <Border Style="{StaticResource Stage}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Border Background="#EFF6FF" CornerRadius="12" Width="170" Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="👤" FontSize="44" HorizontalAlignment="Center"/>
+                                <TextBlock Text="١. أضف المريض" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,2"/>
+                                <TextBlock Text="الاسم والكنية والحالة الصحية" FontSize="12" Foreground="#6B7280" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="⬅" FontSize="30" Foreground="#93C5FD" VerticalAlignment="Center" Margin="14,0"/>
+                        <Border Background="#EFF6FF" CornerRadius="12" Width="170" Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="🦷" FontSize="44" HorizontalAlignment="Center"/>
+                                <TextBlock Text="٢. ضع خطة العلاج" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,2"/>
+                                <TextBlock Text="معالجات وأسعار على خريطة الأسنان" FontSize="12" Foreground="#6B7280" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="⬅" FontSize="30" Foreground="#93C5FD" VerticalAlignment="Center" Margin="14,0"/>
+                        <Border Background="#ECFDF5" CornerRadius="12" Width="170" Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="💰" FontSize="44" HorizontalAlignment="Center"/>
+                                <TextBlock Text="٣. سجّل الجلسات" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,2"/>
+                                <TextBlock Text="ما أُنجز والمبلغ المدفوع والموعد القادم" FontSize="12" Foreground="#6B7280" TextWrapping="Wrap" TextAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+                <TextBlock Style="{StaticResource SlideTitle}" Text="أهلاً بك في برنامج العيادة السنية"/>
+                <TextBlock Style="{StaticResource SlideText}" Text="هذه جولة سريعة من 8 خطوات تعرّفك بأهم ما في البرنامج. كل عمل يومي يمر بثلاث خطوات: إضافة المريض، ثم وضع خطة العلاج وأسعارها، ثم تسجيل الجلسات والدفعات. البرنامج يحسب الباقي على المريض تلقائياً."/>
+            </StackPanel>
+
+            <!-- 2. البحث وإضافة مريض -->
+            <StackPanel Visibility="Collapsed">
+                <Border Style="{StaticResource Stage}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="300"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- قائمة المرضى المرسومة -->
+                        <Border BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="8" Padding="10">
+                            <StackPanel>
+                                <Border BorderBrush="#2563EB" BorderThickness="2" CornerRadius="6" Padding="8,5" Background="White">
+                                    <TextBlock Text="🔍  أحم" FontSize="14"/>
+                                </Border>
+                                <TextBlock Text="👥 قائمة المرضى" FontWeight="Bold" Margin="0,10,0,6"/>
+                                <Border Background="#DBEAFE" CornerRadius="4" Padding="8,5" Margin="0,2"><TextBlock Text="أحمد محمد العلي"/></Border>
+                                <Border CornerRadius="4" Padding="8,5" Margin="0,2"><TextBlock Text="أحمد خالد السيد" Foreground="#374151"/></Border>
+                                <Border CornerRadius="4" Padding="8,5" Margin="0,2"><TextBlock Text="أحمد يوسف حسن" Foreground="#374151"/></Border>
+                            </StackPanel>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="24,0,0,0" VerticalAlignment="Center">
+                            <Border Style="{StaticResource Callout}" HorizontalAlignment="Left">
+                                <TextBlock Text="➡ اكتب جزءاً من الاسم فتتقلص القائمة فوراً" FontSize="14"/>
+                            </Border>
+                            <Border Style="{StaticResource FakeButton}" HorizontalAlignment="Left" Margin="0,28,0,8">
+                                <TextBlock Text="➕ إضافة مريض جديد" Foreground="White" FontSize="15" FontWeight="SemiBold"/>
+                            </Border>
+                            <TextBlock Text="الحقلان الإلزاميان: الاسم والكنية فقط" Foreground="#6B7280"/>
+                            <TextBlock Text="ثم 💾 حفظ ← يُفتح ملف المريض مباشرة" Foreground="#6B7280" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <TextBlock Style="{StaticResource SlideTitle}" Text="ابحث قبل أن تضيف"/>
+                <TextBlock Style="{StaticResource SlideText}" Text="اكتب جزءاً من اسم المريض في مربع البحث. إن لم يكن مسجلاً اضغط «➕ إضافة مريض جديد» واملأ بياناته، واكتب في «الحالة الصحية» الأمراض المزمنة والحساسية والأدوية. إذا كتبت اسماً موجوداً ينبهك البرنامج قبل الحفظ حتى لا يتكرر الملف."/>
+            </StackPanel>
+
+            <!-- 3. فتح ملف المريض -->
+            <StackPanel Visibility="Collapsed">
+                <Border Style="{StaticResource Stage}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,12,0">
+                            <TextBlock Text="من قائمة المرضى" FontWeight="Bold" Foreground="#1E3A8A" Margin="0,0,0,8"/>
+                            <Border Background="#DBEAFE" CornerRadius="4" Padding="8,6">
+                                <Grid>
+                                    <TextBlock Text="أحمد محمد العلي"/>
+                                    <TextBlock Text="🖱️ × 2" HorizontalAlignment="Right" FontWeight="Bold" Foreground="#2563EB"/>
+                                </Grid>
+                            </Border>
+                            <TextBlock Text="نقرتان على الاسم" Foreground="#6B7280" Margin="0,6,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="أو من لوحة العيادة" FontWeight="Bold" Foreground="#1E3A8A" Margin="0,0,0,8"/>
+                            <Border Background="#1E3A8A" CornerRadius="8" Padding="10">
+                                <StackPanel>
+                                    <TextBlock Text="📅 الزيارات القادمة" Foreground="#C5E4F6"/>
+                                    <Border Background="#2B4C9E" CornerRadius="4" Padding="8,5" Margin="0,6,0,0">
+                                        <Grid>
+                                            <TextBlock Text="سارة أحمد  —  10:30" Foreground="White"/>
+                                            <TextBlock Text="🖱️" HorizontalAlignment="Right" Foreground="White"/>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Text="نقرة واحدة على الاسم" Foreground="#6B7280" Margin="0,6,0,0"/>
+                        </StackPanel>
+                        <Border Grid.ColumnSpan="2" VerticalAlignment="Bottom" Background="#F3F4F6" CornerRadius="8" Padding="10">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="ملف المريض:" FontWeight="Bold" Margin="0,0,10,0"/>
+                                <Border Background="White" CornerRadius="4" Padding="8,2" Margin="4,0"><TextBlock Text="المعالجات"/></Border>
+                                <Border Background="White" CornerRadius="4" Padding="8,2" Margin="4,0"><TextBlock Text="معالجات جديدة"/></Border>
+                                <Border Background="White" CornerRadius="4" Padding="8,2" Margin="4,0"><TextBlock Text="🖼 صور الأشعة"/></Border>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+                <TextBlock Style="{StaticResource SlideTitle}" Text="افتح ملف المريض"/>
+                <TextBlock Style="{StaticResource SlideText}" Text="انقر مرتين على اسم المريض في القائمة، أو مرة واحدة على اسمه في بطاقات «زيارات اليوم» و«الزيارات القادمة». في الملف ثلاثة تبويبات: المعالجات، ومعالجات جديدة لبناء الخطة، وصور الأشعة. اختر دائماً «الدورة العلاجية» قبل أي إضافة."/>
+            </StackPanel>
+
+            <!-- 4. خريطة الأسنان: النقر بالزرين -->
+            <StackPanel Visibility="Collapsed">
+                <Border Style="{StaticResource Stage}">
+                    <Grid FlowDirection="LeftToRight">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- الزر الأيسر -->
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Grid Width="40" Height="60" HorizontalAlignment="Center">
+                                <Border BorderBrush="#374151" BorderThickness="2" CornerRadius="20"/>
+                                <Border Width="18" Height="26" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2,2,0,0"
+                                        Background="#059669" CornerRadius="18,0,0,0"/>
+                                <Rectangle Width="2" Height="28" Fill="#374151" VerticalAlignment="Top"/>
+                            </Grid>
+                            <TextBlock Text="الزر الأيسر" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,8,0,4" FontSize="15"/>
+                            <TextBlock Text="✔️ تسجيل جلسة ودفعة" HorizontalAlignment="Center" Foreground="#047857"/>
+                            <TextBlock Text="(ما أُنجز اليوم)" HorizontalAlignment="Center" Foreground="#6B7280"/>
+                        </StackPanel>
+                        <!-- أسنان حقيقية من البرنامج -->
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <StackPanel Margin="4,0">
+                                <Image Tag="normal/16" Width="62" Height="98"/>
+                                <Border Style="{StaticResource Pill}" Background="#E5E7EB"><TextBlock Text="16" FontWeight="Bold" Foreground="#444444"/></Border>
+                            </StackPanel>
+                            <StackPanel Margin="4,0">
+                                <Grid Width="62" Height="98">
+                                    <Image Tag="normal/13"/>
+                                    <Image Tag="rct/13"/>
+                                </Grid>
+                                <Border Style="{StaticResource Pill}" Background="#1565C0"><TextBlock Style="{StaticResource PillText}" Text="13"/></Border>
+                            </StackPanel>
+                            <StackPanel Margin="4,0">
+                                <Grid Width="62" Height="98">
+                                    <Image Tag="normal/11"/>
+                                    <Image Tag="zircon/11"/>
+                                </Grid>
+                                <Border Style="{StaticResource Pill}" Background="#2E7D32"><TextBlock Style="{StaticResource PillText}" Text="✓ 11"/></Border>
+                            </StackPanel>
+                        </StackPanel>
+                        <!-- الزر الأيمن -->
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Grid Width="40" Height="60" HorizontalAlignment="Center">
+                                <Border BorderBrush="#374151" BorderThickness="2" CornerRadius="20"/>
+                                <Border Width="18" Height="26" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,2,2,0"
+                                        Background="#2563EB" CornerRadius="0,18,0,0"/>
+                                <Rectangle Width="2" Height="28" Fill="#374151" VerticalAlignment="Top"/>
+                            </Grid>
+                            <TextBlock Text="الزر الأيمن" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,8,0,4" FontSize="15"/>
+                            <TextBlock Text="➕ إضافة معالجة وسعرها" HorizontalAlignment="Center" Foreground="#1D4ED8"/>
+                            <TextBlock Text="(خطة العلاج)" HorizontalAlignment="Center" Foreground="#6B7280"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <TextBlock Style="{StaticResource SlideTitle}" Text="خريطة الأسنان: زر لكل عمل"/>
+                <TextBlock Style="{StaticResource SlideText}" Text="النقر بالزر الأيمن على سن يضيف له معالجة وسعرها إلى خطة العلاج. النقر بالزر الأيسر يسجّل جلسة: ما أُنجز، والمبلغ المدفوع، والموعد القادم. لتطبيق العمل على عدة أسنان معاً اضغط Ctrl وانقر الأسنان واحداً واحداً."/>
+            </StackPanel>
+
+            <!-- 5. ألوان الأسنان -->
+            <StackPanel Visibility="Collapsed">
+                <Border Style="{StaticResource Stage}">
+                    <UniformGrid Columns="4" FlowDirection="LeftToRight" VerticalAlignment="Center">
+                        <StackPanel>
+                            <Image Tag="normal/46" Width="62" Height="98"/>
+                            <Border Style="{StaticResource Pill}" Background="Transparent"><TextBlock Text="46" FontSize="14" FontWeight="Bold" Foreground="#444444"/></Border>
+                            <TextBlock Text="بدون معالجة" HorizontalAlignment="Center" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <Grid Width="62" Height="98"><Image Tag="normal/46"/><Image Tag="rct/46"/></Grid>
+                            <Border Style="{StaticResource Pill}" Background="#1565C0"><TextBlock Style="{StaticResource PillText}" Text="46"/></Border>
+                            <TextBlock Text="عليه معالجة جارية" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="#1565C0" Margin="0,6,0,0"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <Grid Width="62" Height="98"><Image Tag="normal/46"/><Image Tag="zircon/46"/></Grid>
+                            <Border Style="{StaticResource Pill}" Background="#2E7D32"><TextBlock Style="{StaticResource PillText}" Text="✓ 46"/></Border>
+                            <TextBlock Text="منتهٍ ومسدد" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="#2E7D32" Margin="0,6,0,0"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <Grid Width="62" Height="98"><Image Tag="normal/46"/><Image Tag="zircon/46"/></Grid>
+                            <Border Style="{StaticResource Pill}" Background="#E65100"><TextBlock Style="{StaticResource PillText}" Text="✓ 46"/></Border>
+                            <TextBlock Text="منتهٍ وعليه باقي" HorizontalAlignment="Center" FontWeight="SemiBold" Foreground="#E65100" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </UniformGrid>
+                </Border>
+                <TextBlock Style="{StaticResource SlideTitle}" Text="لون رقم السن يخبرك بحالته"/>
+                <TextBlock Style="{StaticResource SlideText}" Text="عند انتهاء معالجة سن فعّل «✅ انتهت معالجة السن (end stage)» في نافذة الجلسة، فتظهر علامة ✓ بجانب رقمه. الرقم البرتقالي يعني أن المعالجة انتهت لكن ما زال على المريض مبلغ لهذا السن، فتابع التحصيل."/>
+            </StackPanel>
+
+            <!-- 6. الحساب والدورات -->
+            <StackPanel Visibility="Collapsed">
+                <Border Style="{StaticResource Stage}">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Border Background="#EFF6FF" CornerRadius="10" Padding="16,10" Width="190">
+                                <StackPanel>
+                                    <TextBlock Text="المبلغ الكلي" HorizontalAlignment="Center" Foreground="#6B7280"/>
+                                    <TextBlock Text="1,500,000" FontSize="24" FontWeight="Bold" Foreground="#2563EB" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="مجموع المعالجات المقترحة" FontSize="11" Foreground="#6B7280" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Text="−" FontSize="34" VerticalAlignment="Center" Margin="12,0"/>
+                            <Border Background="#ECFDF5" CornerRadius="10" Padding="16,10" Width="190">
+                                <StackPanel>
+                                    <TextBlock Text="المدفوع" HorizontalAlignment="Center" Foreground="#6B7280"/>
+                                    <TextBlock Text="900,000" FontSize="24" FontWeight="Bold" Foreground="#059669" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="مجموع دفعات الجلسات" FontSize="11" Foreground="#6B7280" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Text="=" FontSize="34" VerticalAlignment="Center" Margin="12,0"/>
+                            <Border Background="#FEF2F2" CornerRadius="10" Padding="16,10" Width="190">
+                                <StackPanel>
+                                    <TextBlock Text="الباقي" HorizontalAlignment="Center" Foreground="#6B7280"/>
+                                    <TextBlock Text="600,000" FontSize="24" FontWeight="Bold" Foreground="#DC2626" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="يُحسب تلقائياً" FontSize="11" Foreground="#6B7280" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                        <Border Style="{StaticResource FakeButton}" Background="#4F46E5" HorizontalAlignment="Center" Margin="0,30,0,0">
+                            <TextBlock Text="🔒 إغلاق الدورة العلاجية وفتح دورة جديدة" Foreground="White" FontSize="14"/>
+                        </Border>
+                        <TextBlock Text="خطة علاج جديدة = دورة جديدة برصيد مستقل" Foreground="#6B7280" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <TextBlock Style="{StaticResource SlideTitle}" Text="الحساب يُحسب لكل دورة علاجية"/>
+                <TextBlock Style="{StaticResource SlideText}" Text="الباقي = مجموع أسعار المعالجات المقترحة ناقص مجموع دفعات الجلسات، في الدورة نفسها. عندما يعود المريض بخطة علاج جديدة اضغط «🔒 إغلاق الدورة العلاجية وفتح دورة جديدة» لتبدأ برصيد مستقل، وتبقى الدورات القديمة محفوظة."/>
+            </StackPanel>
+
+            <!-- 7. صور الأشعة -->
+            <StackPanel Visibility="Collapsed">
+                <Border Style="{StaticResource Stage}">
+                    <Grid FlowDirection="LeftToRight">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- ملف صورة على سطح المكتب -->
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Border Width="84" Height="100" Background="#111827" CornerRadius="6" BorderBrush="#9CA3AF" BorderThickness="3">
+                                <Image Tag="xray/46" Margin="8" Stretch="Uniform"/>
+                            </Border>
+                            <TextBlock Text="xray_46.jpg" HorizontalAlignment="Center" Margin="0,6,0,0" FontSize="12"/>
+                            <TextBlock Text="سطح المكتب / فلاشة / السنسور" HorizontalAlignment="Center" Foreground="#6B7280" FontSize="12"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0">
+                            <TextBlock Text="اسحب وأفلت" HorizontalAlignment="Center" FontWeight="Bold" Foreground="#2563EB"/>
+                            <TextBlock Text="⟶" FontSize="48" HorizontalAlignment="Center" Foreground="#2563EB"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Border BorderBrush="#2563EB" BorderThickness="2" CornerRadius="8" Padding="6" Background="#EFF6FF">
+                                <StackPanel>
+                                    <Image Tag="normal/46" Width="62" Height="98"/>
+                                    <Border Style="{StaticResource Pill}" Background="#1565C0"><TextBlock Style="{StaticResource PillText}" Text="46"/></Border>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock Text="فوق السن ← تُربط الصورة به" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <TextBlock Style="{StaticResource SlideTitle}" Text="صور الأشعة بالسحب والإفلات"/>
+                <TextBlock Style="{StaticResource SlideText}" Text="اسحب صورة الأشعة من أي مجلد وأفلتها على صفحة المريض، وإذا أفلتها فوق سن في الخريطة تُربط بذلك السن. للتصوير المباشر استخدم «📸 التقاط من السنسور» في تبويب «🖼 صور الأشعة». البرنامج يحفظ نسخة من كل صورة في مجلد المريض."/>
+            </StackPanel>
+
+            <!-- 8. النسخ الاحتياطي والمساعدة -->
+            <StackPanel Visibility="Collapsed">
+                <Border Style="{StaticResource Stage}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="💾" FontSize="56" HorizontalAlignment="Center"/>
+                            <TextBlock Text="نسخة تلقائية كل يوم" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center" Margin="0,6,0,4"/>
+                            <TextBlock Text="Documents\Clinic Backups\Auto" FlowDirection="LeftToRight" HorizontalAlignment="Center" Foreground="#6B7280"/>
+                            <Border Style="{StaticResource Callout}" Margin="0,14,0,0">
+                                <TextBlock Text="وأسبوعياً: ملف ← 📁 إنشاء نسخة احتياطية&#x0a;إلى فلاشة أو قرص خارجي" TextAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Border Width="74" Height="64" Background="#F9FAFB" BorderBrush="#9CA3AF" BorderThickness="2,2,2,5" CornerRadius="8" HorizontalAlignment="Center">
+                                <TextBlock Text="F1" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FlowDirection="LeftToRight"/>
+                            </Border>
+                            <TextBlock Text="دليل الاستخدام الكامل" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center" Margin="0,10,0,4"/>
+                            <TextBlock Text="أو من قائمة: 📖 المساعدة" HorizontalAlignment="Center" Foreground="#6B7280"/>
+                            <TextBlock Text="ومنها تعود إلى هذه الجولة: 💡 جولة تعريفية" HorizontalAlignment="Center" Foreground="#6B7280" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <TextBlock Style="{StaticResource SlideTitle}" Text="بياناتك في أمان، والمساعدة دائماً قريبة"/>
+                <TextBlock Style="{StaticResource SlideText}" Text="يأخذ البرنامج نسخة احتياطية تلقائية يومياً على الجهاز نفسه. خذ أيضاً نسخة أسبوعية إلى فلاشة، وانسخ معها مجلد صور المرضى PatientsFiles. لأي سؤال اضغط F1 لفتح دليل الاستخدام الكامل."/>
+            </StackPanel>
+        </Grid>
+
+        <!-- شريط التنقل -->
+        <Grid Grid.Row="1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <CheckBox x:Name="DontShowAgainCheck" Content="لا تُظهر الجولة عند التشغيل" IsChecked="True" VerticalAlignment="Center"/>
+            </StackPanel>
+            <ItemsControl x:Name="Dots" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Button x:Name="PrevButton" Content="→ السابق" Padding="14,6" Margin="0,0,8,0" Click="Prev_Click"/>
+                <Button x:Name="NextButton" Content="التالي ←" Padding="18,6" Margin="0,0,8,0" Click="Next_Click" IsDefault="True"
+                        Background="#2563EB" Foreground="White" BorderBrush="#2563EB"/>
+                <Button x:Name="SkipButton" Content="تخطي" Padding="14,6" Click="Skip_Click" IsCancel="True"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

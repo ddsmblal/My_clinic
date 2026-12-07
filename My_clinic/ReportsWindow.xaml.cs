@@ -9,6 +9,28 @@ namespace My_clinic
 {
     public partial class ReportsWindow : Window
     {
+        /// <summary>التقرير الذي يُعرض فور فتح النافذة (من قائمة "التقارير" في النافذة الرئيسية)</summary>
+        public enum StartReport { None, DailyPatients, Payments }
+
+        public ReportsWindow(StartReport start) : this()
+        {
+            if (start == StartReport.None) return;
+            Loaded += (_, _) =>
+            {
+                if (start == StartReport.DailyPatients)
+                {
+                    ReportTabs.SelectedItem = StatsTab;
+                    ShowPatientsStats_Click(this, new RoutedEventArgs());
+                }
+                else if (start == StartReport.Payments)
+                {
+                    ReportTabs.SelectedItem = FinanceTab;
+                    ShowFinanceReport_Click(this, new RoutedEventArgs());
+                    FinanceTabs.SelectedItem = FinancePaymentsTab;
+                }
+            };
+        }
+
         public ReportsWindow()
         {
             InitializeComponent();

@@ -1,0 +1,12 @@
+name = "myclinic-community"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# أُنشئت بـ: npx wrangler d1 create myclinic-community
+[[d1_databases]]
+binding = "DB"
+database_name = "myclinic-community"
+database_id = "f8c29151-a2f8-4940-ae03-63bf19dd95f3"
+
+# ADMIN_KEY (كلمة سر صفحة مراجعة الأسماء) سرّ لا يُكتب هنا:
+#   npx wrangler secret put ADMIN_KEY

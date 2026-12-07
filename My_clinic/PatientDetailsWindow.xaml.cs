@@ -2017,6 +2017,23 @@ namespace My_clinic
                 new RoutedEventHandler(TreatmentListView_ColumnHeaderClick));
         }
 
+        /// <summary>
+        /// فتح تبويب صور الأشعة مباشرة، مع تصفية اختيارية حسب النوع (مثل "صورة فوتوغرافية").
+        /// يُستدعى من قائمة "المرضى" في النافذة الرئيسية.
+        /// </summary>
+        public void ShowXrayTab(string? typeFilter = null)
+        {
+            void Apply()
+            {
+                PatientTabs.SelectedItem = XrayTab; // يحمّل الصور عبر PatientTabs_SelectionChanged
+                if (typeFilter != null && XrayTypeFilter.Items.Contains(typeFilter))
+                    XrayTypeFilter.SelectedItem = typeFilter; // يطبّق التصفية عبر XrayFilter_Changed
+            }
+
+            if (IsLoaded) Apply();
+            else Loaded += (_, _) => Apply();
+        }
+
         // إعداد معالجات التمرير المحسنة للجداول
         private void SetupListViewScrollHandlers()
         {

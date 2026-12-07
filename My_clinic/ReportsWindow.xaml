@@ -29,9 +29,9 @@
             </Setter>
         </Style>
     </Window.Resources>
-    <TabControl>
+    <TabControl x:Name="ReportTabs">
         <!-- 1. بيان مالي كامل -->
-        <TabItem Header="بيان مالي">
+        <TabItem x:Name="FinanceTab" Header="بيان مالي">
             <StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,8">
                     <TextBlock Text="من:" VerticalAlignment="Center"/>
@@ -90,7 +90,7 @@
         </TabItem>
 
         <!-- 3. تقرير المرضى الإحصائي -->
-        <TabItem Header="إحصائيات المرضى">
+        <TabItem x:Name="StatsTab" Header="إحصائيات المرضى">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>

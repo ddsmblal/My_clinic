@@ -44,6 +44,36 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- شريط تمرير نحيف للبطاقات البيضاء (مثل SlimDarkScrollBar بألوان فاتحة) -->
+        <Style x:Key="SlimLightScrollBar" TargetType="ScrollBar">
+            <Setter Property="Width" Value="5"/>
+            <Setter Property="MinWidth" Value="5"/>
+            <Setter Property="Margin" Value="4,0,0,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Border Background="#F1F5F9" CornerRadius="3">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border x:Name="ThumbBd" CornerRadius="3" Background="#CBD5E1"/>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="ThumbBd" Property="Background" Value="#94A3B8"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <!-- سطر اسم مريض قابل للنقر (نقرة واحدة تفتح صفحته): يتلوّن عند مرور الماوس -->
         <Style x:Key="ClickableRowDark" TargetType="Border">
             <Setter Property="Background" Value="Transparent"/>
@@ -329,9 +359,14 @@
                 </MenuItem>
             </MenuItem>
             <MenuItem Header="التقارير" Click="MenuItem_Click">
-                <MenuItem Header="📋 تقرير المرضى اليومي"/>
-                <MenuItem Header="💰 تقرير المدفوعات"/>
-                <MenuItem Header="📅 تقرير الزيارات القادمة"/>
+                <MenuItem Header="📋 تقرير المرضى اليومي" Click="DailyPatientsReport_Click"/>
+                <MenuItem Header="💰 تقرير المدفوعات" Click="PaymentsReport_Click"/>
+                <MenuItem Header="📅 تقرير الزيارات القادمة" Click="UpcomingVisitsReport_Click"/>
+            </MenuItem>
+            <MenuItem Header="📖 المساعدة">
+                <MenuItem Header="📖 دليل الاستخدام" InputGestureText="F1" Click="UserGuide_Click"/>
+                <MenuItem Header="💡 جولة تعريفية" Click="TipsTour_Click"/>
+                <MenuItem Header="👥 أطباء يستخدمون البرنامج" Click="Community_Click"/>
             </MenuItem>
             <MenuItem Header="حول" Click="AboutMenuItem_Click"/>
         </Menu>
@@ -403,7 +438,15 @@
         <StackPanel MinWidth="460">
         <Border Background="#102A43" CornerRadius="12" Padding="20" Margin="0,0,0,16">
             <StackPanel>
-                <TextBlock Text="لوحة العيادة" Foreground="White" FontSize="26" FontWeight="SemiBold"/>
+                <DockPanel>
+                    <!-- عدد الأطباء المستخدمين للبرنامج (يظهر بعد أول اتصال ناجح، والنقر يفتح نافذة المجتمع) -->
+                    <Border x:Name="DoctorsBadge" DockPanel.Dock="Left" Visibility="Collapsed" Cursor="Hand"
+                            Background="#1E415D" CornerRadius="14" Padding="12,4" VerticalAlignment="Center"
+                            MouseLeftButtonUp="DoctorsBadge_Click" ToolTip="أطباء يستخدمون البرنامج">
+                        <TextBlock x:Name="DoctorsBadgeText" Foreground="#C5E4F6" FontSize="13"/>
+                    </Border>
+                    <TextBlock Text="لوحة العيادة" Foreground="White" FontSize="26" FontWeight="SemiBold"/>
+                </DockPanel>
                 <UniformGrid Columns="2" Margin="0,14,0,0">
                     <Border Background="#1E415D" CornerRadius="8" Padding="12" Margin="0,0,8,0">
                         <StackPanel>
@@ -681,7 +724,14 @@
                 <ItemsControl x:Name="FrequentVisitors" ItemTemplate="{StaticResource VisitRankingRow}"/>
             </GroupBox>
             <GroupBox Header="آخر المرضى زيارة">
-                <ItemsControl x:Name="RecentVisitors" ItemTemplate="{StaticResource VisitRankingRow}"/>
+                <!-- آخر 20 مريضاً بشريط تمرير نحيف: يتسع لـ 8 أسماء والباقي بالتمرير
+                     (MaxHeight يُحسب في الكود من ارتفاع السطر الفعلي × 8: FitRecentVisitorsHeight) -->
+                <ScrollViewer x:Name="RecentVisitorsScroll" MaxHeight="208" VerticalScrollBarVisibility="Auto">
+                    <ScrollViewer.Resources>
+                        <Style TargetType="ScrollBar" BasedOn="{StaticResource SlimLightScrollBar}"/>
+                    </ScrollViewer.Resources>
+                    <ItemsControl x:Name="RecentVisitors" ItemTemplate="{StaticResource VisitRankingRow}"/>
+                </ScrollViewer>
             </GroupBox>
             <GroupBox Header="الزيارات خلال آخر ٧ أيام">
                 <ItemsControl x:Name="WeeklyVisits">

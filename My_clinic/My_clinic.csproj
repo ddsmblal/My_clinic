@@ -8,7 +8,7 @@
     <UseWPF>true</UseWPF>
     <ApplicationIcon>Clinic.ico</ApplicationIcon>
     <!-- رقم الإصدار: يُقارن مع version.json على GitHub للتحديث التلقائي. ارفعه مع كل إصدار جديد -->
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -31,6 +31,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Localization\en.tsv" />
+    <EmbeddedResource Include="Help\UserGuide.html" LogicalName="My_clinic.Help.UserGuide.html" />
   </ItemGroup>
 
   <ItemGroup>

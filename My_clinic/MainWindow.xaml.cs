@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
 using My_clinic.Models;
 using System;
 using System.Collections.Generic;
@@ -37,10 +38,29 @@ namespace My_clinic
             catch { }
 
             LoadPatients();
+            // العودة للنافذة الرئيسية (مثلاً من ملف مريض ما زال مفتوحاً سُجّلت فيه جلسة):
+            // نعيد قراءة الجلسات والمعالجات حتى تظهر زيارة اليوم دون انتظار إغلاق ملف المريض
             Activated += (_, _) =>
             {
+                ReloadVisitData();
                 RefreshVisitDashboard();
                 RefreshVisitActivity();
+            };
+
+            // الجولة التعريفية المصورة: مرة واحدة في أول تشغيل على الجهاز، بعد ظهور النافذة الرئيسية
+            Loaded += (_, _) =>
+            {
+                if (TipsWindow.WasShown) return;
+                Dispatcher.BeginInvoke(() => new TipsWindow(firstRun: true) { Owner = this }.ShowDialog(),
+                    System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            };
+
+            // عدّاد الأطباء: إشارة يومية صغيرة بعد ظهور النافذة (لا تؤخر الإقلاع، ولا رسائل عند الفشل)
+            Loaded += async (_, _) =>
+            {
+                ShowDoctorsBadge(Services.CommunityService.CachedStats);
+                await Task.Delay(TimeSpan.FromSeconds(8));
+                ShowDoctorsBadge(await Services.CommunityService.PingAsync());
             };
 
             // فحص التحديثات في الخلفية بعد ظهور النافذة بثوانٍ (لا يؤخر الإقلاع، وبلا رسائل إن لم يوجد تحديث)
@@ -693,28 +713,45 @@ namespace My_clinic
             }
         }
 
-        private void ManageXrays_Click(object sender, RoutedEventArgs e)
-        {
-            if (selectedPatient != null)
-            {
+        /// <summary>فتح ملف المريض المحدد على تبويب صور الأشعة (كل الأنواع)</summary>
+        private void ManageXrays_Click(object sender, RoutedEventArgs e) => OpenSelectedPatientXrays(null);
 
-            }
-            else
+        /// <summary>فتح ملف المريض المحدد على تبويب صور الأشعة مصفّى على الصور الفوتوغرافية</summary>
+        private void ManagePhotos_Click(object sender, RoutedEventArgs e) => OpenSelectedPatientXrays("صورة فوتوغرافية");
+
+        private void OpenSelectedPatientXrays(string? typeFilter)
+        {
+            if (selectedPatient == null)
             {
                 MessageBox.Show("يرجى تحديد مريض أولاً", "تحذير", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
             }
+            OpenPatientDetails(selectedPatient).ShowXrayTab(typeFilter);
         }
 
-        private void ManagePhotos_Click(object sender, RoutedEventArgs e)
+        /// <summary>تقرير المرضى اليومي: إحصائيات مرضى اليوم في نافذة التقارير</summary>
+        private void DailyPatientsReport_Click(object sender, RoutedEventArgs e)
         {
-            if (selectedPatient != null)
-            {
+            e.Handled = true; // لا يصل الحدث إلى قائمة "التقارير" الأم فتُفتح النافذة مرتين
+            new ReportsWindow(ReportsWindow.StartReport.DailyPatients) { Owner = this }.ShowDialog();
+        }
 
-            }
-            else
-            {
-                MessageBox.Show("يرجى تحديد مريض أولاً", "تحذير", MessageBoxButton.OK, MessageBoxImage.Warning);
-            }
+        /// <summary>تقرير المدفوعات: دفعات اليوم في نافذة التقارير</summary>
+        private void PaymentsReport_Click(object sender, RoutedEventArgs e)
+        {
+            e.Handled = true;
+            new ReportsWindow(ReportsWindow.StartReport.Payments) { Owner = this }.ShowDialog();
+        }
+
+        /// <summary>تقرير الزيارات القادمة: كل المواعيد في بطاقة "الزيارات القادمة" بالنافذة الرئيسية</summary>
+        private void UpcomingVisitsReport_Click(object sender, RoutedEventArgs e)
+        {
+            e.Handled = true;
+            var all = UpcomingRangeCombo.Items.OfType<ComboBoxItem>()
+                .FirstOrDefault(item => item.Tag as string == "all");
+            if (all != null) UpcomingRangeCombo.SelectedItem = all; // يحدّث القائمة عبر UpcomingRange_Changed
+            UpcomingRangeCombo.BringIntoView();
+            UpcomingRangeCombo.Focus();
         }
 
         private void SystemSettings_Click(object sender, RoutedEventArgs e)
@@ -767,21 +804,36 @@ namespace My_clinic
             if (isEditMode) SaveButton.IsEnabled = true;
         }
 
+        /// <summary>
+        /// أيام زيارة كل مريض: تاريخ الزيارة في بياناته + تواريخ جلساته + تواريخ معالجاته المضافة.
+        /// مصدر واحد لبطاقة "زيارات اليوم" وبطاقتي "أكثر/آخر المرضى زيارة" حتى لا تتناقض
+        /// (سابقاً كانت "زيارات اليوم" تعتمد على تاريخ الزيارة وحده، فلا يظهر مريض جلسته اليوم)
+        /// </summary>
+        private ILookup<int, DateTime> GetVisitDays()
+        {
+            var today = DateTime.Today;
+            return allPatients.Select(patient => (Id: patient.Id, Date: patient.VisitDate))
+                .Concat(currentTreats.Select(session => (Id: session.Pid, Date: session.TreatDate)))
+                .Concat(treatments.Select(treatment => (Id: treatment.Pid, Date: treatment.TreatDate)))
+                .Select(visit => (visit.Id, Day: DateTime.TryParse(visit.Date, out var date) ? (DateTime?)date.Date : null))
+                .Where(visit => visit.Day.HasValue && visit.Day <= today)
+                .Distinct()
+                .ToLookup(visit => visit.Id, visit => visit.Day.GetValueOrDefault());
+        }
+
         private void RefreshVisitDashboard()
         {
             var today = DateTime.Today;
-            var visits = allPatients
+            var visitDays = GetVisitDays();
+
+            // Id يُستخدم لفتح صفحة المريض عند النقر على الاسم
+            var todayNames = allPatients
+                .Where(patient => visitDays[patient.Id].Contains(today))
                 .Select(patient => new
                 {
                     Id = (int?)patient.Id,
-                    Name = $"{patient.Fname} {patient.Midname} {patient.Lastname}".Trim(),
-                    Date = DateTime.TryParse(patient.VisitDate, out var date) ? (DateTime?)date.Date : null
+                    Name = $"{patient.Fname} {patient.Midname} {patient.Lastname}".Trim()
                 })
-                .ToList();
-
-            // Id يُستخدم لفتح صفحة المريض عند النقر على الاسم
-            var todayNames = visits.Where(visit => visit.Date == today)
-                .Select(visit => new { visit.Id, visit.Name })
                 .OrderBy(visit => visit.Name)
                 .ToList();
             TodayVisitNames.ItemsSource = todayNames;
@@ -862,16 +914,29 @@ namespace My_clinic
             RefreshUpcomingVisits();
         }
 
+        /// <summary>عدد الأسماء الظاهرة في "آخر المرضى زيارة" قبل التمرير</summary>
+        private const int RecentVisitorsVisibleRows = 8;
+
+        /// <summary>
+        /// ارتفاع قائمة "آخر المرضى زيارة" = ارتفاع السطر الفعلي × 8، فيتسع لثمانية أسماء
+        /// بالضبط مهما كان حجم الخط، والباقي بالتمرير
+        /// </summary>
+        private void FitRecentVisitorsHeight()
+        {
+            if (RecentVisitors.ItemContainerGenerator.ContainerFromIndex(0) is not FrameworkElement row) return;
+            double rowHeight = row.ActualHeight;
+            if (row is ContentPresenter { Content: not null } presenter
+                && System.Windows.Media.VisualTreeHelper.GetChildrenCount(presenter) > 0
+                && System.Windows.Media.VisualTreeHelper.GetChild(presenter, 0) is FrameworkElement child)
+                rowHeight = Math.Max(rowHeight, child.ActualHeight + child.Margin.Top + child.Margin.Bottom);
+            if (rowHeight > 0)
+                RecentVisitorsScroll.MaxHeight = Math.Ceiling(rowHeight * RecentVisitorsVisibleRows);
+        }
+
         private void RefreshVisitActivity()
         {
             var today = DateTime.Today;
-            var visitDays = allPatients.Select(patient => (Id: patient.Id, Date: patient.VisitDate))
-                .Concat(currentTreats.Select(session => (Id: session.Pid, Date: session.TreatDate)))
-                .Concat(treatments.Select(treatment => (Id: treatment.Pid, Date: treatment.TreatDate)))
-                .Select(visit => (visit.Id, Day: DateTime.TryParse(visit.Date, out var date) ? (DateTime?)date.Date : null))
-                .Where(visit => visit.Day.HasValue && visit.Day <= today)
-                .Distinct()
-                .ToLookup(visit => visit.Id, visit => visit.Day.GetValueOrDefault());
+            var visitDays = GetVisitDays();
 
             var ranking = allPatients.Where(patient => visitDays.Contains(patient.Id))
                 .Select(patient => new
@@ -888,10 +953,12 @@ namespace My_clinic
             FrequentVisitors.ItemsSource = ranking.OrderByDescending(row => row.Count)
                 .ThenByDescending(row => row.LastVisit).ThenBy(row => row.Name).Take(5)
                 .Select(row => new { Id = (int?)row.Id, row.Name, Detail = $"{row.Count} أيام زيارة" }).DefaultIfEmpty(empty).ToList();
+            // آخر 20 مريضاً (تُعرض بشريط تمرير داخل البطاقة)
             RecentVisitors.ItemsSource = ranking.OrderByDescending(row => row.LastVisit)
-                .ThenBy(row => row.Name).Take(5)
+                .ThenBy(row => row.Name).Take(20)
                 .Select(row => new { Id = (int?)row.Id, row.Name, Detail = row.LastVisit.ToString("yyyy/MM/dd", System.Globalization.CultureInfo.InvariantCulture) })
                 .DefaultIfEmpty(empty).ToList();
+            Dispatcher.BeginInvoke(FitRecentVisitorsHeight, System.Windows.Threading.DispatcherPriority.Loaded);
 
             var firstDay = today.AddDays(-6);
             var countsByDay = allPatients.SelectMany(patient => visitDays[patient.Id])
@@ -908,6 +975,22 @@ namespace My_clinic
             WeeklyVisits.ItemsSource = week.Select(day => new { day.Day, day.Count, Maximum = maximum }).ToList();
         }
 
+        /// <summary>قراءة الجلسات والمعالجات من جديد (للوحة العيادة فقط، بلا تتبع تغييرات)</summary>
+        private void ReloadVisitData()
+        {
+            try
+            {
+                using var context = App.ServiceProvider?.GetService<ClinicContext>();
+                if (context == null) return;
+                currentTreats = context.CurrentTreats.AsNoTracking().ToList();
+                treatments = context.Treatments.AsNoTracking().ToList();
+            }
+            catch
+            {
+                // أثناء الاستعادة/النسخ قد تكون قاعدة البيانات مشغولة: تبقى البيانات السابقة
+            }
+        }
+
         private void LoadPatients()
         {
             var context = App.ServiceProvider?.GetService<ClinicContext>();
@@ -918,10 +1001,10 @@ namespace My_clinic
                 .OrderByDescending(i => i.Id)
                 .ToList();
 
-            RefreshVisitDashboard();
-
+            // الجلسات والمعالجات أولاً: "زيارات اليوم" تعتمد عليها
             currentTreats = context.CurrentTreats.ToList();
             treatments = context.Treatments.ToList();
+            RefreshVisitDashboard();
             RefreshVisitActivity();
 
             PatientsList.ItemsSource = allPatients
@@ -1619,7 +1702,7 @@ namespace My_clinic
             OpenPatientDetails(patient);
         }
 
-        private void OpenPatientDetails(Info patient)
+        private PatientDetailsWindow OpenPatientDetails(Info patient)
         {
             string fullName = $"{patient.Fname} {patient.Midname} {patient.Lastname}";
             var detailsWindow = new PatientDetailsWindow(fullName, patient);
@@ -1641,6 +1724,62 @@ namespace My_clinic
             };
 
             detailsWindow.Show();
+            return detailsWindow;
+        }
+
+        /// <summary>فتح دليل الاستخدام (قائمة "📖 دليل الاستخدام" أو F1). نافذة واحدة فقط مفتوحة في كل مرة</summary>
+        private UserGuideWindow? _userGuideWindow;
+
+        private void UserGuide_Click(object sender, RoutedEventArgs e)
+        {
+            if (_userGuideWindow != null)
+            {
+                if (_userGuideWindow.WindowState == WindowState.Minimized)
+                    _userGuideWindow.WindowState = WindowState.Normal;
+                _userGuideWindow.Activate();
+                return;
+            }
+            _userGuideWindow = new UserGuideWindow { Owner = this };
+            _userGuideWindow.Closed += (_, _) => _userGuideWindow = null;
+            _userGuideWindow.Show(); // غير مشروطة: يبقى الدليل مفتوحاً أثناء العمل في البرنامج
+        }
+
+        /// <summary>نافذة عدد الأطباء المستخدمين للبرنامج وإعدادات إظهار الاسم</summary>
+        private void Community_Click(object sender, RoutedEventArgs e)
+        {
+            new CommunityWindow { Owner = this }.ShowDialog();
+            ShowDoctorsBadge(Services.CommunityService.CachedStats);
+        }
+
+        private void DoctorsBadge_Click(object sender, MouseButtonEventArgs e) => Community_Click(sender, e);
+
+        /// <summary>شارة "عدد الأطباء" في لوحة العيادة: تُخفى إذا أُوقفت المشاركة أو لا توجد إحصاءات</summary>
+        private void ShowDoctorsBadge(Services.CommunityService.Stats? stats)
+        {
+            if (!Services.CommunityService.IsConfigured || !Services.CommunityService.Enabled || stats == null || stats.Doctors <= 0)
+            {
+                DoctorsBadge.Visibility = Visibility.Collapsed;
+                return;
+            }
+            DoctorsBadgeText.Text = string.Format(Localization.Loc.T("🦷 الأطباء المستخدمون للبرنامج: {0}"), stats.Doctors);
+            DoctorsBadge.Visibility = Visibility.Visible;
+        }
+
+        /// <summary>الجولة التعريفية المصورة (قائمة "📖 المساعدة")</summary>
+        private void TipsTour_Click(object sender, RoutedEventArgs e)
+        {
+            new TipsWindow { Owner = this }.ShowDialog();
+        }
+
+        protected override void OnPreviewKeyDown(KeyEventArgs e)
+        {
+            if (e.Key == Key.F1)
+            {
+                e.Handled = true;
+                UserGuide_Click(this, new RoutedEventArgs());
+                return;
+            }
+            base.OnPreviewKeyDown(e);
         }
 
         private void AboutMenuItem_Click(object sender, RoutedEventArgs e)

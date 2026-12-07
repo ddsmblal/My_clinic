@@ -40,12 +40,9 @@ namespace My_clinic.Services
 
         private static readonly HttpClient Http = CreateClient();
 
-        private static HttpClient CreateClient()
-        {
-            var client = new HttpClient { Timeout = TimeSpan.FromMinutes(30) };
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("MyClinic-Updater");
-            return client;
-        }
+        // عبر وكيل ويندوز إن وُجد (انظر Helpers/NetworkHelper)
+        private static HttpClient CreateClient() =>
+            Helpers.NetworkHelper.CreateClient(TimeSpan.FromMinutes(30), "MyClinic-Updater");
 
         public static Version CurrentVersion =>
             Assembly.GetExecutingAssembly().GetName().Version ?? new Version(1, 0, 0, 0);

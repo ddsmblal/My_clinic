@@ -56,12 +56,9 @@ namespace My_clinic.Services
         private static Task<AdFeed?>? _feed;
         private static readonly Random Rng = new();
 
-        private static HttpClient CreateClient()
-        {
-            var client = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("MyClinic");
-            return client;
-        }
+        // عبر وكيل ويندوز إن وُجد (انظر Helpers/NetworkHelper)
+        private static HttpClient CreateClient() =>
+            Helpers.NetworkHelper.CreateClient(TimeSpan.FromSeconds(10), "MyClinic");
 
         private static async Task<AdFeed?> LoadAsync()
         {

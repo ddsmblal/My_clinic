@@ -1162,3 +1162,123 @@ TIFF فقط	TIFF only
 الملف المختار ليس قاعدة بيانات لبرنامج العيادة (لا يوجد جدول المرضى info)	The selected file is not a clinic program database (no info patients table)
 ملف النسخة الاحتياطية فارغ أو تالف	The backup file is empty or damaged
 تعذر إنشاء نسخة احتياطية من البيانات الحالية، لم يتم الاستيراد	Could not back up the current data; nothing was imported
+📖 دليل الاستخدام	📖 User guide
+دليل الاستخدام	User guide
+طباعة الدليل أو حفظه PDF	Print the guide or save it as PDF
+🌐 فتح في المتصفح	🌐 Open in browser
+تعذر تحميل دليل الاستخدام.	Could not load the user guide.
+تعذرت الطباعة: {0}	Printing failed: {0}
+تعذر فتح الدليل في المتصفح: {0}	Could not open the guide in the browser: {0}
+جولة تعريفية	Welcome tour
+١. أضف المريض	1. Add the patient
+الاسم والكنية والحالة الصحية	Name, surname and medical history
+٢. ضع خطة العلاج	2. Make the treatment plan
+معالجات وأسعار على خريطة الأسنان	Treatments and prices on the tooth chart
+٣. سجّل الجلسات	3. Record the sessions
+ما أُنجز والمبلغ المدفوع والموعد القادم	What was done, the payment and the next visit
+أهلاً بك في برنامج العيادة السنية	Welcome to the dental clinic program
+هذه جولة سريعة من 8 خطوات تعرّفك بأهم ما في البرنامج. كل عمل يومي يمر بثلاث خطوات: إضافة المريض، ثم وضع خطة العلاج وأسعارها، ثم تسجيل الجلسات والدفعات. البرنامج يحسب الباقي على المريض تلقائياً.	This quick 8-step tour shows you the main parts of the program. Every day's work follows three steps: add the patient, make the treatment plan with its prices, then record sessions and payments. The program works out the patient's balance automatically.
+🔍  أحم	🔍  Ahm
+أحمد محمد العلي	Ahmad Mohammad Al-Ali
+أحمد خالد السيد	Ahmad Khaled Al-Sayed
+أحمد يوسف حسن	Ahmad Yousef Hasan
+➡ اكتب جزءاً من الاسم فتتقلص القائمة فوراً	⬅ Type part of the name and the list narrows at once
+الحقلان الإلزاميان: الاسم والكنية فقط	Only two fields are required: name and surname
+ثم 💾 حفظ ← يُفتح ملف المريض مباشرة	Then 💾 Save → the patient file opens directly
+ابحث قبل أن تضيف	Search before you add
+اكتب جزءاً من اسم المريض في مربع البحث. إن لم يكن مسجلاً اضغط «➕ إضافة مريض جديد» واملأ بياناته، واكتب في «الحالة الصحية» الأمراض المزمنة والحساسية والأدوية. إذا كتبت اسماً موجوداً ينبهك البرنامج قبل الحفظ حتى لا يتكرر الملف.	Type part of the patient's name in the search box. If the patient is not registered, press «➕ Add new patient», fill in the details, and write chronic illnesses, allergies and medications under «Medical history». If you type a name that already exists, the program warns you before saving so the file is not duplicated.
+من قائمة المرضى	From the patient list
+نقرتان على الاسم	Double-click the name
+أو من لوحة العيادة	Or from the clinic board
+سارة أحمد  —  10:30	Sara Ahmad  —  10:30
+نقرة واحدة على الاسم	Single-click the name
+ملف المريض:	Patient file:
+افتح ملف المريض	Open the patient file
+انقر مرتين على اسم المريض في القائمة، أو مرة واحدة على اسمه في بطاقات «زيارات اليوم» و«الزيارات القادمة». في الملف ثلاثة تبويبات: المعالجات، ومعالجات جديدة لبناء الخطة، وصور الأشعة. اختر دائماً «الدورة العلاجية» قبل أي إضافة.	Double-click the patient's name in the list, or single-click it in the «Today's visits» and «Upcoming visits» cards. The file has three tabs: Treatments, New treatments for building the plan, and X-rays. Always choose the «Treatment cycle» before adding anything.
+الزر الأيسر	Left button
+✔️ تسجيل جلسة ودفعة	✔️ Record a session and payment
+(ما أُنجز اليوم)	(what was done today)
+الزر الأيمن	Right button
+➕ إضافة معالجة وسعرها	➕ Add a treatment and its price
+(خطة العلاج)	(treatment plan)
+خريطة الأسنان: زر لكل عمل	Tooth chart: one button for each job
+النقر بالزر الأيمن على سن يضيف له معالجة وسعرها إلى خطة العلاج. النقر بالزر الأيسر يسجّل جلسة: ما أُنجز، والمبلغ المدفوع، والموعد القادم. لتطبيق العمل على عدة أسنان معاً اضغط Ctrl وانقر الأسنان واحداً واحداً.	Right-clicking a tooth adds a treatment and its price to the treatment plan. Left-clicking records a session: what was done, the amount paid and the next visit. To apply the same work to several teeth, hold Ctrl and click the teeth one by one.
+بدون معالجة	No treatment
+عليه معالجة جارية	Treatment in progress
+منتهٍ ومسدد	Finished and paid
+منتهٍ وعليه باقي	Finished with balance due
+لون رقم السن يخبرك بحالته	The tooth number's color shows its status
+عند انتهاء معالجة سن فعّل «✅ انتهت معالجة السن (end stage)» في نافذة الجلسة، فتظهر علامة ✓ بجانب رقمه. الرقم البرتقالي يعني أن المعالجة انتهت لكن ما زال على المريض مبلغ لهذا السن، فتابع التحصيل.	When a tooth's treatment is finished, tick «✅ Tooth treatment finished (end stage)» in the session window, and a ✓ appears next to its number. An orange number means the treatment is finished but the patient still owes money for this tooth, so follow up on payment.
+مجموع المعالجات المقترحة	Sum of proposed treatments
+مجموع دفعات الجلسات	Sum of session payments
+يُحسب تلقائياً	Calculated automatically
+خطة علاج جديدة = دورة جديدة برصيد مستقل	New treatment plan = new cycle with its own balance
+الحساب يُحسب لكل دورة علاجية	The balance is calculated per treatment cycle
+الباقي = مجموع أسعار المعالجات المقترحة ناقص مجموع دفعات الجلسات، في الدورة نفسها. عندما يعود المريض بخطة علاج جديدة اضغط «🔒 إغلاق الدورة العلاجية وفتح دورة جديدة» لتبدأ برصيد مستقل، وتبقى الدورات القديمة محفوظة.	Balance = sum of proposed treatment prices minus sum of session payments, within the same cycle. When the patient comes back with a new treatment plan, press «🔒 Close the treatment cycle and open a new one» to start a separate balance; old cycles stay saved.
+سطح المكتب / فلاشة / السنسور	Desktop / USB stick / sensor
+اسحب وأفلت	Drag and drop
+فوق السن ← تُربط الصورة به	Onto a tooth → the image is linked to it
+صور الأشعة بالسحب والإفلات	X-rays by drag and drop
+اسحب صورة الأشعة من أي مجلد وأفلتها على صفحة المريض، وإذا أفلتها فوق سن في الخريطة تُربط بذلك السن. للتصوير المباشر استخدم «📸 التقاط من السنسور» في تبويب «🖼 صور الأشعة». البرنامج يحفظ نسخة من كل صورة في مجلد المريض.	Drag an X-ray image from any folder and drop it on the patient page; dropping it on a tooth in the chart links it to that tooth. For direct capture use «📸 Capture from sensor» in the «🖼 X-rays» tab. The program keeps a copy of every image in the patient's folder.
+نسخة تلقائية كل يوم	Automatic backup every day
+دليل الاستخدام الكامل	Full user guide
+أو من قائمة: 📖 المساعدة	Or from the menu: 📖 Help
+ومنها تعود إلى هذه الجولة: 💡 جولة تعريفية	From there you can reopen this tour: 💡 Welcome tour
+بياناتك في أمان، والمساعدة دائماً قريبة	Your data is safe, and help is always close
+يأخذ البرنامج نسخة احتياطية تلقائية يومياً على الجهاز نفسه. خذ أيضاً نسخة أسبوعية إلى فلاشة، وانسخ معها مجلد صور المرضى PatientsFiles. لأي سؤال اضغط F1 لفتح دليل الاستخدام الكامل.	The program takes an automatic backup every day on the same computer. Also take a weekly backup to a USB stick, together with the patient images folder PatientsFiles. For any question press F1 to open the full user guide.
+لا تُظهر الجولة عند التشغيل	Don't show the tour at startup
+→ السابق	← Back
+التالي ←	Next →
+تخطي	Skip
+✔ ابدأ العمل	✔ Start working
+📖 المساعدة	📖 Help
+💡 جولة تعريفية	💡 Welcome tour
+وأسبوعياً: ملف ← 📁 إنشاء نسخة احتياطية\nإلى فلاشة أو قرص خارجي	And weekly: File → 📁 Create backup\nto a USB stick or external drive
+أطباء يستخدمون البرنامج	Doctors using the program
+أطباء اختاروا إظهار أسمائهم	Doctors who chose to show their names
+لا توجد أسماء ظاهرة بعد.	No names shown yet.
+أظهر اسمي في قائمة الأطباء	Show my name in the doctors list
+الاسم الظاهر:	Displayed name:
+المدينة (اختياري):	City (optional):
+المشاركة في عدّاد الأطباء (إرسال إحصاءات استخدام مجهولة)	Take part in the doctor counter (send anonymous usage statistics)
+يُرسل البرنامج مرة يومياً رقماً عشوائياً لهذا الجهاز ورقم الإصدار واللغة، واسمك ومدينتك فقط إذا اخترت إظهارهما.	Once a day the program sends a random number for this computer, the version and the language, plus your name and city only if you choose to show them.
+🔒 بيانات المرضى وصور الأشعة لا تغادر هذا الجهاز أبداً، ولا تُنشر ولا تُشارك مع أي جهة.	🔒 Patient data and X-ray images never leave this computer, and are never published or shared with anyone.
+💬 مجتمع المستخدمين	💬 User community
+مجموعة الأطباء المستخدمين للبرنامج. أخفِ اسم المريض ووجهه قبل مشاركة أي صورة.	The group of doctors using the program. Hide the patient's name and face before sharing any image.
+عدّاد الأطباء غير مفعّل في هذه النسخة	The doctor counter is not enabled in this version
+المشاركة في عدّاد الأطباء متوقفة	Taking part in the doctor counter is turned off
+فعّل المشاركة في الأسفل لرؤية العدد وقائمة الأطباء.	Turn it on below to see the count and the doctors list.
+لم تصل الإحصاءات بعد	Statistics have not arrived yet
+تحتاج اتصالاً بالإنترنت مرة واحدة على الأقل.	An internet connection is needed at least once.
+عدد الأطباء المستخدمين للبرنامج: {0}	Doctors using the program: {0}
+من شغّلوا البرنامج خلال آخر 30 يوماً · آخر تحديث {0}	Who ran the program in the last 30 days · last updated {0}
+⏳ اسمك بانتظار المراجعة، ويظهر في القائمة بعد قبوله.	⏳ Your name is waiting for review and appears in the list once approved.
+✅ اسمك ظاهر في القائمة.	✅ Your name is shown in the list.
+❌ لم يُقبل الاسم. عدّله واحفظ لإعادة إرساله للمراجعة.	❌ The name was not approved. Edit it and save to send it for review again.
+يظهر الاسم في القائمة بعد مراجعته. يمكنك إخفاؤه في أي وقت.	The name appears in the list after review. You can hide it at any time.
+اكتب الاسم الذي تريد إظهاره، أو ألغِ تحديد «أظهر اسمي».	Type the name you want to show, or untick «Show my name».
+تم حفظ الإعدادات.	Settings saved.
+تم الحفظ. أُوقف كل اتصال بعدّاد الأطباء على هذا الجهاز.	Saved. All connections to the doctor counter are stopped on this computer.
+تم	Done
+تذكير قبل المشاركة في المجموعة: أخفِ اسم المريض ووجهه وأي بيانات تعرّف به قبل نشر أي صورة أو حالة.	Reminder before posting in the group: hide the patient's name, face and any identifying details before sharing any image or case.
+مجتمع المستخدمين	User community
+🔒 الخصوصية	🔒 Privacy
+• بيانات المرضى وصور الأشعة تُحفظ على هذا الجهاز فقط، ولا تُرسل إلى أي خادم، ولا تُنشر، ولا تُشارك مع أي جهة.	• Patient data and X-ray images are stored on this computer only. They are never sent to any server, published, or shared with anyone.
+• عدّاد الأطباء: يُرسل البرنامج مرة يومياً رقماً عشوائياً لهذا الجهاز ورقم الإصدار ولغة الواجهة، لمعرفة عدد الأطباء المستخدمين. لا يُرسل اسم الطبيب إلا إذا اختار إظهاره بنفسه.	• Doctor counter: once a day the program sends a random number for this computer, the version and the interface language, to count the doctors using it. The doctor's name is sent only if they choose to show it.
+• يتصل البرنامج أيضاً بالإنترنت للتحقق من التحديثات ولعرض الإعلان فوق خريطة الأسنان، دون إرسال أي بيانات.	• The program also connects to the internet to check for updates and to show the ad above the tooth chart, without sending any data.
+• لإيقاف عدّاد الأطباء كلياً أو إظهار اسمك أو إخفائه: قائمة «📖 المساعدة ← 👥 أطباء يستخدمون البرنامج».	• To turn the doctor counter off, or to show or hide your name: menu «📖 Help → 👥 Doctors using the program».
+👥 أطباء يستخدمون البرنامج	👥 Doctors using the program
+🦷 الأطباء المستخدمون للبرنامج: {0}	🦷 Doctors using the program: {0}
+حُفظت الإعدادات على هذا الجهاز، لكن تعذّر الاتصال بالخادم الآن.\nسيُعاد الإرسال تلقائياً عند تشغيل البرنامج القادم وهو متصل بالإنترنت.	Settings were saved on this computer, but the server could not be reached right now.\nThey will be sent automatically the next time the program starts with an internet connection.
+💬 واتساب	💬 WhatsApp
+f فيسبوك	f Facebook
+واتساب / هاتف (اختياري):	WhatsApp / phone (optional):
+مع رمز الدولة، مثل 00963912345678	With the country code, e.g. 00963912345678
+صفحة فيسبوك (اختياري):	Facebook page (optional):
+رابط الصفحة، مثل facebook.com/اسم-الصفحة	The page link, e.g. facebook.com/page-name
+الهاتف مع رمز الدولة (مثل 00963…) ليعمل زر واتساب. الهاتف وصفحة فيسبوك يظهران بجانب اسمك لكل مستخدمي البرنامج.	Phone with the country code (e.g. 00963…) so the WhatsApp button works. The phone and Facebook page appear next to your name for all users of the program.
+يُرسل البرنامج مرة يومياً رقماً عشوائياً لهذا الجهاز ورقم الإصدار واللغة، واسمك ومدينتك وهاتفك وصفحتك فقط إذا اخترت إظهارها.	Once a day the program sends a random number for this computer, the version and the language, plus your name, city, phone and page only if you choose to show them.
+⚠️ لم يُقبل رقم الهاتف: اكتبه مع رمز الدولة، مثل 00963912345678.	⚠️ The phone number was not accepted: write it with the country code, e.g. 00963912345678.
+⚠️ لم يُقبل رابط فيسبوك: انسخ رابط صفحتك من فيسبوك نفسه.	⚠️ The Facebook link was not accepted: copy your page link from Facebook itself.
+اكتب رقم الهاتف مع رمز الدولة، مثل 00963912345678، أو اتركه فارغاً.	Write the phone number with the country code, e.g. 00963912345678, or leave it empty.
+• عدّاد الأطباء: يُرسل البرنامج مرة يومياً رقماً عشوائياً لهذا الجهاز ورقم الإصدار ولغة الواجهة، لمعرفة عدد الأطباء المستخدمين. لا يُرسل اسم الطبيب ومدينته وهاتفه وصفحته إلا إذا اختار إظهارها بنفسه.	• Doctor counter: once a day the program sends a random number for this computer, the version and the interface language, to count the doctors using it. The doctor's name, city, phone and page are sent only if they choose to show them.
