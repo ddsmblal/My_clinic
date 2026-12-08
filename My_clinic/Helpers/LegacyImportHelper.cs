@@ -18,6 +18,7 @@ namespace My_clinic.Helpers
     {
         public string BackupPath = "";
         public int PatientsImported, PatientsSkipped, Treatments, Sessions, Images, ImageFailures, PricesUpdated;
+        public int ExpensesImported, ExpensesSkipped;
         public List<string> UnmatchedPrices = new();
     }
 
@@ -77,6 +78,9 @@ namespace My_clinic.Helpers
 
                 progress.Report("جاري استيراد المرضى والمعالجات والجلسات...");
                 var idMap = ImportRows(old, result);
+
+                progress.Report("جاري استيراد المصروفات...");
+                ImportExpenses(old, result);
 
                 progress.Report("جاري استيراد الصور...");
                 ImportImages(old, "xrayimage", "أخرى", "أشعة_قديمة", idMap, result);
@@ -400,6 +404,59 @@ namespace My_clinic.Helpers
             ctx.SaveChanges();
             tx.Commit();
             return idMap;
+        }
+
+        /// <summary>
+        /// مصروف المواد (n_masrof_mat) ومصروفات المخبر (n_masrofat_makh) من البرنامج القديم إلى جدول expenses.
+        /// المصروف الموجود مسبقاً بنفس التاريخ والفئة والبيان والمبلغ يُتجاوز، فإعادة الاستيراد لا تكرره.
+        /// </summary>
+        private static void ImportExpenses(SqlConnection old, LegacyImportResult result)
+        {
+            var sources = new[]
+            {
+                (Table: "n_masrof_mat", TextColumn: "mat", Category: ExpenseSchemaHelper.Materials),
+                (Table: "n_masrofat_makh", TextColumn: "job", Category: ExpenseSchemaHelper.Lab),
+            };
+
+            using var ctx = NewContext();
+            ExpenseSchemaHelper.EnsureExpensesTable(ctx);
+
+            static string Key(string date, string category, string? description, decimal amount) =>
+                $"{date}|{category}|{description}|{amount:0.##}";
+
+            var existing = ctx.Expenses.AsNoTracking()
+                .Select(x => new { x.ExpenseDate, x.Category, x.Description, x.Amount })
+                .AsEnumerable()
+                .Select(x => Key(x.ExpenseDate.Trim(), x.Category, x.Description, x.Amount))
+                .ToHashSet();
+
+            foreach (var source in sources)
+            {
+                foreach (DataRow r in Read(old, source.Table).Rows)
+                {
+                    decimal amount = Dec(r, "price") ?? 0;
+                    if (amount == 0) continue;
+
+                    string date = Clip(Str(r, "date") ?? "", 20);
+                    string? description = Clip(Str(r, source.TextColumn), 300);
+                    if (!existing.Add(Key(date, source.Category, description, amount)))
+                    {
+                        result.ExpensesSkipped++;
+                        continue;
+                    }
+
+                    ctx.Expenses.Add(new Expense
+                    {
+                        ExpenseDate = date,
+                        Category = source.Category,
+                        Description = description,
+                        Amount = amount
+                    });
+                    result.ExpensesImported++;
+                }
+            }
+
+            ctx.SaveChanges();
         }
 
         #endregion

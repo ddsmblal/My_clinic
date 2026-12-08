@@ -743,6 +743,13 @@ namespace My_clinic
             new ReportsWindow(ReportsWindow.StartReport.Payments) { Owner = this }.ShowDialog();
         }
 
+        /// <summary>مصاريف العيادة (مواد، مخبر...) والمردود الصافي لفترة</summary>
+        private void ExpensesReport_Click(object sender, RoutedEventArgs e)
+        {
+            e.Handled = true;
+            new ExpensesWindow { Owner = this }.ShowDialog();
+        }
+
         /// <summary>تقرير الزيارات القادمة: كل المواعيد في بطاقة "الزيارات القادمة" بالنافذة الرئيسية</summary>
         private void UpcomingVisitsReport_Click(object sender, RoutedEventArgs e)
         {

@@ -1282,3 +1282,120 @@ f فيسبوك	f Facebook
 ⚠️ لم يُقبل رابط فيسبوك: انسخ رابط صفحتك من فيسبوك نفسه.	⚠️ The Facebook link was not accepted: copy your page link from Facebook itself.
 اكتب رقم الهاتف مع رمز الدولة، مثل 00963912345678، أو اتركه فارغاً.	Write the phone number with the country code, e.g. 00963912345678, or leave it empty.
 • عدّاد الأطباء: يُرسل البرنامج مرة يومياً رقماً عشوائياً لهذا الجهاز ورقم الإصدار ولغة الواجهة، لمعرفة عدد الأطباء المستخدمين. لا يُرسل اسم الطبيب ومدينته وهاتفه وصفحته إلا إذا اختار إظهارها بنفسه.	• Doctor counter: once a day the program sends a random number for this computer, the version and the interface language, to count the doctors using it. The doctor's name, city, phone and page are sent only if they choose to show them.
+
+# Expenses and net income (ExpensesWindow)
+المصروفات والمردود الصافي	Expenses and net income
+🧾 المصروفات والمردود الصافي	🧾 Expenses and net income
+عرض	Show
+هذا الشهر	This month
+الشهر الماضي	Last month
+هذه السنة	This year
+💵 المقبوضات من المرضى	💵 Received from patients
+🧾 المصروفات	🧾 Expenses
+📈 المردود الصافي	📈 Net income
+المقبوضات − المصروفات	Received − expenses
+{0} ل.س	{0} SYP
+{0} دفعة	{0} payments
+{0} مصروف	{0} expenses
+🧾 المصروفات في الفترة	🧾 Expenses in the period
+🧾 المصروفات في الفترة — {0}	🧾 Expenses in the period — {0}
+📊 حسب الفئة	📊 By category
+الفئة	Category
+البيان	Description
+البيان (اختياري)	Description (optional)
+المبلغ	Amount
+رقم المريض (اختياري)	Patient number (optional)
+➕ مصروف جديد	➕ New expense
+✏️ تعديل مصروف	✏️ Edit expense
+➕ إضافة	➕ Add
+💾 حفظ التعديل	💾 Save changes
+مصروف جديد	New expense
+🗑️ حذف المصروف	🗑️ Delete expense
+اختر مصروفاً من القائمة لتعديله أو حذفه. اربط أجور المخبر برقم المريض لتعرف تكلفة عمله.	Pick an expense from the list to edit or delete it. Link lab fees to the patient number to know the cost of their work.
+لا توجد مصروفات في الفترة المحددة	No expenses in the selected period
+⚠️ رقم غير صالح	⚠️ Invalid number
+⚠️ لا يوجد مريض بهذا الرقم	⚠️ No patient with this number
+يرجى تحديد التاريخ.	Please select the date.
+يرجى اختيار الفئة.	Please choose the category.
+يرجى كتابة مبلغ صحيح أكبر من صفر.	Please enter a valid amount greater than zero.
+رقم المريض غير صالح.	The patient number is not valid.
+لا يوجد مريض بهذا الرقم.	There is no patient with this number.
+لم يعد هذا المصروف موجوداً.	This expense no longer exists.
+هل تريد حذف هذا المصروف؟	Do you want to delete this expense?
+تعذر حفظ المصروف:\n{0}	Could not save the expense:\n{0}
+تعذر حذف المصروف:\n{0}	Could not delete the expense:\n{0}
+تعذر تحميل البيانات:\n{0}	Could not load the data:\n{0}
+تاريخ البداية بعد تاريخ النهاية.	The start date is after the end date.
+مواد	Materials
+مخبر	Lab
+إيجار	Rent
+رواتب وأجور	Salaries and wages
+كهرباء وماء وإنترنت	Electricity, water and internet
+صيانة وأجهزة	Maintenance and equipment
+💵 المقبوضات في الفترة	💵 Payments in the period
+💵 المقبوضات في الفترة — {0}	💵 Payments in the period — {0}
+اضغط لعرض تفاصيل الدفعات	Click to see the payment details
+اضغط لعرض قائمة المصروفات	Click to see the list of expenses
+انقر مرتين على دفعة لفتح ملف المريض.	Double-click a payment to open the patient's file.
+جاري استيراد المصروفات...	Importing expenses...
+المصروفات (مواد ومخبر): {0}	Expenses (materials and lab): {0}
+مصروفات موجودة مسبقاً (لم تتكرر): {0}	Expenses already present (not duplicated): {0}
+📈 مقارنة الأشهر والسنوات	📈 Compare months and years
+العرض:	View:
+أشهر السنة	Months of the year
+مقارنة السنوات	Compare years
+السنة:	Year:
+المقبوضات	Received
+المصروفات	Expenses
+الصافي	Net
+(برتقالي إذا كان خسارة)	(orange if a loss)
+الفترة	Period
+التغير عن السابق	Change from previous
+صافي نفس الشهر من السنة السابقة	Net in the same month last year
+عدد الدفعات	Payments
+المقبوضات: {0} ل.س	Received: {0} SYP
+المصروفات: {0} ل.س	Expenses: {0} SYP
+الصافي: {0} ل.س	Net: {0} SYP
+كل السنوات: المقبوضات {0} — المصروفات {1} — الصافي {2} ل.س	All years: received {0} — expenses {1} — net {2} SYP
+مجموع {0}: المقبوضات {1} — المصروفات {2} — الصافي {3} ل.س	Total {0}: received {1} — expenses {2} — net {3} SYP
+متوسط الصافي السنوي: {0} ل.س	Average net per year: {0} SYP
+متوسط الصافي الشهري: {0} ل.س	Average net per month: {0} SYP
+الأفضل: {0} ({1})	Best: {0} ({1})
+الأضعف: {0} ({1})	Weakest: {0} ({1})
+كانون الثاني	January
+شباط	February
+آذار	March
+نيسان	April
+أيار	May
+حزيران	June
+تموز	July
+آب	August
+أيلول	September
+تشرين الأول	October
+تشرين الثاني	November
+كانون الأول	December
+💳 الديون على المرضى	💳 Owed by patients
+اضغط لعرض المرضى المدينين	Click to see the patients who owe money
+{0} مريض مدين	{0} patients owe money
+💳 المرضى المدينون	💳 Patients who owe
+💳 المرضى المدينون — {0}	💳 Patients who owe — {0}
+الرصيد الحالي لكل مريض عبر كل دوراته: مجموع أسعار المعالجات ناقص مجموع الدفعات. لا يتأثر بتاريخي «من» و«إلى». انقر مرتين على مريض لفتح ملفه.	Each patient's current balance across all cycles: total treatment prices minus total payments. Not affected by the From and To dates. Double-click a patient to open their file.
+💳 المدينون — {0}	💳 Owing — {0}
+💵 المقبوضات	💵 Received
+💳 المدينون	💳 Owing
+🧾 المصروفات — {0}	🧾 Expenses — {0}
+💵 المقبوضات — {0}	💵 Received — {0}
+📈 المقارنة	📈 Comparison
+الصافي مع الديون	Net including debts
+قيمة المعالجات المنفذة	Value of treatments done
+ديون الفترة	Debts from the period
+الصافي لو حُصّلت كل معالجات الفترة: قيمة المعالجات المنفذة − المصروفات	Net if all of the period's treatments were collected: value of treatments done − expenses
+الصافي مع الديون: {0} ل.س	Net including debts: {0} SYP
+ديون الفترة: {0} ل.س	Debts from the period: {0} SYP
+الصافي {0} — ومع الديون {1} ل.س (ديون الفترة {2})	Net {0} — including debts {1} SYP (debts from the period {2})
+من {0}: الصافي {1} — ومع الديون {2} ل.س (ديون الفترة {3})	From {0}: net {1} — including debts {2} SYP (debts from the period {3})
+مع الديون: {0} ل.س (ديون الفترة {1})	Including debts: {0} SYP (debts from the period {1})
+مع الديون: متاح من {0} فقط (المعالجات الأقدم بلا تاريخ)	Including debts: available from {0} only (older treatments have no date)
+مع الديون: لا توجد معالجات مؤرخة	Including debts: no dated treatments
+مع الديون: {0} ل.س	Including debts: {0} SYP
+قيمة المعالجات المنفذة: {0} ل.س	Value of treatments done: {0} SYP

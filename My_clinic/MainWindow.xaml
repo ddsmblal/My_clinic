@@ -361,6 +361,7 @@
             <MenuItem Header="التقارير" Click="MenuItem_Click">
                 <MenuItem Header="📋 تقرير المرضى اليومي" Click="DailyPatientsReport_Click"/>
                 <MenuItem Header="💰 تقرير المدفوعات" Click="PaymentsReport_Click"/>
+                <MenuItem Header="🧾 المصروفات والمردود الصافي" Click="ExpensesReport_Click"/>
                 <MenuItem Header="📅 تقرير الزيارات القادمة" Click="UpcomingVisitsReport_Click"/>
             </MenuItem>
             <MenuItem Header="📖 المساعدة">

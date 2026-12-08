@@ -85,6 +85,10 @@ namespace My_clinic
             using (var patientContext = ServiceProvider.GetRequiredService<ClinicContext>())
                 My_clinic.Helpers.PatientSchemaHelper.EnsureNextVisitIsDate(patientContext);
 
+            // جدول المصروفات (لحساب المردود الصافي)
+            using (var expenseContext = ServiceProvider.GetRequiredService<ClinicContext>())
+                My_clinic.Helpers.ExpenseSchemaHelper.EnsureExpensesTable(expenseContext);
+
             _autoBackupService = ServiceProvider.GetRequiredService<AutoBackupService>();
             _autoBackupService.Start();
         }

@@ -22,6 +22,8 @@ namespace My_clinic.Models
         public DbSet<List7> List7s { get; set; }
         public DbSet<List8> List8s { get; set; }
         public DbSet<User> Users { get; set; }
+        // مصاريف العيادة، والجدول يُنشأ تلقائياً عند الحاجة (Helpers/ExpenseSchemaHelper)
+        public DbSet<Expense> Expenses { get; set; }
 
         public virtual DbSet<PatientFile> PatientFiles { get; set; }
 
@@ -172,6 +174,18 @@ namespace My_clinic.Models
                 entity.ToTable("users");
                 entity.Property(e => e.Username).HasColumnName("username");
                 entity.Property(e => e.Password1).HasColumnName("password1");
+            });
+
+            modelBuilder.Entity<Expense>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.ToTable("expenses");
+                entity.Property(e => e.Id).HasColumnName("id").ValueGeneratedOnAdd();
+                entity.Property(e => e.ExpenseDate).HasColumnName("expense_date").HasMaxLength(20);
+                entity.Property(e => e.Category).HasColumnName("category").HasMaxLength(50);
+                entity.Property(e => e.Description).HasColumnName("description").HasMaxLength(300);
+                entity.Property(e => e.Amount).HasColumnName("amount").HasColumnType("decimal(18,2)");
+                entity.Property(e => e.Pid).HasColumnName("pid");
             });
         }
     }

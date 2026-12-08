@@ -930,6 +930,10 @@ pause > nul
                     sb.AppendLine($"مرضى موجودون مسبقاً (لم يتكرروا): {r.PatientsSkipped}");
                 sb.AppendLine($"المعالجات: {r.Treatments}");
                 sb.AppendLine($"الجلسات: {r.Sessions}");
+                if (r.ExpensesImported > 0 || r.ExpensesSkipped > 0)
+                    sb.AppendLine($"المصروفات (مواد ومخبر): {r.ExpensesImported}");
+                if (r.ExpensesSkipped > 0)
+                    sb.AppendLine($"مصروفات موجودة مسبقاً (لم تتكرر): {r.ExpensesSkipped}");
                 sb.AppendLine($"الصور: {r.Images}");
                 if (r.ImageFailures > 0)
                     sb.AppendLine($"صور تعذر استيرادها: {r.ImageFailures}");
