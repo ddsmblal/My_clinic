@@ -1,8 +1,10 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
 using My_clinic.Models;
+using My_clinic.Services;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -681,9 +683,49 @@ namespace My_clinic
             }
         }
 
-        private void RestoreMenuItem_Click(object sender, RoutedEventArgs e)
+        private void AutoBackupMenu_SubmenuOpened(object sender, RoutedEventArgs e)
         {
+            int current = AutoBackupService.IntervalDays;
+            foreach (var item in AutoBackupMenu.Items.OfType<MenuItem>())
+                if (item.Tag is string tag && int.TryParse(tag, out int days))
+                    item.IsChecked = days == current;
 
+            var last = App.ServiceProvider.GetRequiredService<AutoBackupService>().LastBackupTime;
+            LastAutoBackupItem.Header = last == null
+                ? "آخر نسخة تلقائية: لا توجد"
+                : $"آخر نسخة تلقائية: {last.Value:yyyy/MM/dd HH:mm}";
+        }
+
+        private void AutoBackupInterval_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not MenuItem { Tag: string tag } || !int.TryParse(tag, out int days)) return;
+
+            AutoBackupService.IntervalDays = days;
+            AutoBackupMenu_SubmenuOpened(sender, e);
+
+            if (days == 0)
+            {
+                MessageBox.Show("تم إيقاف النسخ الاحتياطي التلقائي.\nتذكّر أخذ نسخة يدوية بانتظام من: ملف ← 📁 إنشاء نسخة احتياطية",
+                    "النسخ الاحتياطي التلقائي", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // إن كانت آخر نسخة أقدم من المدى الجديد تؤخذ نسخة الآن
+            _ = App.ServiceProvider.GetRequiredService<AutoBackupService>().BackupIfDueAsync();
+        }
+
+        private void OpenAutoBackupFolder_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                string dir = AutoBackupService.BackupDirectory;
+                Directory.CreateDirectory(dir);
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", $"\"{dir}\"") { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"تعذر فتح المجلد:\n{ex.Message}", "خطأ", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void LanguageMenuItem_Click(object sender, RoutedEventArgs e)

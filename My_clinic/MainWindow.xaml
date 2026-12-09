@@ -336,7 +336,17 @@
                 <MenuItem Header="💾 حفظ البيانات" Click="SaveButton_Click"/>
                 <Separator/>
                 <MenuItem Header="📁 إنشاء نسخة احتياطية" Click="BackupMenuItem_Click"/>
-                <MenuItem Header="📂 استعادة نسخة احتياطية" Click="RestoreMenuItem_Click"/>
+                <MenuItem x:Name="AutoBackupMenu" Header="⏱ النسخ الاحتياطي التلقائي" SubmenuOpened="AutoBackupMenu_SubmenuOpened">
+                    <MenuItem Header="❌ متوقف" Tag="0" IsCheckable="True" Click="AutoBackupInterval_Click"/>
+                    <MenuItem Header="يومياً" Tag="1" IsCheckable="True" Click="AutoBackupInterval_Click"/>
+                    <MenuItem Header="كل 3 أيام" Tag="3" IsCheckable="True" Click="AutoBackupInterval_Click"/>
+                    <MenuItem Header="أسبوعياً" Tag="7" IsCheckable="True" Click="AutoBackupInterval_Click"/>
+                    <MenuItem Header="كل أسبوعين" Tag="14" IsCheckable="True" Click="AutoBackupInterval_Click"/>
+                    <MenuItem Header="شهرياً" Tag="30" IsCheckable="True" Click="AutoBackupInterval_Click"/>
+                    <Separator/>
+                    <MenuItem x:Name="LastAutoBackupItem" Header="آخر نسخة تلقائية: لا توجد" IsEnabled="False"/>
+                    <MenuItem Header="📂 فتح مجلد النسخ التلقائية" Click="OpenAutoBackupFolder_Click"/>
+                </MenuItem>
                 <Separator/>
                 <MenuItem Header="🚪 خروج" Click="ExitMenuItem_Click"/>
             </MenuItem>

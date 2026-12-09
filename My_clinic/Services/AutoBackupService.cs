@@ -9,31 +9,74 @@ using My_clinic.Helpers;
 
 namespace My_clinic.Services
 {
+    /// <summary>
+    /// النسخ الاحتياطي التلقائي حسب المدى الذي يختاره المستخدم (ملف ← ⏱ النسخ الاحتياطي التلقائي).
+    /// لا يعتمد على بقاء البرنامج مفتوحاً: يُقارن تاريخ آخر نسخة في المجلد بالمدى عند التشغيل ثم كل ساعة.
+    /// المدى بالأيام (0 = متوقف) محفوظ في C:\ProgramData\MyClinic\backup_interval.txt
+    /// </summary>
     public class AutoBackupService : IDisposable
     {
         private readonly System.Timers.Timer _timer;
         private readonly IServiceProvider _serviceProvider;
         private readonly string _backupDirectory;
         private bool _disposed = false;
+        private int _running = 0;
+
+        public const int DefaultIntervalDays = 1;
+
+        public static string BackupDirectory => Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Clinic Backups", "Auto");
+
+        private static string SettingsFile => Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "MyClinic", "backup_interval.txt");
+
+        /// <summary>كل كم يوماً تؤخذ نسخة تلقائية (0 = متوقف)</summary>
+        public static int IntervalDays
+        {
+            get
+            {
+                try
+                {
+                    if (File.Exists(SettingsFile) && int.TryParse(File.ReadAllText(SettingsFile).Trim(), out int d) && d >= 0)
+                        return d;
+                }
+                catch { }
+                return DefaultIntervalDays;
+            }
+            set
+            {
+                try
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(SettingsFile)!);
+                    File.WriteAllText(SettingsFile, Math.Max(0, value).ToString());
+                }
+                catch { }
+            }
+        }
+
+        private static void Log(string message)
+        {
+            try
+            {
+                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Clinic Logs");
+                Directory.CreateDirectory(dir);
+                File.AppendAllText(Path.Combine(dir, "backup.log"), $"{DateTime.Now:yyyy/MM/dd HH:mm:ss}  {message}{Environment.NewLine}");
+            }
+            catch { }
+        }
 
         public AutoBackupService(IServiceProvider serviceProvider)
         {
             _serviceProvider = serviceProvider;
-
-            // إنشاء مجلد النسخ الاحتياطية التلقائية
-            _backupDirectory = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-                "Clinic Backups",
-                "Auto"
-            );
+            _backupDirectory = BackupDirectory;
 
             if (!Directory.Exists(_backupDirectory))
             {
                 Directory.CreateDirectory(_backupDirectory);
             }
 
-            // إعداد Timer للنسخ الاحتياطي اليومي (كل 24 ساعة)
-            _timer = new System.Timers.Timer(TimeSpan.FromHours(24).TotalMilliseconds);
+            // فحص كل ساعة: هل حان وقت نسخة جديدة؟
+            _timer = new System.Timers.Timer(TimeSpan.FromHours(1).TotalMilliseconds);
             _timer.Elapsed += OnTimerElapsed;
             _timer.AutoReset = true;
         }
@@ -47,8 +90,12 @@ namespace My_clinic.Services
             {
                 _timer.Start();
 
-                // إنشاء نسخة احتياطية فورية عند بدء الخدمة
-                Task.Run(async () => await CreateBackupAsync());
+                // أول فحص بعد دقيقة حتى لا يتزامن مع تحميل البرنامج
+                Task.Run(async () =>
+                {
+                    await Task.Delay(TimeSpan.FromMinutes(1));
+                    await BackupIfDueAsync();
+                });
             }
         }
 
@@ -60,43 +107,59 @@ namespace My_clinic.Services
             _timer?.Stop();
         }
 
-        /// <summary>
-        /// تعيين توقيت النسخ الاحتياطي (بالساعات)
-        /// </summary>
-        public void SetInterval(double hours)
+        /// <summary>تاريخ آخر نسخة تلقائية في المجلد (أو null)</summary>
+        public DateTime? LastBackupTime
         {
-            if (hours > 0 && !_disposed)
+            get
             {
-                _timer.Stop();
-                _timer.Interval = TimeSpan.FromHours(hours).TotalMilliseconds;
-                _timer.Start();
+                try
+                {
+                    DateTime? last = null;
+                    foreach (var f in GetAvailableBackups())
+                        if (last == null || f.LastWriteTime > last) last = f.LastWriteTime;
+                    return last;
+                }
+                catch { return null; }
             }
         }
 
-        private async void OnTimerElapsed(object sender, ElapsedEventArgs e)
+        private async void OnTimerElapsed(object? sender, ElapsedEventArgs e)
         {
-            await CreateBackupAsync();
+            await BackupIfDueAsync();
         }
 
-        private async Task CreateBackupAsync()
+        /// <summary>
+        /// تأخذ نسخة إن كان النسخ مفعّلاً ومضى على آخر نسخة المدى المختار
+        /// </summary>
+        public async Task BackupIfDueAsync()
         {
+            int days = IntervalDays;
+            if (days <= 0 || _disposed) return;
+
+            var last = LastBackupTime;
+            // سماح ساعة حتى لا تتأخر النسخة يوماً كاملاً بسبب فرق دقائق
+            if (last != null && DateTime.Now - last.Value < TimeSpan.FromDays(days) - TimeSpan.FromHours(1))
+                return;
+
+            if (Interlocked.Exchange(ref _running, 1) == 1) return;
             try
             {
                 using var scope = _serviceProvider.CreateScope();
                 var context = scope.ServiceProvider.GetRequiredService<ClinicContext>();
 
                 var backupPath = await DatabaseHelper.CreateScheduledBackupAsync(context, _backupDirectory);
+                Log($"auto backup ({days}d): {backupPath}");
 
-                // تنظيف النسخ القديمة (الاحتفاظ بـ 7 أيام للنسخ التلقائية)
-                await DatabaseHelper.CleanOldBackupsAsync(_backupDirectory, 7);
-
-                // تسجيل النجاح (يمكن إضافة نظام تسجيل هنا)
-                Console.WriteLine($"تم إنشاء نسخة احتياطية تلقائية: {backupPath}");
+                // الاحتفاظ بآخر 5 نسخ تقريباً (ولا أقل من 7 أيام)
+                await DatabaseHelper.CleanOldBackupsAsync(_backupDirectory, Math.Max(7, days * 5));
             }
             catch (Exception ex)
             {
-                // تسجيل الخطأ (يمكن إضافة نظام تسجيل هنا)
-                Console.WriteLine($"خطأ في النسخ الاحتياطي التلقائي: {ex.Message}");
+                Log($"auto backup failed: {ex.Message}");
+            }
+            finally
+            {
+                Interlocked.Exchange(ref _running, 0);
             }
         }
 

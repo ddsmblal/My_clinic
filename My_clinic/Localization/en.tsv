@@ -1399,3 +1399,16 @@ f فيسبوك	f Facebook
 مع الديون: لا توجد معالجات مؤرخة	Including debts: no dated treatments
 مع الديون: {0} ل.س	Including debts: {0} SYP
 قيمة المعالجات المنفذة: {0} ل.س	Value of treatments done: {0} SYP
+⏱ النسخ الاحتياطي التلقائي	⏱ Automatic backup
+❌ متوقف	❌ Off
+يومياً	Daily
+كل 3 أيام	Every 3 days
+أسبوعياً	Weekly
+كل أسبوعين	Every 2 weeks
+شهرياً	Monthly
+آخر نسخة تلقائية: لا توجد	Last automatic backup: none
+آخر نسخة تلقائية: {0}	Last automatic backup: {0}
+📂 فتح مجلد النسخ التلقائية	📂 Open automatic backups folder
+النسخ الاحتياطي التلقائي	Automatic backup
+تم إيقاف النسخ الاحتياطي التلقائي.\nتذكّر أخذ نسخة يدوية بانتظام من: ملف ← 📁 إنشاء نسخة احتياطية	Automatic backup is turned off.\nRemember to take a manual backup regularly from: File → 📁 Create backup
+تعذر فتح المجلد:\n{0}	Could not open the folder:\n{0}

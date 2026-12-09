@@ -111,15 +111,18 @@ namespace My_clinic.Helpers
                 var backupFileName = $"clinic_auto_backup_{timestamp}.mdf";
                 var backupPath = Path.Combine(backupDirectory, backupFileName);
 
-                // محاولة النسخ الاحتياطي بـ SQL Server أولاً
+                var connectionString = context.Database.GetConnectionString()!;
+                await context.DisposeAsync();
+
+                // نسخة واحدة في كل مرة (المؤقت اليومي والتحديث قد يتزامنان)
+                await _backupLock.WaitAsync();
                 try
                 {
-                    await CreateSqlBackupAsync(context, backupPath);
+                    await CreateOfflineCopyBackupAsync(connectionString, backupPath);
                 }
-                catch
+                finally
                 {
-                    // إذا فشل، نحاول النسخ المباشر
-                    await CreateDirectBackupAsync(context, backupPath);
+                    _backupLock.Release();
                 }
 
                 return backupPath;
@@ -130,66 +133,65 @@ namespace My_clinic.Helpers
             }
         }
 
-        /// <summary>
-        /// إنشاء نسخة احتياطية باستخدام SQL Server
-        /// </summary>
-        private static async Task CreateSqlBackupAsync(ClinicContext context, string backupPath)
-        {
-            var connectionString = context.Database.GetConnectionString();
-            var builder = new SqlConnectionStringBuilder(connectionString);
-
-            // الحصول على اسم قاعدة البيانات
-            string databaseName = GetDatabaseNameFromPath(builder);
-
-            var masterConnectionString = new SqlConnectionStringBuilder(connectionString)
-            {
-                InitialCatalog = "master",
-                AttachDBFilename = ""
-            }.ToString();
-
-            using var connection = new SqlConnection(masterConnectionString);
-            await connection.OpenAsync();
-
-            string backupCommand = $@"
-                BACKUP DATABASE [{databaseName}] 
-                TO DISK = '{backupPath}' 
-                WITH FORMAT, INIT, 
-                NAME = 'Clinic Auto Backup', 
-                SKIP, NOREWIND, NOUNLOAD";
-
-            using var command = new SqlCommand(backupCommand, connection);
-            command.CommandTimeout = 300;
-            await command.ExecuteNonQueryAsync();
-        }
+        private static readonly System.Threading.SemaphoreSlim _backupLock = new(1, 1);
 
         /// <summary>
-        /// إنشاء نسخة احتياطية بالنسخ المباشر مع إعادة المحاولة
+        /// نسخة احتياطية بصيغة ملفات (mdf + _log.ldf) مثل النسخ اليدوية حتى تقبلها نافذة الاستعادة.
+        /// SQL Server يقفل ملفات القاعدة ما دامت متصلة، لذلك نجعلها Offline لثوانٍ أثناء النسخ
+        /// ثم نعيدها Online دائماً. اسم القاعدة الحقيقي مع AttachDBFilename هو مسار الملف، فنقرؤه من DB_NAME().
         /// </summary>
-        private static async Task CreateDirectBackupAsync(ClinicContext context, string backupPath)
+        private static async Task CreateOfflineCopyBackupAsync(string connectionString, string backupPath)
         {
-            var currentDbPath = GetDatabasePath(context.Database.GetConnectionString());
+            string dbName;
+            string? dataFile = null, logFile = null;
 
-            // إغلاق الاتصالات
-            await context.Database.CloseConnectionAsync();
-            await context.DisposeAsync();
-
-            // تطبيق garbage collection
-            GC.Collect();
-            GC.WaitForPendingFinalizers();
-            GC.Collect();
-
-            // انتظار
-            await Task.Delay(3000);
-
-            // نسخ الملف مع إعادة المحاولة
-            await CopyFileWithRetryAsync(currentDbPath, backupPath);
-
-            // نسخ ملف Log إذا كان موجوداً
-            var logPath = currentDbPath.Replace(".mdf", "_log.ldf");
-            if (File.Exists(logPath))
+            using (var con = new SqlConnection(connectionString))
             {
-                var backupLogPath = backupPath.Replace(".mdf", "_log.ldf");
-                await CopyFileWithRetryAsync(logPath, backupLogPath);
+                await con.OpenAsync();
+                using (var cmd = new SqlCommand("SELECT DB_NAME()", con))
+                    dbName = (string)(await cmd.ExecuteScalarAsync())!;
+                using (var cmd = new SqlCommand("SELECT type, physical_name FROM sys.database_files", con))
+                using (var r = await cmd.ExecuteReaderAsync())
+                {
+                    while (await r.ReadAsync())
+                    {
+                        if (r.GetByte(0) == 0 && dataFile == null) dataFile = r.GetString(1);
+                        else if (r.GetByte(0) == 1 && logFile == null) logFile = r.GetString(1);
+                    }
+                }
+            }
+
+            dataFile ??= GetDatabasePath(connectionString);
+
+            // إغلاق الاتصالات المحفوظة في المجمّع، فهي التي تبقي الملف مقفلاً
+            SqlConnection.ClearAllPools();
+
+            var masterBuilder = new SqlConnectionStringBuilder(connectionString) { InitialCatalog = "master", Pooling = false };
+            masterBuilder.Remove("AttachDbFilename");
+            string quoted = "[" + dbName.Replace("]", "]]") + "]";
+
+            using var master = new SqlConnection(masterBuilder.ConnectionString);
+            await master.OpenAsync();
+
+            // ننتظر حتى 10 ثوانٍ لانتهاء أي عملية جارية قبل إغلاقها
+            using (var cmd = new SqlCommand($"ALTER DATABASE {quoted} SET OFFLINE WITH ROLLBACK AFTER 10 SECONDS", master) { CommandTimeout = 120 })
+                await cmd.ExecuteNonQueryAsync();
+
+            try
+            {
+                await CopyFileWithRetryAsync(dataFile, backupPath);
+                if (!string.IsNullOrEmpty(logFile) && File.Exists(logFile))
+                    await CopyFileWithRetryAsync(logFile, backupPath.Replace(".mdf", "_log.ldf"));
+            }
+            catch
+            {
+                try { if (File.Exists(backupPath)) File.Delete(backupPath); } catch { }
+                throw;
+            }
+            finally
+            {
+                using var online = new SqlCommand($"ALTER DATABASE {quoted} SET ONLINE", master) { CommandTimeout = 120 };
+                await online.ExecuteNonQueryAsync();
             }
         }
 
