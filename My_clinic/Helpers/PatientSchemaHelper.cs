@@ -25,7 +25,10 @@ namespace My_clinic.Helpers
                     "ALTER TABLE dbo.info ALTER COLUMN next_visit NVARCHAR(20) NULL; " +
                     // الموعد القادم الذي حُدد مع كل جلسة (يُعرض على بطاقتها)
                     "IF COL_LENGTH(N'dbo.current_treat', N'next_visit') IS NULL " +
-                    "ALTER TABLE dbo.current_treat ADD next_visit NVARCHAR(20) NULL;");
+                    "ALTER TABLE dbo.current_treat ADD next_visit NVARCHAR(20) NULL; " +
+                    // قواعد بيانات النسخ القديمة لا تحتوي عمود الجنس، فيتعطل تحميل قائمة المرضى
+                    "IF COL_LENGTH(N'dbo.info', N'gender') IS NULL " +
+                    "ALTER TABLE dbo.info ADD gender NVARCHAR(10) NULL;");
             }
             catch (Exception ex)
             {
