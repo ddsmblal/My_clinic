@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
@@ -51,6 +51,13 @@ namespace My_clinic
             PayToothPanel.Visibility = Visibility.Visible;
         }
 
+        /// <summary>رقم المريض: يُستثنى موعده الحالي عند فحص تضارب ساعة الموعد القادم</summary>
+        public int PatientId
+        {
+            get => NextVisitBox.PatientId;
+            set => NextVisitBox.PatientId = value;
+        }
+
         /// <summary>اختار المستخدم إلغاء إنهاء معالجة السن بدل إضافة جلسة</summary>
         public bool UnfinishRequested { get; private set; }
 
@@ -60,7 +67,7 @@ namespace My_clinic
                                   bool isFinished, decimal? toothBalance, DateTime? nextVisit = null)
         {
             InitializeComponent();
-            _originalNextVisit = nextVisit?.Date;
+            _originalNextVisit = nextVisit;
             NextVisitBox.SelectedDate = _originalNextVisit;
             TitleText.Text = $"✔️ إنجاز مرحلة عمل للسن {toothNumber}";
 

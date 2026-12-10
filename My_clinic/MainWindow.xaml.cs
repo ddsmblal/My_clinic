@@ -431,6 +431,7 @@ namespace My_clinic
 
         private void AddPatientButton_Click(object sender, RoutedEventArgs e)
         {
+            FileNumberBox.Text = "";
             FnameBox.Text = "";
             MidnameBox.Text = "";
             LastnameBox.Text = "";
@@ -441,6 +442,7 @@ namespace My_clinic
             AddressBox.Text = "";
             HealthBox.Text = "";
             VisitDateBox.Text = DateTime.Now.ToString("yyyy/MM/dd");
+            NextVisitBox.PatientId = 0;   // مريض جديد: كل المواعيد المحجوزة تُعد تضارباً
             NextVisitBox.SelectedDate = null;
             CycleEditBox.Text = "0";
 
@@ -761,6 +763,12 @@ namespace My_clinic
         /// <summary>فتح ملف المريض المحدد على تبويب صور الأشعة مصفّى على الصور الفوتوغرافية</summary>
         private void ManagePhotos_Click(object sender, RoutedEventArgs e) => OpenSelectedPatientXrays("صورة فوتوغرافية");
 
+        /// <summary>ربط صور بانوراما موجودة في مجلد بأصحابها حسب أسماء الملفات</summary>
+        private void LinkPanoramas_Click(object sender, RoutedEventArgs e)
+        {
+            new PanoramaLinkWindow { Owner = this }.ShowDialog();
+        }
+
         private void OpenSelectedPatientXrays(string? typeFilter)
         {
             if (selectedPatient == null)
@@ -808,6 +816,11 @@ namespace My_clinic
             var settingsWindow = new SystemSettingsWindow();
             settingsWindow.Owner = this;
             settingsWindow.ShowDialog();
+        }
+
+        private void AppointmentSettings_Click(object sender, RoutedEventArgs e)
+        {
+            new AppointmentSettingsWindow { Owner = this }.ShowDialog();
         }
 
         private void ActivateLicense_Click(object sender, RoutedEventArgs e)
@@ -922,10 +935,13 @@ namespace My_clinic
                 {
                     Id = (int?)patient.Id,
                     Name = $"{patient.Fname} {patient.Midname} {patient.Lastname}".Trim(),
-                    Day = TryParseVisitDate(patient.NextVisit, out var next) ? (DateTime?)next.Date : null
+                    Day = TryParseVisitDate(patient.NextVisit, out var next) ? (DateTime?)next.Date : null,
+                    Time = TryParseVisitDate(patient.NextVisit, out var nt) && Helpers.NextVisitHelper.HasTime(nt)
+                        ? (TimeSpan?)nt.TimeOfDay : null
                 })
                 .Where(visit => visit.Day is DateTime d && d >= from && (to == null || d <= to))
-                .OrderBy(visit => visit.Day).ThenBy(visit => visit.Name)
+                // في كل يوم: المواعيد المحددة بساعة أولاً حسب الساعة، ثم بقية المرضى
+                .OrderBy(visit => visit.Day).ThenBy(visit => visit.Time == null).ThenBy(visit => visit.Time).ThenBy(visit => visit.Name)
                 .ToList();
 
             DateTime? previousDay = null;
@@ -938,7 +954,8 @@ namespace My_clinic
                 string header = day == today ? Localization.Loc.T("اليوم")
                     : day == today.AddDays(1) ? Localization.Loc.T("غداً")
                     : $"{Localization.Loc.T(ArabicWeekdays[(int)day.DayOfWeek])} {date}";
-                return new { visit.Id, visit.Name, DayHeader = "📅 " + header, ShowHeader = first };
+                string name = visit.Time is TimeSpan t ? $"🕒 {Helpers.NextVisitHelper.FormatTime(t)}  {visit.Name}" : visit.Name;
+                return new { visit.Id, Name = name, DayHeader = "📅 " + header, ShowHeader = first };
             }).ToList();
 
             NextVisitNames.ItemsSource = rows;
@@ -1060,7 +1077,7 @@ namespace My_clinic
              .Select(i => new
              {
                  Patient = i,
-                 FullName = $"{i.Fname} {i.Midname} {i.Lastname} ------- {i.VisitDate ?? "بدون تاريخ"}"
+                 FullName = $"#{i.Id}   {i.Fname} {i.Midname} {i.Lastname} ------- {i.VisitDate ?? "بدون تاريخ"}"
              })
                 .ToList();
 
@@ -1124,7 +1141,7 @@ namespace My_clinic
         {
             if (SearchBox == null || PatientsList == null) return;
 
-            string search = SearchBox.Text.Trim().Replace(" ", "");
+            string search = NormalizeSearch(SearchBox.Text);
             int recentDays = GetRecentSessionDays();
 
             // فلتر "جلسات خلال" (يعمل مع البحث بالاسم)
@@ -1139,7 +1156,7 @@ namespace My_clinic
                     .Select(i => new
                     {
                         Patient = i,
-                        FullName = $"{i.Fname} {i.Midname} {i.Lastname} ------- آخر جلسة: {recent[i.Id]:yyyy/MM/dd}"
+                        FullName = $"#{i.Id}   {i.Fname} {i.Midname} {i.Lastname} ------- آخر جلسة: {recent[i.Id]:yyyy/MM/dd}"
                     })
                     .ToList();
 
@@ -1155,17 +1172,21 @@ namespace My_clinic
             {
                 PatientsList.ItemsSource = allPatients
                     .OrderByDescending(i => i.Id)
-                    .Select(i => new { Patient = i, FullName = $"{i.Fname} {i.Midname} {i.Lastname}" })
+                    .Select(i => new { Patient = i, FullName = $"#{i.Id}   {i.Fname} {i.Midname} {i.Lastname}" })
                     .ToList();
                 return;
             }
 
+            bool byNumber = IsFileNumberSearch(search);
             PatientsList.ItemsSource = ApplyNameSearch(allPatients, search)
-                .OrderByDescending(i => i.VisitDate)
+                // البحث بالرقم: الرقم المطابق تماماً أولاً ثم بالترتيب التصاعدي
+                .OrderBy(i => byNumber ? (i.Id.ToString() == search ? 0 : 1) : 0)
+                .ThenBy(i => byNumber ? i.Id : 0)
+                .ThenByDescending(i => byNumber ? null : i.VisitDate)
                .Select(i => new
                {
                    Patient = i,
-                   FullName = $"{i.Fname} {i.Midname} {i.Lastname} ------- {i.VisitDate ?? "بدون تاريخ"}"
+                   FullName = $"#{i.Id}   {i.Fname} {i.Midname} {i.Lastname} ------- {i.VisitDate ?? "بدون تاريخ"}"
                })
                 .ToList();
         }
@@ -1173,9 +1194,28 @@ namespace My_clinic
         /// <summary>
         /// البحث بالاسم حسب خيار البحث المختار (بدون بحث = كل القائمة)
         /// </summary>
+        /// <summary>
+        /// نص البحث بدون مسافات وبدون # في أوله، مع تحويل الأرقام العربية (٠-٩) والفارسية إلى 0-9
+        /// لأن لوحة المفاتيح العربية قد تكتب أرقاماً هندية
+        /// </summary>
+        private static string NormalizeSearch(string? text)
+        {
+            var chars = (text ?? "").Trim().Replace(" ", "").TrimStart('#').Select(c =>
+                c >= '٠' && c <= '٩' ? (char)('0' + (c - '٠')) :
+                c >= '۰' && c <= '۹' ? (char)('0' + (c - '۰')) : c);
+            return new string(chars.ToArray());
+        }
+
+        private static bool IsFileNumberSearch(string search) =>
+            search.Length > 0 && search.All(c => c >= '0' && c <= '9');
+
         private IEnumerable<Info> ApplyNameSearch(IEnumerable<Info> source, string search)
         {
             if (string.IsNullOrEmpty(search)) return source;
+
+            // البحث برقم الإضبارة عند كتابة أرقام فقط
+            if (IsFileNumberSearch(search))
+                return source.Where(p => p.Id.ToString().StartsWith(search));
 
             var filtered = source;
 
@@ -1224,6 +1264,7 @@ namespace My_clinic
             ShowPersonalInfo();
 
             // تعبئة الحقول بالبيانات مع التأكد من عدم وجود قيم null
+            FileNumberBox.Text = selectedPatient.Id.ToString();
             FnameBox.Text = selectedPatient.Fname ?? "";
             MidnameBox.Text = selectedPatient.Midname ?? "";
             LastnameBox.Text = selectedPatient.Lastname ?? "";
@@ -1232,6 +1273,7 @@ namespace My_clinic
             AddressBox.Text = selectedPatient.Address ?? "";
             HealthBox.Text = selectedPatient.HealthSt ?? "";
             VisitDateBox.Text = selectedPatient.VisitDate ?? "";
+            NextVisitBox.PatientId = selectedPatient.Id;
             NextVisitBox.SelectedDate = Helpers.NextVisitHelper.Parse(selectedPatient.NextVisit);
             AgeBox.Text = selectedPatient.Age?.ToString() ?? "";
 
@@ -1585,7 +1627,7 @@ namespace My_clinic
                 PatientsList.SelectedItem = new
                 {
                     Patient = patientItem,
-                    FullName = $"{patientItem.Fname} {patientItem.Midname} {patientItem.Lastname}"
+                    FullName = $"#{patientItem.Id}   {patientItem.Fname} {patientItem.Midname} {patientItem.Lastname}"
                 };
             }
             UpdateCycleCombo();
@@ -1765,7 +1807,7 @@ namespace My_clinic
                     PatientsList.SelectedItem = new
                     {
                         Patient = patientItem,
-                        FullName = $"{patientItem.Fname} {patientItem.Midname} {patientItem.Lastname}"
+                        FullName = $"#{patientItem.Id}   {patientItem.Fname} {patientItem.Midname} {patientItem.Lastname}"
                     };
                 }
                 UpdateCycleCombo();
@@ -1960,6 +2002,7 @@ namespace My_clinic
 
         private void ClearPatientFields()
         {
+            FileNumberBox.Text = "";
             FnameBox.Text = "";
             MidnameBox.Text = "";
             LastnameBox.Text = "";

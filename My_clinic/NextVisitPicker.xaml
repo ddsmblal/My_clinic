@@ -40,6 +40,11 @@
         <DatePicker x:Name="Picker" Width="140" Height="30" FontSize="14" Foreground="#1F2937" Background="White"
                     VerticalContentAlignment="Center"
                     SelectedDateChanged="Picker_SelectedDateChanged"/>
+        <!-- ساعة الموعد: الأوقات المحجوزة لمرضى آخرين في اليوم نفسه تظهر معطلة -->
+        <ComboBox x:Name="TimeCombo" Width="125" Height="30" Margin="4,0,0,0" FontSize="14"
+                  VerticalContentAlignment="Center" IsEnabled="False" MaxDropDownHeight="320"
+                  DropDownOpened="TimeCombo_DropDownOpened" SelectionChanged="TimeCombo_SelectionChanged"
+                  ToolTip="ساعة الموعد (الأوقات المحجوزة لمرضى آخرين لا يمكن اختيارها)"/>
         <Button Content="+أسبوع" Tag="7" Style="{StaticResource Chip}" Click="Quick_Click"/>
         <Button Content="+أسبوعين" Tag="14" Style="{StaticResource Chip}" Click="Quick_Click"/>
         <Button Content="+شهر" Tag="month" Style="{StaticResource Chip}" Click="Quick_Click"/>

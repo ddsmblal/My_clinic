@@ -832,23 +832,55 @@ namespace My_clinic
             bool isDate = field.EndsWith("Date");
             if (field == "SessionNextVisitDate")
             {
-                // الموعد القادم المحفوظ مع الجلسة: تقويم + زر إزالة، يُحفظ فور الاختيار
+                // الموعد القادم المحفوظ مع الجلسة: تقويم + ساعة (الأوقات المحجوزة معطلة) + حفظ + إزالة
                 DateTime? currentNext = Helpers.NextVisitHelper.Parse(GetProp(item, "NextVisit") as string);
+                TimeSpan? currentTime = currentNext is DateTime cn && Helpers.NextVisitHelper.HasTime(cn) ? cn.TimeOfDay : null;
                 var nextCalendar = new Calendar
                 {
-                    SelectedDate = currentNext,
+                    SelectedDate = currentNext?.Date,
                     DisplayDate = currentNext ?? DateTime.Today
                 };
+                var timeCombo = new ComboBox { Margin = new Thickness(0, 6, 0, 0), Height = 30, FontSize = 14, MaxDropDownHeight = 300 };
+                NextVisitPicker.FillTimeItems(timeCombo, nextCalendar.SelectedDate, currentTime, patientInfo.Id, true);
                 nextCalendar.SelectedDatesChanged += (_, __) =>
                 {
-                    if (nextCalendar.SelectedDate is not DateTime picked) return;
-                    popup.IsOpen = false;
-                    SaveInlineEdit(field, id, Helpers.NextVisitHelper.Format(picked)!);
+                    var keep = (timeCombo.SelectedItem as ComboBoxItem)?.Tag as TimeSpan?;
+                    NextVisitPicker.FillTimeItems(timeCombo, nextCalendar.SelectedDate, keep, patientInfo.Id, true);
+                    // الساعة السابقة محجوزة في اليوم الجديد: تُترك بدون ساعة
+                    if ((timeCombo.SelectedItem as ComboBoxItem)?.IsEnabled == false) timeCombo.SelectedIndex = 0;
                 };
                 nextCalendar.PreviewMouseUp += (_, __) => { if (Mouse.Captured is System.Windows.Controls.Primitives.CalendarItem) Mouse.Capture(null); };
 
+                var saveNext = new Button
+                {
+                    Content = "✔ حفظ الموعد",
+                    Margin = new Thickness(0, 6, 0, 0),
+                    Padding = new Thickness(10, 4, 10, 4),
+                    Foreground = Brushes.White,
+                    Background = new SolidColorBrush(Color.FromRgb(0x05, 0x96, 0x69)),
+                    BorderThickness = new Thickness(0),
+                    Cursor = Cursors.Hand
+                };
+                saveNext.Click += (_, __) =>
+                {
+                    if (nextCalendar.SelectedDate is not DateTime picked) return;
+                    var time = (timeCombo.SelectedItem as ComboBoxItem)?.Tag as TimeSpan?;
+                    var when = picked.Date + (time ?? TimeSpan.Zero);
+                    if (Helpers.NextVisitHelper.FindConflict(when, patientInfo.Id) is string other)
+                    {
+                        MessageBox.Show(
+                            $"الساعة {Helpers.NextVisitHelper.FormatTime(when.TimeOfDay)} محجوزة في هذا اليوم للمريض {other}.\nاختر ساعة أخرى.",
+                            "موعد محجوز", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+                    popup.IsOpen = false;
+                    SaveInlineEdit(field, id, Helpers.NextVisitHelper.Format(when)!);
+                };
+
                 var panel = new StackPanel();
                 panel.Children.Add(nextCalendar);
+                panel.Children.Add(timeCombo);
+                panel.Children.Add(saveNext);
                 if (currentNext != null)
                 {
                     var remove = new Button
@@ -1202,7 +1234,7 @@ namespace My_clinic
             }
 
             var dialog = new QuickSessionDialog(toothNumber, cycle, names, finished, balance,
-                                                HeaderNextVisit.SelectedDate) { Owner = this };
+                                                HeaderNextVisit.SelectedDate) { Owner = this, PatientId = patientInfo.Id };
             if (dialog.ShowDialog() != true) return;
 
             if (dialog.UnfinishRequested)
@@ -1272,7 +1304,7 @@ namespace My_clinic
             }
 
             var dialog = new QuickSessionDialog(teeth, clickedTooth, cycle, names, balance,
-                                                HeaderNextVisit.SelectedDate) { Owner = this };
+                                                HeaderNextVisit.SelectedDate) { Owner = this, PatientId = patientInfo.Id };
             if (dialog.ShowDialog() != true) return;
 
             string name = Localization.Loc.ToStored(dialog.SessionName);
@@ -1987,6 +2019,8 @@ namespace My_clinic
 
             // الموعد القادم في رأس الصفحة: يُحفظ فور تغييره
             // ونفس القيمة في بطاقتي "إضافة جلسة" و"تعديل الجلسة"؛ تغيير أي منها يُحفظ ويحدّث البقية
+            foreach (var picker in NextVisitPickers)
+                picker.PatientId = patient.Id;   // موعده الحالي لا يُعد تضارباً مع نفسه
             ShowNextVisit(Helpers.NextVisitHelper.Parse(patient.NextVisit));
             foreach (var picker in NextVisitPickers)
                 picker.DateChanged += NextVisitPicker_DateChanged;

@@ -355,9 +355,11 @@
                 <MenuItem Header="📊 عرض كشف حساب" Click="ShowAccountStatement_Click"/>
                 <MenuItem Header="🩻 إدارة صور الأشعة" Click="ManageXrays_Click"/>
                 <MenuItem Header="📸 إدارة الصور الفوتوغرافية" Click="ManagePhotos_Click"/>
+                <MenuItem Header="🔗 ربط صور البانوراما من مجلد" Click="LinkPanoramas_Click"/>
             </MenuItem>
             <MenuItem Header="الإعدادات">
                 <MenuItem Header="⚙️ إعدادات الأسعار العامة" Click="SystemSettings_Click"/>
+                <MenuItem Header="🕒 إعدادات المواعيد" Click="AppointmentSettings_Click"/>
                 <MenuItem x:Name="LanguageMenuItem" Header="🌐 English" Click="LanguageMenuItem_Click"/>
                 <MenuItem Header="🔑 تفعيل النسخة الكاملة" Click="ActivateLicense_Click"/>
                 <Separator/>
@@ -649,6 +651,10 @@
 
                         <TextBlock Text="الهاتف:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
                         <TextBox x:Name="LinephoneBox" Grid.Row="3" Grid.Column="1" TextChanged="PatientFields_TextChanged"/>
+
+                        <TextBlock Text="رقم الإضبارة:" Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
+                        <TextBox x:Name="FileNumberBox" Grid.Row="3" Grid.Column="3" IsReadOnly="True" Focusable="False"
+                                 FontWeight="Bold" Background="#F3F4F6" ToolTip="رقم إضبارة المريض (يُعطى تلقائياً عند الحفظ)"/>
 
                         <TextBlock Text="العنوان:" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" FontWeight="Medium" FontSize="15"/>
                         <TextBox x:Name="AddressBox" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" TextChanged="PatientFields_TextChanged"/>
