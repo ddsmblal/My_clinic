@@ -1,4 +1,4 @@
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using My_clinic.Models;
 using System;
 using System.Collections.Generic;
@@ -283,7 +283,7 @@ namespace My_clinic
                         alt = !alt;
                         bool endStage = PatientDetailsWindow.IsEndStage(s.CurrentTreat1);
                         row.Cells.Add(Cell(FormatDate(s.TreatDate), center: true));
-                        row.Cells.Add(Cell(s.ToothNumber?.ToString() ?? "-", center: true));
+                        row.Cells.Add(Cell(s.ToothNumber == null ? "-" : Helpers.JawSession.Label(s.ToothNumber), center: true));
                         row.Cells.Add(Cell(CleanName(s.CurrentTreat1, "دفعة") + (endStage ? "  (إنهاء ✓)" : ""),
                             foreground: endStage ? Done : null));
                         row.Cells.Add(Cell($"{s.PaidAmount ?? 0:N0}", center: true));

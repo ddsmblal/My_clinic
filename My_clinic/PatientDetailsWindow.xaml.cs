@@ -192,7 +192,17 @@ namespace My_clinic
             foreach (var s in sessions
                          .OrderBy(s => DateTime.TryParse(s.TreatDate, out var d) ? d : DateTime.MaxValue)
                          .ThenBy(s => s.Id))
-                For(s.ToothNumber!.Value).Done.Add(new ToothHistoryEntry(s.CurrentTreat1 ?? "", s.TreatDate, s.PaidAmount, s.Cycle));
+            {
+                // جلسة على فك كامل (تقويم / إعادة تأهيل) تظهر في تلميح كل سن من أسنان الفك
+                if (Helpers.JawSession.IsJaw(s.ToothNumber))
+                {
+                    string jawName = $"{s.CurrentTreat1} ({Helpers.JawSession.Label(s.ToothNumber)})";
+                    foreach (int tooth in Helpers.JawSession.Teeth(s.ToothNumber!.Value))
+                        For(tooth).Done.Add(new ToothHistoryEntry(jawName, s.TreatDate, s.PaidAmount, s.Cycle));
+                }
+                else
+                    For(s.ToothNumber!.Value).Done.Add(new ToothHistoryEntry(s.CurrentTreat1 ?? "", s.TreatDate, s.PaidAmount, s.Cycle));
+            }
 
             return result;
         }
@@ -936,7 +946,7 @@ namespace My_clinic
                     "TreatmentPrice" => Convert.ToDecimal(GetProp(item, "Price") ?? 0m).ToString("0.##"),
                     "SessionPaid" => GetProp(item, "PaidAmount")?.ToString() ?? "",
                     "TreatmentTooth" => GetProp(item, "Tooth") as string ?? "",
-                    "SessionTooth" => GetProp(item, "ToothNumber")?.ToString() ?? "",
+                    "SessionTooth" => Helpers.JawSession.Label(GetProp(item, "ToothNumber") as int?),
                     "TreatmentCycle" => GetProp(item, "Cycle")?.ToString() ?? "",
                     _ => ""
                 };
@@ -1081,7 +1091,8 @@ namespace My_clinic
                     case "SessionTooth":
                         // الجلسة يمكن أن تكون بدون سن (مثل التنظيف)
                         if (string.IsNullOrWhiteSpace(value)) { s.ToothNumber = null; break; }
-                        if (!IsValidToothNumber(value, out var sTooth)) { WarnInline(ToothNumberHint + "\nأو اتركه فارغاً لجلسة بدون سن."); return false; }
+                        if (Helpers.JawSession.KeyOf(value) is int jawKey) { s.ToothNumber = jawKey; break; }
+                        if (!IsValidToothNumber(value, out var sTooth)) { WarnInline(ToothNumberHint + "\nأو اكتب: الفكين / فك علوي / فك سفلي، أو اتركه فارغاً لجلسة بدون سن."); return false; }
                         s.ToothNumber = sTooth;
                         break;
                 }
@@ -1218,6 +1229,19 @@ namespace My_clinic
 
             if (!TryGetSelectedCycle(out int cycle)) return;
 
+            // السن ضمن معالجة على فك كامل (تقويم / إعادة تأهيل): هل الجلسة للفك أم لهذا السن فقط؟
+            var jawTreatments = JawTreatmentsCovering(toothNumber, cycle);
+            if (jawTreatments.Count > 0)
+            {
+                int? target = AskSessionTarget(toothNumber, jawTreatments);
+                if (target == null) return;
+                if (Helpers.JawSession.IsJaw(target))
+                {
+                    OpenJawSession(target.Value, cycle, jawTreatments[target.Value]);
+                    return;
+                }
+            }
+
             bool finished = GetFinishedTeeth().Contains((toothNumber, cycle));
             decimal? balance = GetToothBalances().TryGetValue((toothNumber, cycle), out var b) ? b : null;
 
@@ -1266,6 +1290,122 @@ namespace My_clinic
             }
 
             // الموعد القادم المختار في نافذة الجلسة: يُحفظ ويُحدَّث في رأس الصفحة
+            if (dialog.NextVisitChanged)
+            {
+                SaveNextVisit(dialog.NextVisit);
+                ShowNextVisit(dialog.NextVisit);
+            }
+
+            LoadTreatmentsAndTeethImages(cycle);
+            UpdateFinancialSummary();
+        }
+
+        /// <summary>
+        /// معالجات الفك في هذه الدورة التي تشمل السن، مجمعة حسب رمز الفك (100/101/102) مع أسماء المعالجات
+        /// </summary>
+        private Dictionary<int, List<string>> JawTreatmentsCovering(int toothNumber, int cycle)
+        {
+            var result = new Dictionary<int, List<string>>();
+            using var context = App.ServiceProvider.GetService<ClinicContext>()!;
+            var jawNames = Helpers.JawSession.Names.Values.ToList();
+            var rows = context.Treatments
+                .Where(t => t.Pid == patientInfo.Id && t.Cycle == cycle && t.Tooth != null)
+                .Select(t => new { t.Tooth, t.Treatment1 })
+                .ToList();
+            foreach (var t in rows)
+            {
+                if (Helpers.JawSession.KeyOf(t.Tooth) is not int key || !Helpers.JawSession.Covers(key, toothNumber)) continue;
+                if (!result.TryGetValue(key, out var names)) result[key] = names = new List<string>();
+                names.Add(Localization.Loc.Data(t.Treatment1 ?? ""));
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// اختيار مكان تسجيل الجلسة عندما يكون السن ضمن معالجة فك: على الفك كاملاً (الافتراضي) أو على السن فقط.
+        /// يُرجع رمز الفك أو رقم السن، أو null عند الإلغاء
+        /// </summary>
+        private int? AskSessionTarget(int toothNumber, Dictionary<int, List<string>> jawTreatments)
+        {
+            int? result = null;
+            var panel = new StackPanel { Margin = new Thickness(18) };
+            panel.Children.Add(new TextBlock
+            {
+                Text = Localization.Loc.T($"السن {toothNumber} ضمن معالجة على الفك. أين تُسجَّل جلسة العمل؟"),
+                FontSize = 16, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 12)
+            });
+
+            var win = new Window
+            {
+                Title = Localization.Loc.T("تسجيل جلسة عمل"), Width = 460, SizeToContent = SizeToContent.Height,
+                ResizeMode = ResizeMode.NoResize, WindowStartupLocation = WindowStartupLocation.CenterOwner, Owner = this,
+                FlowDirection = FlowDirection.RightToLeft, ShowInTaskbar = false, Content = panel,
+                Background = new SolidColorBrush(Color.FromRgb(0xF5, 0xF7, 0xFA))
+            };
+
+            Button Choice(string title, string detail, int value, bool primary)
+            {
+                var content = new StackPanel();
+                content.Children.Add(new TextBlock { Text = title, FontSize = 15, FontWeight = FontWeights.Bold });
+                if (detail.Length > 0)
+                    content.Children.Add(new TextBlock { Text = detail, FontSize = 12, Opacity = 0.85, TextWrapping = TextWrapping.Wrap });
+                var button = new Button
+                {
+                    Content = content, Padding = new Thickness(12, 8, 12, 8), Margin = new Thickness(0, 0, 0, 8),
+                    HorizontalContentAlignment = HorizontalAlignment.Right, Cursor = Cursors.Hand, IsDefault = primary,
+                    Background = primary ? new SolidColorBrush(Color.FromRgb(0x4F, 0x46, 0xE5)) : Brushes.White,
+                    Foreground = primary ? Brushes.White : new SolidColorBrush(Color.FromRgb(0x1F, 0x29, 0x37)),
+                    BorderBrush = new SolidColorBrush(Color.FromRgb(0xC7, 0xD2, 0xFE))
+                };
+                button.Click += (_, __) => { result = value; win.DialogResult = true; };
+                return button;
+            }
+
+            bool first = true;
+            foreach (var kv in jawTreatments.OrderBy(k => k.Key))
+            {
+                string names = string.Join("، ", kv.Value.Distinct());
+                panel.Children.Add(Choice(Localization.Loc.T($"😁 على {Helpers.JawSession.Names[kv.Key]}"), names, kv.Key, first));
+                first = false;
+            }
+            panel.Children.Add(Choice(Localization.Loc.T($"🦷 على السن {toothNumber} فقط"), "", toothNumber, false));
+            panel.Children.Add(new Button
+            {
+                Content = Localization.Loc.T("إلغاء"), IsCancel = true, Width = 100, Height = 32,
+                HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 4, 0, 0)
+            });
+
+            return win.ShowDialog() == true ? result : null;
+        }
+
+        /// <summary>
+        /// جلسة عمل على فك كامل (تقويم / إعادة تأهيل): جلسة واحدة برمز الفك بدل رقم سن،
+        /// فلا تُسجل على السن الذي نُقر عليه ولا تتكرر على كل أسنان الفك
+        /// </summary>
+        private void OpenJawSession(int jawKey, int cycle, List<string> treatmentNames)
+        {
+            string jaw = Helpers.JawSession.Names[jawKey];
+            var dialog = new QuickSessionDialog(jawKey, cycle, treatmentNames.Distinct(), false, null,
+                                                HeaderNextVisit.SelectedDate) { Owner = this, PatientId = patientInfo.Id };
+            dialog.TitleText.Text = Localization.Loc.T($"✔️ إنجاز مرحلة عمل على {jaw}");
+            if (dialog.ShowDialog() != true || dialog.UnfinishRequested) return;
+
+            using (var context = App.ServiceProvider.GetService<ClinicContext>()!)
+            {
+                string name = Localization.Loc.ToStored(dialog.SessionName);
+                context.CurrentTreats.Add(new CurrentTreat
+                {
+                    Pid = patientInfo.Id,
+                    Cycle = cycle,
+                    ToothNumber = jawKey,
+                    CurrentTreat1 = dialog.IsEndStage ? AddEndStage(name) : name,
+                    PaidAmount = dialog.PaidAmount,
+                    TreatDate = dialog.TreatDate,
+                    NextVisit = SessionNextVisitValue(dialog.NextVisit)
+                });
+                context.SaveChanges();
+            }
+
             if (dialog.NextVisitChanged)
             {
                 SaveNextVisit(dialog.NextVisit);
@@ -1810,7 +1950,7 @@ namespace My_clinic
             editingSessionId = selected.Id;
 
             // ملء بيانات التعديل
-            EditSessionToothTextBox.Text = selected.ToothNumber?.ToString() ?? "";
+            EditSessionToothTextBox.Text = Helpers.JawSession.Label((int?)selected.ToothNumber);
             EditSessionNameTextBox.Text = Localization.Loc.Data(selected.CurrentTreat1);
             EditSessionPayTextBox.Text = selected.PaidAmount?.ToString() ?? "";
             EditSessionDatePicker.SetStamp(selected.TreatDate);
@@ -3203,7 +3343,7 @@ namespace My_clinic
             editingSessionId = selected.Id;
 
             // ملء بيانات التعديل
-            EditSessionToothTextBox.Text = selected.ToothNumber?.ToString() ?? "";
+            EditSessionToothTextBox.Text = Helpers.JawSession.Label((int?)selected.ToothNumber);
             EditSessionNameTextBox.Text = Localization.Loc.Data(selected.CurrentTreat1);
             EditSessionPayTextBox.Text = selected.PaidAmount?.ToString() ?? "";
             EditSessionDatePicker.SetStamp(selected.TreatDate);
@@ -3275,7 +3415,7 @@ namespace My_clinic
             int selectedCycle = (int)CycleComboBox.SelectedItem;
             if (selectedCycle == 0) return;
 
-            int? toothNumber = int.TryParse(ToothTextBox.Text.Trim(), out int tn) ? tn : (int?)null;
+            int? toothNumber = Helpers.JawSession.TryParse(ToothTextBox.Text, out int tn) ? tn : (int?)null;
             string sessionName = Localization.Loc.ToStored(SessionNameTextBox.Text.Trim());
             // خيار end stage: إضافة العبارة إلى آخر اسم الجلسة (مثلاً "حشوة تجميلية end stage")
             if (EndStageCheckBox.IsChecked == true)
@@ -3393,7 +3533,7 @@ namespace My_clinic
             }
 
             // حفظ التعديلات
-            session.ToothNumber = int.TryParse(EditSessionToothTextBox.Text.Trim(), out int tn) ? tn : (int?)null;
+            session.ToothNumber = Helpers.JawSession.TryParse(EditSessionToothTextBox.Text, out int tn) ? tn : (int?)null;
             session.CurrentTreat1 = Localization.Loc.ToStored(EditSessionNameTextBox.Text.Trim());
             session.PaidAmount = int.TryParse(EditSessionPayTextBox.Text.Trim(), out int payVal) ? payVal : (int?)null;
             session.TreatDate = newDate;
@@ -3456,7 +3596,7 @@ namespace My_clinic
         {
             if (CurrentTreatListView.SelectedItem == null) return;
             dynamic selected = CurrentTreatListView.SelectedItem;
-            ToothTextBox.Text = selected.ToothNumber?.ToString() ?? "";
+            ToothTextBox.Text = Helpers.JawSession.Label((int?)selected.ToothNumber);
             SelectedCycleTextBox.Text = selected.Cycle?.ToString() ?? "";
         }
 

@@ -128,7 +128,7 @@ namespace My_clinic
                         p.Pid,
                         p.TreatDate!.Trim(),
                         payers.TryGetValue(p.Pid, out var n) ? n : $"#{p.Pid}",
-                        p.ToothNumber is int t && t > 0 ? t.ToString() : "",
+                        p.ToothNumber is int t && t > 0 ? Helpers.JawSession.Label(t) : "",
                         p.CurrentTreat1?.Trim() ?? "",
                         p.Cycle,
                         p.PaidAmount ?? 0))

@@ -1516,3 +1516,9 @@ f فيسبوك	f Facebook
 ⚪ موجودة سابقاً عند المريض بنفس وقت التصوير ({0}): لن تُضاف مرة أخرى، تُحذف فقط إلى سلة المحذوفات	⚪ Already in the patient's file with the same capture time ({0}): not added again, only sent to the Recycle Bin
 حذف {0} صورة موجودة سابقاً عند أصحابها	Delete {0} images already in their patients' files
 هل تريد فتح هذا المجلد؟	Do you want to open this folder?
+السن {0} ضمن معالجة على الفك. أين تُسجَّل جلسة العمل؟	Tooth {0} is part of a jaw treatment. Where should the work session be recorded?
+تسجيل جلسة عمل	Record a work session
+😁 على {0}	😁 On {0}
+🦷 على السن {0} فقط	🦷 On tooth {0} only
+✔️ إنجاز مرحلة عمل على {0}	✔️ Complete a work stage on {0}
+أو اكتب: الفكين / فك علوي / فك سفلي، أو اتركه فارغاً لجلسة بدون سن.	Or type: الفكين / فك علوي / فك سفلي, or leave it empty for a session without a tooth.

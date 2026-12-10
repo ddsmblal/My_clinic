@@ -4,6 +4,7 @@
         xmlns:conv="clr-namespace:My_clinic"
         xmlns:loc="clr-namespace:My_clinic.Localization"
         xmlns:local="clr-namespace:My_clinic"
+        xmlns:helpers="clr-namespace:My_clinic.Helpers"
 
         Title="ملف المريض - عيادة الأسنان"
         Height="1000"
@@ -17,6 +18,7 @@
     <Window.Resources>
         <local:FilePathToImageConverter x:Key="FileToImage"/>
         <conv:ToothToBrushConverter x:Key="ToothToBrushConverter"/>
+        <helpers:SessionToothLabelConverter x:Key="SessionToothLabel"/>
 
         <!-- الألوان الأساسية -->
         <SolidColorBrush x:Key="PrimaryColor" Color="#667eea"/>
@@ -516,7 +518,7 @@
                                         Background="#40FFFFFF"
                                         CornerRadius="20"
                                         Padding="12,8">
-                                            <TextBlock Text="{Binding ToothNumber, StringFormat='🦷 السن {0}', TargetNullValue='🦷 بدون سن'}"
+                                            <TextBlock Text="{Binding ToothNumber, Converter={StaticResource SessionToothLabel}}"
                                               Style="{StaticResource InlineEditableText}" Tag="SessionTooth"
                                               Foreground="White"
                                               FontWeight="Bold"

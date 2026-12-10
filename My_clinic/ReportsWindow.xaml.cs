@@ -116,7 +116,7 @@ namespace My_clinic
                     PatientId = p.Pid,
                     اسم_المريض = patientNames.TryGetValue(p.Pid, out var name) ? name : "غير محدد",
                     التاريخ = p.TreatDate,
-                    السن = p.ToothNumber,
+                    السن = Helpers.JawSession.Label(p.ToothNumber),
                     المعالجة = p.CurrentTreat1,
                     المبلغ_المقبوض = p.PaidAmount ?? 0,
                     الدورة = p.Cycle
