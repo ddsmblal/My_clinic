@@ -1,0 +1,310 @@
+{
+  "enabled": true,
+  "drugs": [
+    {
+      "id": "amoxicillin-500-mg",
+      "category": "مضادات حيوية",
+      "name": "Amoxicillin 500 mg",
+      "usage": "كبسولة 3 مرات يومياً لمدة 5 أيام، ومراجعة بعد 3 أيام",
+      "qty": "15 كبسولة",
+      "brands": {
+        "*": [
+          "Amoxil 500 mg"
+        ]
+      }
+    },
+    {
+      "id": "phenoxymethylpenicillin-penicillin-v-250",
+      "category": "مضادات حيوية",
+      "name": "Phenoxymethylpenicillin (Penicillin V) 250 mg",
+      "usage": "حبتان 4 مرات يومياً قبل الطعام بنصف ساعة لمدة 5 أيام",
+      "qty": "40 حبة"
+    },
+    {
+      "id": "amoxicillin-clavulanic-acid-1-g",
+      "category": "مضادات حيوية",
+      "name": "Amoxicillin + Clavulanic acid 1 g",
+      "usage": "حبة كل 12 ساعة بعد الطعام لمدة 7 أيام",
+      "qty": "علبة واحدة",
+      "brands": {
+        "*": [
+          "Augmentin 1 g"
+        ]
+      }
+    },
+    {
+      "id": "amoxicillin-clavulanic-acid-625-mg",
+      "category": "مضادات حيوية",
+      "name": "Amoxicillin + Clavulanic acid 625 mg",
+      "usage": "حبة كل 8 ساعات بعد الطعام لمدة 7 أيام",
+      "qty": "علبة واحدة",
+      "brands": {
+        "*": [
+          "Augmentin 625 mg"
+        ]
+      }
+    },
+    {
+      "id": "metronidazole-400-mg",
+      "category": "مضادات حيوية",
+      "name": "Metronidazole 400 mg",
+      "usage": "حبة 3 مرات يومياً لمدة 5 أيام. يُمنع الكحول أثناء العلاج و48 ساعة بعده",
+      "qty": "15 حبة",
+      "brands": {
+        "*": [
+          "Flagyl 400 mg"
+        ]
+      }
+    },
+    {
+      "id": "clarithromycin-500-mg",
+      "category": "مضادات حيوية",
+      "name": "Clarithromycin 500 mg",
+      "usage": "حبة مرتين يومياً لمدة 5 أيام (خط ثانٍ)",
+      "qty": "10 حبات",
+      "brands": {
+        "*": [
+          "Klacid 500 mg"
+        ]
+      }
+    },
+    {
+      "id": "clindamycin-300-mg",
+      "category": "مضادات حيوية",
+      "name": "Clindamycin 300 mg",
+      "usage": "كبسولة 4 مرات يومياً مع كأس ماء لمدة 5 أيام (خط ثانٍ). يُوقف فوراً إن حدث إسهال",
+      "qty": "20 كبسولة",
+      "brands": {
+        "*": [
+          "Dalacin C 300 mg"
+        ]
+      }
+    },
+    {
+      "id": "azithromycin-250-mg",
+      "category": "مضادات حيوية",
+      "name": "Azithromycin 250 mg",
+      "usage": "حبتان (500 ملغ) في اليوم الأول، ثم حبة يومياً لمدة 4 أيام",
+      "qty": "6 حبات",
+      "brands": {
+        "*": [
+          "Zithromax 250 mg"
+        ]
+      }
+    },
+    {
+      "id": "cefalexin-500-mg",
+      "category": "مضادات حيوية",
+      "name": "Cefalexin 500 mg",
+      "usage": "كبسولة 4 مرات يومياً لمدة 5 أيام",
+      "qty": "20 كبسولة",
+      "brands": {
+        "*": [
+          "Keflex 500 mg"
+        ]
+      }
+    },
+    {
+      "id": "ibuprofen-400-mg",
+      "category": "مسكنات ومضادات التهاب",
+      "name": "Ibuprofen 400 mg",
+      "usage": "حبة 4 مرات يومياً بعد الطعام، لمدة 5 أيام كحد أقصى",
+      "qty": "20 حبة",
+      "brands": {
+        "*": [
+          "Brufen 400 mg"
+        ]
+      }
+    },
+    {
+      "id": "paracetamol-500-mg",
+      "category": "مسكنات ومضادات التهاب",
+      "name": "Paracetamol 500 mg",
+      "usage": "حبتان 4 مرات يومياً عند الألم، لا تتجاوز 8 حبات في اليوم",
+      "qty": "40 حبة",
+      "brands": {
+        "*": [
+          "Panadol 500 mg"
+        ]
+      }
+    },
+    {
+      "id": "diclofenac-potassium-50-mg",
+      "category": "مسكنات ومضادات التهاب",
+      "name": "Diclofenac potassium 50 mg",
+      "usage": "حبة كل 8 ساعات بعد الطعام لمدة 3 أيام",
+      "qty": "علبة واحدة",
+      "brands": {
+        "*": [
+          "Cataflam 50 mg"
+        ]
+      }
+    },
+    {
+      "id": "naproxen-500-mg",
+      "category": "مسكنات ومضادات التهاب",
+      "name": "Naproxen 500 mg",
+      "usage": "حبة كل 12 ساعة بعد الطعام عند الألم",
+      "qty": "علبة واحدة",
+      "brands": {
+        "*": [
+          "Naprosyn 500 mg"
+        ]
+      }
+    },
+    {
+      "id": "ketoprofen-100-mg",
+      "category": "مسكنات ومضادات التهاب",
+      "name": "Ketoprofen 100 mg",
+      "usage": "حبة كل 12 ساعة بعد الطعام عند الألم",
+      "qty": "علبة واحدة",
+      "brands": {
+        "*": [
+          "Profenid 100 mg"
+        ]
+      }
+    },
+    {
+      "id": "prednisolone-5-mg",
+      "category": "ستيروئيدات",
+      "name": "Prednisolone 5 mg",
+      "usage": "حسب توجيه الطبيب، بعد الطعام",
+      "qty": "علبة واحدة"
+    },
+    {
+      "id": "dexamethasone-4-mg",
+      "category": "ستيروئيدات",
+      "name": "Dexamethasone 4 mg",
+      "usage": "حسب توجيه الطبيب",
+      "qty": "علبة واحدة"
+    },
+    {
+      "id": "chlorhexidine-0-2-mouthwash",
+      "category": "غسولات فموية",
+      "name": "Chlorhexidine 0.2% mouthwash",
+      "usage": "مضمضة بـ 10 مل لمدة دقيقة مرتين يومياً ثم بصقها، وبفاصل 30 دقيقة عن معجون الأسنان",
+      "qty": "300 مل",
+      "brands": {
+        "*": [
+          "Corsodyl 0.2% mouthwash"
+        ]
+      }
+    },
+    {
+      "id": "benzydamine-mouthwash",
+      "category": "غسولات فموية",
+      "name": "Benzydamine mouthwash",
+      "usage": "مضمضة بـ 15 مل كل 3 ساعات عند الحاجة، دون بلع",
+      "qty": "عبوة واحدة",
+      "brands": {
+        "*": [
+          "Difflam mouthwash",
+          "Tantum Verde mouthwash"
+        ]
+      }
+    },
+    {
+      "id": "salt-water-rinse",
+      "category": "غسولات فموية",
+      "name": "مضمضة بماء دافئ وملح",
+      "usage": "نصف ملعقة صغيرة ملح في كأس ماء دافئ، مضمضة لطيفة 3 مرات يومياً بدءاً من اليوم التالي",
+      "qty": ""
+    },
+    {
+      "id": "miconazole-oral-gel-20-mg-g",
+      "category": "مضادات فطريات وفيروسات",
+      "name": "Miconazole oral gel 20 mg/g",
+      "usage": "مقدار حبة البازلاء بعد الطعام 4 مرات يومياً، ويستمر 7 أيام بعد زوال الآفات. يُمنع مع الوارفارين والستاتين",
+      "qty": "أنبوب 15 غ",
+      "brands": {
+        "*": [
+          "Daktarin oral gel 20 mg/g"
+        ]
+      }
+    },
+    {
+      "id": "nystatin-oral-suspension-100-000-units-m",
+      "category": "مضادات فطريات وفيروسات",
+      "name": "Nystatin oral suspension 100,000 units/ml",
+      "usage": "1 مل بعد الطعام 4 مرات يومياً لمدة 7 أيام: يُبقى قرب الآفة 5 دقائق ثم يُبلع، ويستمر 48 ساعة بعد الشفاء",
+      "qty": "30 مل",
+      "brands": {
+        "*": [
+          "Mycostatin oral suspension 100,000 units/ml"
+        ]
+      }
+    },
+    {
+      "id": "fluconazole-50-mg",
+      "category": "مضادات فطريات وفيروسات",
+      "name": "Fluconazole 50 mg",
+      "usage": "4 كبسولات (200 ملغ) مرة واحدة في اليوم الأول، ثم كبسولتان يومياً حتى إتمام 7 أيام. يُمنع مع الوارفارين والستاتين",
+      "qty": "16 كبسولة",
+      "brands": {
+        "*": [
+          "Diflucan 50 mg"
+        ]
+      }
+    },
+    {
+      "id": "acyclovir-cream-5",
+      "category": "مضادات فطريات وفيروسات",
+      "name": "Acyclovir cream 5%",
+      "usage": "يُدهن على القرحة 5 مرات يومياً لمدة 5 أيام",
+      "qty": "أنبوب واحد",
+      "brands": {
+        "*": [
+          "Zovirax cream 5%"
+        ]
+      }
+    },
+    {
+      "id": "triamcinolone-oral-paste-0-1",
+      "category": "مراهم وجل موضعي",
+      "name": "Triamcinolone oral paste 0.1%",
+      "usage": "طبقة رقيقة على القرحة 2 إلى 3 مرات يومياً بعد الطعام",
+      "qty": "أنبوب واحد",
+      "brands": {
+        "*": [
+          "Kenalog in Orabase 0.1%"
+        ]
+      }
+    },
+    {
+      "id": "choline-salicylate-oral-gel",
+      "category": "مراهم وجل موضعي",
+      "name": "Choline salicylate oral gel",
+      "usage": "يُدهن على المنطقة المؤلمة كل 3 ساعات عند الحاجة (ليس لمن هم دون 16 سنة)",
+      "qty": "أنبوب واحد",
+      "brands": {
+        "*": [
+          "Bonjela oral gel"
+        ]
+      }
+    },
+    {
+      "id": "omeprazole-20-mg",
+      "category": "أخرى",
+      "name": "Omeprazole 20 mg",
+      "usage": "كبسولة يومياً قبل الفطور طوال مدة المسكنات",
+      "qty": "علبة واحدة",
+      "brands": {
+        "*": [
+          "Losec 20 mg"
+        ]
+      }
+    },
+    {
+      "id": "toothpaste-for-sensitive-teeth",
+      "category": "أخرى",
+      "name": "Toothpaste for sensitive teeth",
+      "usage": "تنظيف الأسنان به مرتين يومياً",
+      "qty": "أنبوب واحد",
+      "brands": {
+        "*": [
+          "Sensodyne toothpaste"
+        ]
+      }
+    }
+  ]
+}
