@@ -1,7 +1,26 @@
 {
   "enabled": true,
-  "suppliers": [],
-  "offers": [],
+  "suppliers": [
+    {
+      "id": "supplier-20261223-1421",
+      "country": "SY",
+      "name": "حسين",
+      "cities": [
+        "دمشق"
+      ],
+      "phone": "963944523278"
+    }
+  ],
+  "offers": [
+    {
+      "id": "offer-20261223-1435",
+      "supplier": "supplier-20261223-1421",
+      "title": "ليدوكائين",
+      "text": "اشتري 10 وخذ 2 مجانا",
+      "category": "التخدير",
+      "featured": true
+    }
+  ],
   "labs": [],
   "cities": {}
 }
