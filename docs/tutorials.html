@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شروحات النواجذ لإدارة العيادة السنية</title>
+<meta name="description" content="شروحات مصوّرة لميزات برنامج النواجذ: المخبر، المواد والمخزون، المواعيد، الوصفات، الأطفال والأشعة، والإشعارات.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.85 "Segoe UI",Tahoma,Arial,sans-serif;color:#1f2937;background:#f8fafb}
+.head{background:#2563eb;color:#fff;padding:22px 20px}
+.head>div,main{max-width:1000px;margin:auto}
+.head h1{margin:0;font-size:26px}.head p{margin:4px 0 0;color:#dbeafe}
+main{padding:0 20px 60px}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;background:#f8fafb;border-bottom:1px solid #e5e7eb}
+.tabs a{flex:none;padding:7px 16px;border-radius:20px;background:#e8edf5;color:#334155;text-decoration:none;font-weight:600;font-size:15px}
+.tabs a:hover{background:#dbeafe}.tabs a[aria-selected=true]{background:#2563eb;color:#fff}
+.tabs a:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}
+.panel{scroll-margin-top:70px}
+.js .panel{display:none}.js .panel.on{display:block}
+.panel>h2{font-size:24px;color:#1e3a8a;margin:26px 0 4px}
+.lead{margin:0 0 8px;color:#475569}
+article{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:6px 24px 18px;margin:18px 0}
+h3{font-size:20px;color:#1d4ed8;margin:14px 0 6px}h4{font-size:17px;color:#0f766e;margin:18px 0 4px}
+ul,ol{margin:6px 0;padding-inline-start:24px}li{margin:4px 0}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid #e5e7eb;padding:7px 10px;text-align:right;vertical-align:top}
+th{background:#eff6ff;color:#1e3a8a}tr:nth-child(even) td{background:#f9fafb}
+figure{margin:16px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+figcaption{color:#475569;font-size:14px;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.note{background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:10px 14px;margin:14px 0}
+.safe{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:10px 14px;margin:14px 0}
+.src{font-size:14px}.src a,.more{color:#1d4ed8}
+footer{text-align:center;color:#64748b;font-size:14px;padding:0 20px 30px}
+@media(max-width:640px){.two{grid-template-columns:1fr}article{padding:4px 15px 14px}main{padding:0 14px 50px}}
+@media(min-width:641px){.tabs{flex-wrap:wrap}}
+@media print{.tabs{display:none}.js .panel{display:block}}
+</style>
+</head>
+<body><!--site--><style>.site{background:#102a43;padding:10px 20px}.site div{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:8px}.site a{color:#e2e8f0;text-decoration:none;padding:5px 14px;border-radius:18px;font:600 15px/1.6 'Segoe UI',Tahoma,sans-serif}.site a:hover{background:#243b53}.site a.on{background:#fff;color:#102a43}.site a.dl{background:#0f766e;color:#fff;margin-inline-start:auto}@media print{.site{display:none}}@media(max-width:640px){.site{padding:8px 12px}.site a{padding:4px 10px;font-size:14px}.site a.dl{margin-inline-start:0}nav ol{columns:1}}</style><div class="site"><div><a href="./">📖 دليل الاستخدام</a><a href="tutorials.html" class=on aria-current=page>🎓 الشروحات</a><a href="ceph.html">📐 دراسة السيفالومتري</a><a class="dl" href="https://github.com/ddsmblal/My_clinic/releases/latest/download/MyClinic_Setup.exe">⬇️ تحميل البرنامج</a></div></div><!--/site-->
+
+<header class="head"><div><h1>شروحات النواجذ</h1><p>شرح مصوّر لأهم ميزات البرنامج، مقسوم حسب عملك في العيادة</p></div></header>
+<main>
+<nav class="tabs" role="tablist" aria-label="أقسام الشروحات">
+<a role="tab" href="#lab">🦷 المخبر</a><a role="tab" href="#supplies">🛒 المواد والمخزون</a><a role="tab" href="#appointments">📅 المواعيد والحجز</a><a role="tab" href="#rx">💊 الوصفات والتحاليل</a><a role="tab" href="#prf">💉 PRF والبلازما</a><a role="tab" href="#kids">🧒 الأطفال والأشعة</a><a role="tab" href="#settings">🔔 الإعدادات والإشعارات</a>
+</nav>
+
+<section class="panel" id="lab"><h2>🦷 مخبر التعويضات</h2><p class="lead">من إرسال العمل بلونه وصوره إلى كشف حساب المخبر.</p>
+<article><h3>إرسال عمل إلى المخبر</h3>
+<ul><li>من قائمة «المخبر» ← «➕ إرسال عمل جديد»، أو من تبويب «🦷 مخبر التعويضات» في ملف المريض.</li>
+<li>حدد السن، أو اسحب لتحديد عدة أسنان، ثم انقر بالزر الأيمن واختر نوع العمل.</li>
+<li>يمكن جمع أكثر من عمل في إرسال واحد. كل عمل يظهر كزر بلونه تحت الخريطة، وتنقر عليه لتعديل تفاصيله.</li>
+<li>تظهر الحقول المناسبة لنوع العمل فقط، وزر «إظهار كل الحقول» يعرض الباقي.</li></ul>
+<div class="tw"><table><thead><tr><th>نوع العمل</th><th>ما يظهر من الحقول</th></tr></thead><tbody>
+<tr><td>وتد وقلب مصبوب</td><td>الطبعة والمرفقات فقط</td></tr>
+<tr><td>تاج / جسر</td><td>اللون، خط الإنهاء، المرحلة، الطبعة، الإطباق، المرفقات</td></tr>
+<tr><td>Inlay / Onlay / فينير</td><td>اللون، خط الإنهاء، تجربة البسكويت أو النهائي، الطبعة، الإطباق، المرفقات</td></tr>
+<tr><td>تاج على زرعة</td><td>اللون، المرحلة، الطبعة، الإطباق، المرفقات مع قطع الزرعة</td></tr>
+<tr><td>الأطقم</td><td>لون الأسنان، تجربة الشمع أو النهائي، الطبعة، المرفقات</td></tr>
+<tr><td>جبيرة، حافظة، مثبت، صينية</td><td>الطبعة والمرفقات فقط</td></tr></tbody></table></div>
+<div class="note"><b>حقول إجبارية:</b> اللون للأعمال التجميلية والتيجان والأطقم، وتحديد القطع (متصلة أو منفصلة أو مجبّرة) للتيجان والجسور والفينير على سنّين أو أكثر.</div></article>
+<article><h3>🎨 خريطة اللون والطبقات</h3>
+<p>لون لكل منطقة من السن بدل لون واحد. في نافذة الطلب، تحت خانة «اللون»، اضغط «🎨 خريطة اللون والطبقات…».</p>
+<figure><img src="img/shade-map.png" alt="نافذة خريطة اللون وفيها السن مقسوم إلى ثلاثة أثلاث" loading="lazy"><figcaption>انقر على الثلث ثم على لونه من دليل VITA</figcaption></figure>
+<div class="tw"><table><thead><tr><th>الخيار</th><th>القيم</th></tr></thead><tbody>
+<tr><td>الأثلاث والعاج</td><td>من A1 إلى D4 وألوان التبييض BL، أو رمز آخر مثل 2M2</td></tr>
+<tr><td>المينا</td><td>E1 فاتح، E2 متوسط، E3 داكن، أوبالي</td></tr>
+<tr><td>الشفافية القاطعة</td><td>محايدة، زرقاء، رمادية، كهرمانية، أوبالية، قليلة، واضحة</td></tr>
+<tr><td>الخصائص</td><td>هالة قاطعة، حليمات عاجية، بقع بيضاء، خطوط تشقق، تلوين عنقي</td></tr>
+<tr><td>القيمة والسطح</td><td>القيمة عالية أو متوسطة أو منخفضة، والملمس، واللمعان</td></tr>
+<tr><td>لون الدعامة</td><td>ND1 إلى ND9، معدن، زركون</td></tr></tbody></table></div>
+<p>إن لم تكتب اللون العام أخذ البرنامج لون الثلث الوسطي. ولكل نوع عمل في الطلب خريطته الخاصة.</p>
+<h4>📷 صور للمخبر</h4>
+<ul><li>أضف الصور من ملف، أو بلصقها، أو من صور المريض المحفوظة، أو بالسحب والإفلات.</li><li>عند الإرسال بصيغة صورة أو PDF تُنسخ ورقة الطلب والصور معاً، فتصل بلصقة واحدة في المحادثة.</li></ul>
+<figure><img src="tour/tour_lab_shade.gif" alt="خطوات طلب المخبر وخريطة اللون" loading="lazy"><figcaption>الخطوات كاملة حتى ورقة الطلب</figcaption></figure></article>
+<article><h3>🔁 إعادة العمل والمبلغ الإضافي</h3>
+<ul><li>عند إعادة عمل إلى المخبر بعد استلامه يصبح تاريخ الإرسال اليوم، ويُحسب موعد الاستلام من جديد، ويظهر عدد مرات الإعادة.</li>
+<li>يسألك البرنامج: هل طلب المخبر مبلغاً إضافياً؟ ويمكن إضافته لاحقاً بالزر الأيمن على العمل ← «💵 مبلغ إضافي للمخبر…».</li>
+<li>يُسجَّل المبلغ الإضافي مصروفاً مستقلاً، وتبقى التكلفة الأصلية كما هي.</li></ul></article>
+<article><h3>💰 حسابات المخابر وكشف الحساب</h3>
+<p>من قائمة «المخبر» ← «💰 حسابات المخابر». لكل مخبر مجموع الأعمال والمدفوع والباقي عليك.</p>
+<ul><li>سجّل دفعة أو خصماً أو رصيداً سابقاً، ومعها زر «سداد كامل الباقي».</li>
+<li>اختر الفترة: كل الحساب، هذا الشهر، الشهر الماضي، آخر 3 أشهر، أو هذه السنة.</li>
+<li>«🖨 طباعة / إرسال الكشف للمخبر» يعرض الصفحات للطباعة أو الإرسال بواتساب (PDF أو صورة أو نص). ويمكنك إخفاء أسماء المرضى فيه.</li></ul>
+<div class="note">الدفعات لا تُسجَّل مصروفاً، لأن تكلفة كل عمل سُجّلت مصروفاً عند إرساله. وهكذا لا يُحسب المبلغ مرتين.</div>
+<div class="two"><figure><img src="img/lab-statement-1.png" alt="الصفحة الأولى من كشف حساب المخبر" loading="lazy"><figcaption>الصفحة 1</figcaption></figure><figure><img src="img/lab-statement-2.png" alt="الصفحة الثانية من كشف حساب المخبر" loading="lazy"><figcaption>الصفحة 2</figcaption></figure></div>
+<p class="lead">الأسماء والمبالغ في الصور تجريبية.</p></article></section>
+
+<section class="panel" id="supplies"><h2>🛒 شراء المواد والمخزون</h2><p class="lead">اختر المواد، أرسل الطلبية للمستودع، وتابع ما بقي عندك.</p>
+<article><h3>قائمة الشراء</h3>
+<figure><img src="img/supplies.png" alt="نافذة شراء المواد السنية" loading="lazy"><figcaption>التصنيفات يميناً، والمواد في الوسط، وقائمة الشراء يساراً</figcaption></figure>
+<ul><li>أكثر من 300 صنف في 23 فئة، والبحث بالعربية أو الإنجليزية.</li>
+<li>انقر على البطاقة لإضافتها. إن كان للمادة قياسات أو ألوان يسألك البرنامج عن كمية كل منها.</li>
+<li>«📲 حفظ وإرسال للمورّد»: ورقة طلب بصور المنتجات، كصورة أو PDF أو نص. الأسعار مخفية ما لم تُظهرها.</li>
+<li>«اشتريتها / استلمتها الآن»: تُضاف المواد للمخزون والمبلغ للمصروفات فوراً.</li>
+<li>«⚠️ أضف الناقص من المخزون»: يملأ القائمة بما قارب على النفاد.</li></ul>
+<figure><img src="tour/tour_supplies.gif" alt="خطوات الشراء والمخزون والطلبيات" loading="lazy"><figcaption>الشراء، ثم المخزون، ثم الطلبيات، ثم ورقة الطلب</figcaption></figure></article>
+<article><h3>🔩 الزرعات بالقطر والطول</h3>
+<div class="two"><div><ul><li>كل نظام في «🔩 مخزون الزرعات» يظهر تلقائياً في فئة «الزرعات السنية».</li><li>عند النقر على زرعة تكتب العدد المطلوب من كل قياس في الجدول.</li><li>يُتابع المخزون لكل قياس على حدة.</li></ul></div>
+<figure><img src="img/supplies-implant.png" alt="جدول القطر والطول للزرعة" loading="lazy"><figcaption>القطر × الطول</figcaption></figure></div></article>
+<article><h3>📥 الاستلام والمخزون</h3>
+<ul><li>من تبويب «🧾 الطلبيات» ← «📥 استلام»: عدّل الكمية المستلمة فعلاً والسعر والتاريخ.</li>
+<li>تُضاف الكميات للمخزون، ويُحدَّث آخر سعر، ويُسجَّل مصروف واحد باسم المورّد.</li>
+<li>«➖ صرف / استهلاك» عندما تستعمل مادة، و«➕ تسجيل كمية موجودة» للجرد وتحديد الحد الأدنى.</li>
+<li>يصلك إشعار عندما تصل مادة إلى حدها الأدنى، أو تمر 3 أيام على طلبية لم تُستلم.</li>
+<li>Ctrl+Z يتراجع عن الاستلام كله.</li></ul></article>
+<article><h3>⚙️ الأصناف وصورها</h3>
+<figure><img src="img/supplies-items.png" alt="نافذة تعديل الأصناف والصور" loading="lazy"><figcaption>عدّل الصنف وأضف صورته</figcaption></figure>
+<p>أضف الصورة من ملف، أو بالسحب، أو باللصق، أو بالبحث في الإنترنت باسم المنتج فقط. وفي تبويب «🏪 المورّدون والمستودعات» تحفظ أرقام الموردين.</p></article></section>
+
+<section class="panel" id="appointments"><h2>📅 المواعيد على الإنترنت وحجز المرضى</h2><p class="lead">ميزة اختيارية ومتوقفة حتى تفعّلها من الإعدادات ← «🌐 المواعيد على الإنترنت».</p>
+<article><h3>التفعيل في ثلاث خطوات</h3>
+<ol><li><b>ماذا تريد من الصفحة؟</b> «المواعيد فقط» أو «المواعيد + حسابات المرضى».</li><li><b>اسم العيادة</b> كما يظهر في الصفحة.</li><li><b>كلمة سر لكل شخص</b>، ثم الموافقة و«✅ تفعيل».</li></ol>
+<div class="tw"><table><thead><tr><th>الشخص</th><th>ماذا يرى</th><th>إجبارية؟</th></tr></thead><tbody>
+<tr><td>📋 السكرتارية</td><td>المواعيد، وتحجز وتنقل وتلغي. لا ترى أي مبلغ</td><td>نعم</td></tr>
+<tr><td>💳 الطبيب</td><td>كل ما سبق، مع حساب كل مريض وخطته وجلساته</td><td>مع خيار الحسابات فقط</td></tr>
+<tr><td>👁 اطلاع فقط</td><td>المواعيد دون تعديل</td><td>لا</td></tr></tbody></table></div>
+<div class="note"><b>ما الذي يُرفع؟</b> عند التفعيل تُرفع أسماء المرضى وهواتفهم ومواعيدهم إلى الخادم، ومعها ملخص الحسابات إن اخترتها. زر «⛔ إيقاف وحذف من الإنترنت» يحذفها من الخادم.</div>
+<figure><img src="tour/tour_online.gif" alt="خطوات تفعيل المواعيد على الإنترنت" loading="lazy"><figcaption>التفعيل، ثم الروابط، ثم كلمات السر، ثم إعدادات الحجز</figcaption></figure></article>
+<article><h3>👥 رابط حجز المرضى</h3>
+<ul><li>تجده في أول النافذة بالأخضر، مع «📤 مشاركة» و«▦ باركود» و«📋 نسخ».</li><li>يختار المريض اليوم، ثم الوقت، ثم يكتب اسمه ورقمه، فيصل الموعد إلى برنامجك.</li><li>يرى الأوقات الفارغة فقط، ولا يرى اسم أي مريض آخر.</li><li>لا يُقبل حجز قبل أقل من ساعة، ولا أكثر من 3 حجوزات للجهاز في اليوم، ولكل رقم حجز قادم واحد.</li><li>تحدد من «⚙️ إعدادات الحجز» عدد الأيام المتاحة وأيام العطلة.</li></ul>
+<figure><img src="tour/tour_booking.gif" alt="صفحة حجز المريض من الهاتف" loading="lazy"><figcaption>ما يراه المريض على هاتفه</figcaption></figure></article>
+<article><h3>📤 مشاركة الروابط</h3>
+<ul><li><b>رابط الحجز:</b> أرسله لمحادثة واتساب، أو لمريض تختاره من القائمة، أو بالبريد، أو انسخ الرسالة.</li><li><b>رابط صفحة العيادة:</b> للسكرتارية والطبيب فقط، فلا ترسله للمرضى.</li><li>أرسل كلمة السر منفصلة عن الرابط، أو قلها شفهياً.</li></ul></article></section>
+
+<section class="panel" id="rx"><h2>💊 الوصفات والتحاليل</h2><p class="lead">وصفة أسرع، مع تنبيهات التعارض وطلب التحاليل.</p>
+<article><h3>أين تجدها</h3>
+<ul><li>تبويب «💊 الوصفات والتحاليل» في ملف المريض: يعرض كل الوصفات والطلبات، والنقر المزدوج يفتحها.</li><li>زر «⋮» على بطاقة المريض في القائمة الرئيسية، أو الزر الأيمن عليها.</li></ul></article>
+<article><h3>🧭 مساعد الوصفة</h3>
+<ol><li><b>اختر السبب</b> ثم «💡 اقترح الأدوية». في الألم اللبي والسنخ الجاف والخراج الموضعي يقترح مسكناً فقط، لأن المرجع لا ينصح بمضاد حيوي.</li><li><b>راجع حالة المريض:</b> تُكتشف الحساسيات والحمل والمميعات والربو وغيرها من خانة «الحالة الصحية»، ويمكنك تعديلها.</li><li><b>اقرأ التنبيهات.</b></li></ol>
+<div class="tw"><table><thead><tr><th>التنبيه</th><th>معناه</th><th>مثال</th></tr></thead><tbody>
+<tr><td>⛔ أحمر</td><td>تعارض يمنعه المرجع</td><td>Metronidazole مع الوارفارين، أو Amoxicillin مع حساسية البنسلين</td></tr>
+<tr><td>⚠️ أصفر</td><td>حذر</td><td>الربو، كبار السن، مضاد حيوي بلا داعٍ</td></tr>
+<tr><td>ℹ️ أزرق</td><td>معلومة</td><td>منع الكحول مع Metronidazole</td></tr></tbody></table></div>
+<p>يتغير الاقتراح مع المريض: مثلاً Paracetamol بدل Ibuprofen مع الحمل أو المميعات، وNystatin بدل Miconazole مع الوارفارين أو الستاتين.</p>
+<div class="note">القواعد للتذكير، ولا تشمل كل التداخلات، ولا تغني عن تقديرك ولا عن نشرة الدواء. لا يمنعك التنبيه، بل يسألك قبل الطباعة أو الإرسال.</div></article>
+<article><h3>جرعات القائمة الافتراضية للبالغين</h3>
+<p>يستطيع الطبيب تعديل أي دواء من إعدادات الوصفة، ولا يغيّر البرنامج ما عدّله.</p>
+<div class="tw"><table><thead><tr><th>الدواء</th><th>طريقة الاستعمال</th><th>المرجع</th></tr></thead><tbody>
+<tr><td dir="ltr">Amoxicillin 500 mg</td><td>3 مرات يومياً لمدة 5 أيام، ومراجعة بعد 3 أيام</td><td>SDCEP</td></tr>
+<tr><td dir="ltr">Penicillin V 250 mg</td><td>حبتان 4 مرات يومياً قبل الطعام بنصف ساعة لمدة 5 أيام</td><td>SDCEP</td></tr>
+<tr><td dir="ltr">Metronidazole 400 mg</td><td>3 مرات يومياً لمدة 5 أيام، ومنع الكحول حتى 48 ساعة بعده</td><td>SDCEP</td></tr>
+<tr><td dir="ltr">Clindamycin 300 mg</td><td>4 مرات يومياً لمدة 5 أيام (خط ثانٍ)، ويُوقف فوراً مع الإسهال</td><td>SDCEP</td></tr>
+<tr><td dir="ltr">Azithromycin 250 mg</td><td>حبتان في اليوم الأول، ثم حبة يومياً لمدة 4 أيام</td><td>ADA</td></tr>
+<tr><td dir="ltr">Cefalexin 500 mg</td><td>4 مرات يومياً لمدة 5 أيام</td><td>ADA</td></tr>
+<tr><td dir="ltr">Ibuprofen 400 mg</td><td>4 مرات يومياً بعد الطعام، لمدة 5 أيام كحد أقصى</td><td>SDCEP</td></tr>
+<tr><td dir="ltr">Paracetamol 500 mg</td><td>حبتان 4 مرات يومياً، ولا تتجاوز 8 حبات</td><td>SDCEP</td></tr>
+<tr><td dir="ltr">Chlorhexidine 0.2%</td><td>10 مل لمدة دقيقة مرتين يومياً، بفاصل 30 دقيقة عن المعجون</td><td>SDCEP</td></tr>
+<tr><td dir="ltr">Nystatin suspension</td><td>1 مل 4 مرات يومياً لمدة 7 أيام، ويستمر 48 ساعة بعد الشفاء</td><td>SDCEP</td></tr></tbody></table></div>
+<div class="note">الجدول للأطباء وليس للمرضى. راجع الجرعة وحالة المريض والتركيز المتوفر في بلدك قبل الوصف.</div></article>
+<article><h3>🧪 طلب التحاليل المخبرية</h3>
+<ul><li>اختر الحالة، فتُحدَّد التحاليل الشائعة لها: قبل القلع مع وارفارين، قبل الزرع، مريض سكري، قرحات متكررة وغيرها.</li><li>أضف أو احذف أي تحليل. يمكن جمع أكثر من حالة.</li><li>يُطبع الطلب بترويسة عيادتك أو يُرسل بواتساب إلى المريض أو المخبر.</li></ul>
+<p>قوائم الحالات الجاهزة قوالب شائعة، ويمكن تعديلها من «⚙️ القوائم».</p>
+<p class="src"><b>المصادر:</b> <a href="https://sdcepdentalprescribing.nhs.scot/guidance/">SDCEP – Drug Prescribing for Dentistry</a>، <a href="https://pubmed.ncbi.nlm.nih.gov/31668170/">ADA 2019</a></p></article></section>
+
+<section class="panel" id="prf"><h2>💉 PRF والبلازما الغنية بالصفيحات</h2><p class="lead">مرجع سريع موجود داخل البرنامج، من نافذة طلب التحاليل أو تبويب الوصفات.</p>
+<article><h3>جدول التحضير</h3>
+<div class="tw"><table><thead><tr><th>النوع</th><th>الشكل</th><th>قوة الطرد</th><th>الزمن</th><th>الأنبوب والجهاز</th></tr></thead><tbody>
+<tr><td>L-PRF</td><td>غشاء صلب</td><td>≈ 400–700 g</td><td>12 د</td><td>زجاج، زاوية ثابتة</td></tr>
+<tr><td>A-PRF</td><td>غشاء صلب</td><td>≈ 200 g</td><td>14 د</td><td>زجاج</td></tr>
+<tr><td dir="ltr">A-PRF+</td><td>غشاء صلب</td><td>≈ 200 g</td><td>8 د</td><td>زجاج</td></tr>
+<tr><td>H-PRF</td><td>غشاء صلب</td><td>700 g</td><td>8 د</td><td>زجاج، جهاز أفقي</td></tr>
+<tr><td>i-PRF (الأصلي)</td><td>سائل للحقن</td><td>≈ 60 g</td><td>3 د</td><td>بلاستيك، ويبقى سائلاً 15–20 دقيقة</td></tr>
+<tr><td>i-PRF (أفقي)</td><td>سائل للحقن</td><td>300 g</td><td>5 د</td><td>بلاستيك، جهاز أفقي</td></tr>
+<tr><td>C-PRF</td><td>سائل مركّز</td><td>2000 g</td><td>8 د</td><td>بلاستيك، جهاز أفقي، ويُسحب 0.3–0.5 مل</td></tr>
+<tr><td>PRP</td><td>بلازما</td><td>دورتان، مثال: 100 g ثم 400 g</td><td>10 + 10 د</td><td>أنبوب سترات الصوديوم</td></tr></tbody></table></div>
+<ul><li><b>السرعة وحدها لا تكفي:</b> السرعة نفسها تعطي قوة مختلفة في جهاز آخر. حاسبة البرنامج تحوّل بينهما حسب نصف قطر الدوّار.</li>
+<li><b>التوقيت:</b> يُبدأ الطرد خلال 60–90 ثانية من سحب الدم لأن PRF الصلب بلا مانع تخثر.</li>
+<li><b>الأنابيب:</b> زجاج للصلب وبلاستيك للسائل.</li></ul></article>
+<article><h3>ماذا تقول الأدلة؟</h3>
+<ul><li>أقواها في الجيوب العظمية وانحسار اللثة.</li><li>قلع الأرحاء الثالثة: انخفاض واضح في السنخ الجاف.</li><li>حفظ السنخ: أفضل أثر في أول 2–3 أشهر.</li><li>رفع الجيب مع الطعم: لا فائدة مثبتة.</li><li>المرضى على المميعات: مفيد كمرقئ بعد القلع، من دراسات صغيرة.</li></ul>
+<div class="note">تختلف القيم بين الأجهزة والدراسات، فاتبع بروتوكول جهازك أولاً.</div>
+<p class="src"><b>المصادر:</b> <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/prd.12521">Periodontology 2000 (2024)</a>، <a href="https://www.mdpi.com/2304-6767/13/10/476">Dent J 2025</a>، <a href="https://pubmed.ncbi.nlm.nih.gov/37681522/">Optimization of PRF</a>، <a href="https://link.springer.com/10.1007/s00784-017-2133-z">Miron 2017</a>، <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8684569">PMC8684569</a>، <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11467017/">PRF مع المميعات 2024</a>، <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4005024">PRP</a></p></article></section>
+
+<section class="panel" id="kids"><h2>🧒 الأطفال والأشعة</h2><p class="lead">خريطة لبنية، وقياس على الأشعة، ودراسة سيفالومترية.</p>
+<article><h3>معالجة الأطفال</h3>
+<ul><li>تظهر الأسنان اللبنية أو المختلطة أو الدائمة حسب عمر المريض، ويمكن تغييرها يدوياً.</li><li>أصناف جاهزة بأسبابها ومراحلها: تيجان لبنية، بتر لب، حافظات مسافة، رضوض، وتقويم اعتراضي.</li><li>تبويب «🧒 الأطفال»: تقييم الطفل، والحد الأعلى لجرعة التخدير حسب الوزن، والبزوغ والتبديل.</li><li>ما لا يناسب الأطفال عادة، كالزرعات، يُخفى مع خيار إظهاره وذكر السبب.</li></ul>
+<div class="two"><figure><img src="tour/tour_primary_teeth.gif" alt="خريطة الأسنان اللبنية" loading="lazy"><figcaption>خريطة الأسنان اللبنية والمختلطة</figcaption></figure><figure><img src="tour/tour_peds.gif" alt="تبويب الأطفال" loading="lazy"><figcaption>تبويب الأطفال</figcaption></figure></div></article>
+<article><h3>📏 القياس على صور الأشعة</h3>
+<ul><li>مسطرة، وطول منحنٍ للقناة، وزاوية، وزاوية بين محورين.</li><li>عاير بمقاس الحساس مرة واحدة، أو على مبرد أو زرعة معروفة الطول.</li><li>يصحح البرنامج زاوية التصوير عندما يطول السن أو يقصر في الصورة الذروية.</li></ul>
+<figure><img src="tour/tour_measure.gif" alt="المسطرة والمعايرة على صورة أشعة" loading="lazy"><figcaption>المسطرة والمعايرة</figcaption></figure></article>
+<article><h3>📐 الدراسة السيفالومترية</h3>
+<p>معالج من خمس خطوات: الصورة، المعايرة، النقاط، النتائج، ثم التقرير. وفيه معايير عامة وسورية ولبنانية، ومقارنة بدراسة سابقة.</p>
+<figure><img src="tour/tour_ceph.gif" alt="خطوات الدراسة السيفالومترية" loading="lazy"><figcaption>خطوات المعالج</figcaption></figure>
+<p><a class="more" href="ceph.html">اقرأ الدراسة العلمية الكاملة عن السيفالومتري، ومعها حاسبة التفسير</a></p></article></section>
+
+<section class="panel" id="settings"><h2>🔔 الإعدادات والإشعارات</h2><p class="lead">بيانات عيادتك، وتنبيهات المواعيد والمخبر والمواد.</p>
+<article><h3>🏥 بيانات العيادة</h3>
+<figure><img src="tour/shot_clinic_setup.png" alt="نافذة بيانات العيادة" loading="lazy"><figcaption>تظهر عند أول تشغيل، وتُعدَّل من الإعدادات ← «🏥 بيانات العيادة»</figcaption></figure>
+<ul><li>اسم العيادة والطبيب والاختصاص تظهر في ترويسة الوصفة وطلبات المخبر والمواد ورسائل واتساب.</li><li>الدولة تحدد العملة ورمز الاتصال الدولي.</li><li>المدينة تعرض موردي منطقتك ومخابرها.</li></ul>
+<div class="safe"><b>الخصوصية:</b> تُرسل الدولة والمدينة إلى عدّاد الأطباء، وتظهران كأعداد فقط. وإن كتبت اسمك الكامل وهاتفك للتواصل فيراهما صاحب البرنامج وحده.</div></article>
+<article><h3>جرس الإشعارات وكرة التنبيه</h3>
+<div class="tw"><table><thead><tr><th>الفئة</th><th>أمثلة</th></tr></thead><tbody>
+<tr><td>📅 المواعيد</td><td>مواعيد اليوم، اقتراب موعد مريض، مواعيد الغد بعد الساعة 3 عصراً</td></tr>
+<tr><td>🦷 المخبر</td><td>عمل متأخر، عمل موعده اليوم أو غداً</td></tr>
+<tr><td>📦 المواد</td><td>مادة نفدت أو قاربت على النفاد، طلبية لم تُستلم</td></tr>
+<tr><td>⬆️ التحديثات</td><td>نسخة جديدة من البرنامج</td></tr></tbody></table></div>
+<div class="two"><figure><img src="img/notify-bubble.png" alt="كرة الإشعارات مع فقاعة" loading="lazy"><figcaption>عند وصول إشعار مهم</figcaption></figure><figure><img src="img/notify-card.png" alt="بطاقة الإشعارات الجديدة" loading="lazy"><figcaption>بعد النقر على الكرة</figcaption></figure></div>
+<ul><li><b>لون الكرة:</b> أحمر عاجل، برتقالي تنبيه، أزرق عادي. والرقم عدد غير المقروء.</li><li>اسحبها إلى أي مكان. تختفي وحدها عندما تقرأ كل الإشعارات.</li><li>من الإعدادات ← «🔔 الإشعارات»: الفئات، ووقت التنبيه قبل الموعد، والصوت، وإيقاف الكرة.</li></ul></article></section>
+</main>
+<footer>النواجذ لإدارة العيادة السنية. الصور ببيانات تجريبية.</footer>
+<script>
+(function(){
+var t=[].slice.call(document.querySelectorAll('.tabs a')),p=[].slice.call(document.querySelectorAll('.panel'));
+document.documentElement.className='js';
+function show(){var id=location.hash.slice(1);if(!p.some(function(x){return x.id===id}))id=p[0].id;
+p.forEach(function(x){x.classList.toggle('on',x.id===id)});
+t.forEach(function(a){var s=a.getAttribute('href')==='#'+id;a.setAttribute('aria-selected',s);if(s)a.parentNode.scrollLeft+=a.getBoundingClientRect().left-a.parentNode.getBoundingClientRect().left-40})}
+window.addEventListener('hashchange',function(){show();var y=document.querySelector('main').offsetTop;if(window.pageYOffset>y)window.scrollTo(0,y)});show()})();
+</script>
+</body>
+</html>
