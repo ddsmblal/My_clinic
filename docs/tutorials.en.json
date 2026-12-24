@@ -1,0 +1,1103 @@
+{
+  "page": {
+    "title": "Alnawajidh tutorials",
+    "subtitle": "Illustrated guides to the main features, in the order of your working day",
+    "footer": "Alnawajidh Dental Clinic Manager. Screenshots use demo data.",
+    "download": "Download",
+    "nav": [
+      {
+        "file": "index.html",
+        "label": "Home"
+      },
+      {
+        "file": "tutorials.html",
+        "label": "Tutorials"
+      },
+      {
+        "file": "../guide.html",
+        "label": "User guide (Arabic)"
+      },
+      {
+        "file": "./#about",
+        "label": "About"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "journey",
+      "label": "\uD83E\uDDD2 A patient's journey",
+      "title": "\uD83E\uDDD2 A patient's journey: first visit to final account",
+      "lead": "An 8-year-old girl with a Class III bite, an abscess on a primary molar, a missing front tooth and a penicillin allergy. This is how her case runs in Alnawajidh. The case and images are fictional.",
+      "cards": [
+        {
+          "title": "1. Registration",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/new-patient.png",
+              "caption": "The child's details at the first visit"
+            },
+            {
+              "type": "bullets",
+              "text": "Name, date of birth and the parent's phone. The program works out her age: 8.\nIn \"Health status\" you write \"Penicillin allergy\". It matters later, when you prescribe."
+            }
+          ]
+        },
+        {
+          "title": "2. Opening the file",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/search.png",
+              "caption": "Two letters are enough"
+            },
+            {
+              "type": "text",
+              "text": "At every later visit, type the start of her name and her file appears."
+            }
+          ]
+        },
+        {
+          "title": "3. Assessing the child",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/kid-tab.png",
+              "caption": "The \"Pediatric\" tab"
+            },
+            {
+              "type": "bullets",
+              "text": "Weight 25.5 kg, behaviour (Frankl), caries risk and guardian consent.\nThe maximum anesthetic is worked out by weight: 112 mg of lidocaine, or 3.1 cartridges.\nIt lists the teeth that are changing at this age."
+            }
+          ]
+        },
+        {
+          "title": "4. X-rays",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/kid-xray.png",
+              "caption": "Periapical of tooth 75, panoramic and cephalometric"
+            },
+            {
+              "type": "text",
+              "text": "Capture them from the sensor or drag them in, and link the periapical to tooth 75."
+            }
+          ]
+        },
+        {
+          "title": "5. Diagnosing the Class III",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/kid-ceph.png",
+              "caption": "Suggested reading: skeletal Class III"
+            },
+            {
+              "type": "bullets",
+              "text": "After placing the landmarks, each measurement appears with its norm: ANB is negative and Wits agrees.\nVertebral stage CS1: before the growth peak, a good time to discuss a facemask.\nThe reading is a suggestion; the diagnosis is yours."
+            }
+          ]
+        },
+        {
+          "title": "6. Treatment plan",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/kid-plan.png",
+              "caption": "Plan, cost and sessions"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "Problem",
+                  "Added to the plan"
+                ],
+                [
+                  "Abscess on primary molar 75",
+                  "Primary pulpectomy, then a stainless steel crown"
+                ],
+                [
+                  "Class III bite",
+                  "Palatal expansion (RPE) with a facemask"
+                ],
+                [
+                  "Missing front tooth 11",
+                  "Acrylic partial appliance carrying a temporary tooth"
+                ],
+                [
+                  "Protecting permanent molars 16 and 26",
+                  "Fissure sealants"
+                ]
+              ]
+            },
+            {
+              "type": "image",
+              "src": "img/en/kid-chart.png",
+              "caption": "The same plan on a mixed chart: primary and permanent teeth"
+            },
+            {
+              "type": "note",
+              "text": "This plan is an illustration. With advanced root resorption, for example, extraction and a space maintainer may suit better; both are in the list."
+            }
+          ]
+        },
+        {
+          "title": "7. Today's session: the abscess first",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/kid-details.png",
+              "caption": "Reason: abscess or sinus tract",
+              "half": true
+            },
+            {
+              "type": "image",
+              "src": "img/en/kid-steps.png",
+              "caption": "Stage one is done and stage two is ready",
+              "half": true
+            },
+            {
+              "type": "text",
+              "text": "Choose the reason and filling material, then record the finished stage, the payment and the next appointment in one window."
+            }
+          ]
+        },
+        {
+          "title": "8. Prescription",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/kid-rx.png",
+              "caption": "The penicillin alternative at a dose for an 8-year-old"
+            },
+            {
+              "type": "bullets",
+              "text": "Choose \"spreading abscess\" and it suggests metronidazole instead of amoxicillin because of the allergy, at the dose for her age.\nIt also reminds you to drain first, and that antibiotics are only for spreading infection or systemic signs.\nAlways check that the patient condition boxes match your patient."
+            }
+          ]
+        },
+        {
+          "title": "9. Lab: the temporary front tooth",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/kid-lab-order.png",
+              "caption": "Order for a partial appliance carrying tooth 11"
+            },
+            {
+              "type": "text",
+              "text": "Set the tooth, shade, impression and due date, and send the sheet by WhatsApp. The cost goes to the lab account and the expenses."
+            }
+          ]
+        },
+        {
+          "title": "10. Next appointment",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/whatsapp.png",
+              "caption": "Reminding the parents"
+            },
+            {
+              "type": "text",
+              "text": "The appointment shows in the calendar, and a ready WhatsApp message reminds the parents when you press send."
+            }
+          ]
+        },
+        {
+          "title": "11. The account",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/expenses.png",
+              "caption": "Payments, expenses, debts and net profit"
+            },
+            {
+              "type": "text",
+              "text": "What the parents paid and still owe is in her file, and the lab cost is counted, so you see the net profit without adding anything up."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patients",
+      "label": "\uD83D\uDC64 Patient",
+      "title": "\uD83D\uDC64 Patients: add and find",
+      "lead": "From the first visit to the open file.",
+      "cards": [
+        {
+          "title": "➕ New patient",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/new-patient.png",
+              "caption": "Patient details form"
+            },
+            {
+              "type": "steps",
+              "text": "On the main window press \"➕ Add new patient\".\nEnter the name, date of birth and phone. The year alone or the age is accepted too.\nWrite the health status (allergy, anticoagulants, pregnancy...). Prescription warnings are taken from it.\nPick the next appointment if you like, then save."
+            }
+          ]
+        },
+        {
+          "title": "\uD83D\uDD0D Find a patient",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/search.png",
+              "caption": "The list filters as you type"
+            },
+            {
+              "type": "bullets",
+              "text": "Search by name or file number in the box above the list.\nChoose how to match: starts with first name, starts with full name, or contains any part.\nThe \"⋮\" button on a patient card opens the file, a prescription or a lab request directly."
+            }
+          ]
+        },
+        {
+          "title": "Main window",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/main.png",
+              "caption": "Clinic dashboard and patient list"
+            },
+            {
+              "type": "bullets",
+              "text": "**Patient list:** search by name or file number.\n**Upcoming visits** at the top, with a \"Calendar\" button.\n**Cards below:** payments received, largest debts and latest patients.\nThe \"✏️\" button in the top bar chooses its shortcuts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "label": "\uD83E\uDDB7 Plan & sessions",
+      "title": "\uD83E\uDDB7 Treatment plan and sessions",
+      "lead": "From the tooth chart to the session and the payment.",
+      "cards": [
+        {
+          "title": "\uD83E\uDDB7 Tooth chart",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Every treatment is drawn on its tooth: filling, root canal, implant or extraction."
+            },
+            {
+              "type": "image",
+              "src": "img/en/patient-chart.png",
+              "caption": "Patient file and tooth chart"
+            },
+            {
+              "type": "bullets",
+              "text": "Right-click a tooth to add a treatment quickly.\nLeft-click it to record a session.\nHover over a tooth to see its history."
+            }
+          ]
+        },
+        {
+          "title": "➕ New treatments",
+          "blocks": [
+            {
+              "type": "steps",
+              "text": "Select the teeth.\nSearch for the treatment, or pick a section and then a specialty.\nDouble-click to add it, adjust the price if needed, then save."
+            },
+            {
+              "type": "image",
+              "src": "img/en/patient-new.png",
+              "caption": "Choosing teeth and treatments"
+            }
+          ]
+        },
+        {
+          "title": "\uD83D\uDCDD Reason for treatment",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/details-endo.png",
+              "caption": "Ready-made reasons to choose from"
+            },
+            {
+              "type": "text",
+              "text": "When you add a treatment its usual reasons and details appear, so one click records them. They are saved with the tooth."
+            }
+          ]
+        },
+        {
+          "title": "✔️ Sessions step by step",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/steps-implant.png",
+              "caption": "Implant stages: done and next",
+              "half": true
+            },
+            {
+              "type": "image",
+              "src": "img/en/steps-endo.png",
+              "caption": "Root canal stages",
+              "half": true
+            },
+            {
+              "type": "bullets",
+              "text": "Click a tooth to record a session and its treatment stages appear in order.\nA finished stage is marked ✔ and the next one is already selected.\nRecord the payment and the next appointment in the same window, or write a prescription from it."
+            }
+          ]
+        },
+        {
+          "title": "\uD83D\uDCB5 Plan and payments",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/patient-plan.png",
+              "caption": "Proposed treatments, sessions and financial summary"
+            },
+            {
+              "type": "bullets",
+              "text": "**Proposed treatments:** the plan and its prices.\n**Current treatments:** the sessions and what was paid in each.\nThe summary shows total, paid and remaining for every treatment cycle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rx",
+      "label": "\uD83D\uDC8A Prescriptions & tests",
+      "title": "\uD83D\uDC8A Prescriptions and lab tests",
+      "lead": "Faster prescribing, with interaction warnings and lab requests.",
+      "cards": [
+        {
+          "title": "Where to find them",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/patient-rx.png",
+              "caption": "The prescriptions tab in the patient file"
+            },
+            {
+              "type": "bullets",
+              "text": "The \"\uD83D\uDC8A Prescriptions & labs\" tab lists every prescription and request; double-click to open one.\nOr use the \"⋮\" button on the patient card in the main list."
+            }
+          ]
+        },
+        {
+          "title": "\uD83E\uDDED Prescription assistant",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/rx.png",
+              "caption": "Red warning: ibuprofen for a patient on warfarin"
+            },
+            {
+              "type": "steps",
+              "text": "**Choose the reason**, then \"\uD83D\uDCA1 Suggest drugs\". For pulpal pain, dry socket and a localized abscess it suggests pain relief only, because the reference does not recommend an antibiotic.\n**Check the patient conditions:** allergies, pregnancy, anticoagulants, asthma and others are detected from the health status, and you can change them.\n**Read the warnings.**"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "Warning",
+                  "Meaning",
+                  "Example"
+                ],
+                [
+                  "⛔ Red",
+                  "Contraindicated by the reference",
+                  "Metronidazole with warfarin, or amoxicillin with penicillin allergy"
+                ],
+                [
+                  "⚠️ Yellow",
+                  "Caution",
+                  "Asthma, elderly patients, unnecessary antibiotic"
+                ],
+                [
+                  "ℹ️ Blue",
+                  "Information",
+                  "No alcohol with metronidazole"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Suggestions adapt to the patient: for example paracetamol instead of ibuprofen in pregnancy or with anticoagulants, and nystatin instead of miconazole with warfarin or statins."
+            },
+            {
+              "type": "note",
+              "text": "The rules are reminders. They do not cover every interaction and do not replace your judgment or the drug leaflet. A warning never blocks you; it asks before printing or sending."
+            }
+          ]
+        },
+        {
+          "title": "Default adult doses",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "You can edit any drug in the prescription settings, and the program never overwrites your changes."
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "Drug",
+                  "Directions",
+                  "Reference"
+                ],
+                [
+                  "Amoxicillin 500 mg",
+                  "3 times daily for 5 days, review after 3 days",
+                  "SDCEP"
+                ],
+                [
+                  "Penicillin V 250 mg",
+                  "2 tablets 4 times daily, half an hour before food, for 5 days",
+                  "SDCEP"
+                ],
+                [
+                  "Metronidazole 400 mg",
+                  "3 times daily for 5 days; no alcohol until 48 hours after",
+                  "SDCEP"
+                ],
+                [
+                  "Clindamycin 300 mg",
+                  "4 times daily for 5 days (second line); stop at once if diarrhoea occurs",
+                  "SDCEP"
+                ],
+                [
+                  "Azithromycin 250 mg",
+                  "2 tablets on day one, then 1 daily for 4 days",
+                  "ADA"
+                ],
+                [
+                  "Cefalexin 500 mg",
+                  "4 times daily for 5 days",
+                  "ADA"
+                ],
+                [
+                  "Ibuprofen 400 mg",
+                  "4 times daily after food, 5 days at most",
+                  "SDCEP"
+                ],
+                [
+                  "Paracetamol 500 mg",
+                  "2 tablets 4 times daily, no more than 8 tablets a day",
+                  "SDCEP"
+                ],
+                [
+                  "Chlorhexidine 0.2%",
+                  "10 ml for one minute twice daily, 30 minutes apart from toothpaste",
+                  "SDCEP"
+                ],
+                [
+                  "Nystatin suspension",
+                  "1 ml 4 times daily for 7 days, continue 48 hours after healing",
+                  "SDCEP"
+                ]
+              ]
+            },
+            {
+              "type": "note",
+              "text": "This table is for dentists, not patients. Check the dose, the patient and the strengths available in your country before prescribing."
+            }
+          ]
+        },
+        {
+          "title": "⚙️ Prescription header",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/rx-settings.png",
+              "caption": "Header details and paper size"
+            },
+            {
+              "type": "text",
+              "text": "In Settings → \"\uD83D\uDC8A Prescription\": name, specialty, address and logo, A5 or A4 paper, and printing on pre-printed paper."
+            }
+          ]
+        },
+        {
+          "title": "\uD83E\uDDEA Lab test request",
+          "blocks": [
+            {
+              "type": "bullets",
+              "text": "Choose the case and its common tests are ticked: before extraction with warfarin, before implants, diabetic patient, recurrent ulcers and more.\nAdd or remove any test, and combine more than one case.\nPrint it on your letterhead or send it by WhatsApp to the patient or the laboratory."
+            },
+            {
+              "type": "image",
+              "src": "img/en/lab-request.png",
+              "caption": "Choosing the case ticks the tests"
+            },
+            {
+              "type": "text",
+              "text": "The ready-made cases are common templates and can be edited from \"⚙️ Lists\"."
+            },
+            {
+              "type": "text",
+              "text": "**Sources:** [SDCEP – Drug Prescribing for Dentistry](https://sdcepdentalprescribing.nhs.scot/guidance/), [ADA 2019](https://pubmed.ncbi.nlm.nih.gov/31668170/)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xray",
+      "label": "\uD83D\uDDBC X-rays",
+      "title": "\uD83D\uDDBC X-rays and diagnosis",
+      "lead": "Add the image, measure on it, and study the cephalogram.",
+      "cards": [
+        {
+          "title": "Adding X-rays",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/patient-xray.png",
+              "caption": "The X-ray tab in the patient file"
+            },
+            {
+              "type": "bullets",
+              "text": "Drag the image onto the window, or add it from a file or disc.\nCapture directly from an X-ray sensor or a TWAIN device.\nDICOM files open as well.\nLink the image to its tooth and it appears in the X-ray chart."
+            }
+          ]
+        },
+        {
+          "title": "\uD83D\uDCCF Measuring on X-rays",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/measure.png",
+              "caption": "Lengths and angles on a periapical image"
+            },
+            {
+              "type": "bullets",
+              "text": "Ruler, curved canal length, angle, and angle between two axes.\nCalibrate once with the sensor size, or on a file or implant of known length.\nThe program corrects the shooting angle when a tooth looks longer or shorter on a periapical image."
+            }
+          ]
+        },
+        {
+          "title": "\uD83D\uDCD0 Cephalometric study",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A five-step wizard: image, calibration, landmarks, results and report. It includes general, Syrian and Lebanese norms, and comparison with an earlier study."
+            },
+            {
+              "type": "image",
+              "src": "img/en/ceph-points.png",
+              "caption": "Landmarks on a synthetic image",
+              "half": true
+            },
+            {
+              "type": "image",
+              "src": "img/en/ceph.png",
+              "caption": "Each measurement with its norm and meaning",
+              "half": true
+            },
+            {
+              "type": "text",
+              "text": "[Read the full cephalometry study, with a calculator (in Arabic)](../ceph.html)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kids",
+      "label": "\uD83E\uDDD2 Children",
+      "title": "\uD83E\uDDD2 Pediatric dentistry",
+      "lead": "Primary chart, assessment, and anesthetic dose by weight.",
+      "cards": [
+        {
+          "title": "Treating children",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/kid-chart.png",
+              "caption": "Mixed dentition: primary and permanent teeth"
+            },
+            {
+              "type": "bullets",
+              "text": "Primary, mixed or permanent teeth are shown by the patient's age, and you can change it.\nReady-made items with reasons and stages: primary crowns, pulpotomy, space maintainers, trauma and interceptive orthodontics.\nTreatments that do not usually suit children, such as implants, are hidden, with an option to show them and the reason."
+            },
+            {
+              "type": "image",
+              "src": "img/en/kid-tab.png",
+              "caption": "Assessment, maximum anesthetic dose, eruption and shedding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "label": "\uD83E\uDDB7 Dental lab",
+      "title": "\uD83E\uDDB7 Dental lab",
+      "lead": "From sending the work with its shade and photos to the lab account.",
+      "cards": [
+        {
+          "title": "Sending work to the lab",
+          "blocks": [
+            {
+              "type": "bullets",
+              "text": "From the \"Lab\" menu → \"➕ Send new work\", or the \"\uD83E\uDDB7 Dental lab\" tab in the patient file.\nSelect a tooth, or drag across several, then right-click and choose the work type.\nSeveral works can go in one order. Each appears as a coloured button under the chart; click it to edit its details.\nOnly the fields that fit the work type are shown; \"Show all fields\" reveals the rest."
+            },
+            {
+              "type": "image",
+              "src": "img/en/lab-order.png",
+              "caption": "Order window"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "Work type",
+                  "Fields shown"
+                ],
+                [
+                  "Cast post and core",
+                  "Impression and enclosures only"
+                ],
+                [
+                  "Crown / bridge",
+                  "Shade, finish line, stage, impression, occlusion, enclosures"
+                ],
+                [
+                  "Inlay / onlay / veneer",
+                  "Shade, finish line, bisque try-in or final, impression, occlusion, enclosures"
+                ],
+                [
+                  "Implant crown",
+                  "Shade, stage, impression, occlusion, enclosures with implant parts"
+                ],
+                [
+                  "Dentures",
+                  "Tooth shade, wax try-in or final, impression, enclosures"
+                ],
+                [
+                  "Splint, retainer, tray",
+                  "Impression and enclosures only"
+                ]
+              ]
+            },
+            {
+              "type": "note",
+              "text": "**Required:** the shade for aesthetic work, crowns and dentures, and whether units are connected, separate or splinted for crowns, bridges and veneers on two teeth or more."
+            }
+          ]
+        },
+        {
+          "title": "\uD83D\uDCCB Following lab work",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/lab-orders.png",
+              "caption": "All orders, overdue first in red"
+            },
+            {
+              "type": "bullets",
+              "text": "From the \"Lab\" menu: the orders of all patients.\nClick the cards at the top to see what is at the lab or overdue.\n\"\uD83D\uDCE5 Receive work\" records one or several arrivals together."
+            }
+          ]
+        },
+        {
+          "title": "\uD83C\uDFA8 Shade map and layers",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A shade for each area of the tooth instead of one shade. In the order window, under \"Shade\", press \"\uD83C\uDFA8 Shade map and layers…\"."
+            },
+            {
+              "type": "image",
+              "src": "img/en/shade-map.png",
+              "caption": "Click a third, then its VITA shade"
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "Option",
+                  "Values"
+                ],
+                [
+                  "Thirds and dentin",
+                  "A1 to D4 and BL bleach shades, or another code such as 2M2"
+                ],
+                [
+                  "Enamel",
+                  "E1 light, E2 medium, E3 dark, opal"
+                ],
+                [
+                  "Incisal translucency",
+                  "Neutral, blue, grey, amber, opalescent, low, marked"
+                ],
+                [
+                  "Characterizations",
+                  "Incisal halo, mamelons, white spots, craze lines, cervical tint"
+                ],
+                [
+                  "Value and surface",
+                  "High, medium or low value, texture and gloss"
+                ],
+                [
+                  "Stump shade",
+                  "ND1 to ND9, metal, zirconia"
+                ]
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "\uD83D\uDCF7 Photos for the lab"
+            },
+            {
+              "type": "bullets",
+              "text": "Add photos from a file, by pasting, from the patient's images, or by drag and drop.\nWhen sent as an image or PDF, the order sheet and the photos are copied together and arrive in one paste."
+            }
+          ]
+        },
+        {
+          "title": "\uD83D\uDD01 Remakes and extra charges",
+          "blocks": [
+            {
+              "type": "bullets",
+              "text": "Sending a work back after receiving it sets a new send date and due date and counts the resends.\nThe program asks whether the lab charged extra; you can also add it later.\nThe extra amount is a separate expense, and the original cost stays as it was."
+            }
+          ]
+        },
+        {
+          "title": "\uD83D\uDCB0 Lab accounts",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "From the \"Lab\" menu → \"\uD83D\uDCB0 Lab accounts\". Each lab has its total work, what you paid and what you owe."
+            },
+            {
+              "type": "image",
+              "src": "img/en/lab-accounts.png",
+              "caption": "Each lab's account and its statement"
+            },
+            {
+              "type": "bullets",
+              "text": "Record a payment, a discount or an opening balance.\nChoose the period: whole account, this month, last month, last 3 months or this year.\nPrint the statement or send it by WhatsApp as PDF, image or text, with or without patient names."
+            },
+            {
+              "type": "note",
+              "text": "Payments are not recorded as expenses, because each work's cost became an expense when it was sent. Nothing is counted twice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "appointments",
+      "label": "\uD83D\uDCC5 Appointments",
+      "title": "\uD83D\uDCC5 Appointments and patient booking",
+      "lead": "The calendar and reminders work right away. The web page and the booking link are optional, in Settings → \"\uD83C\uDF10 Online appointments\".",
+      "cards": [
+        {
+          "title": "\uD83D\uDDD3 Appointments calendar",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/calendar.png",
+              "caption": "Week view"
+            },
+            {
+              "type": "bullets",
+              "text": "From the \"Patients\" menu → \"\uD83D\uDDD3 Appointments calendar\": day, week or month.\nClick an empty slot to book, even for someone without a file yet.\nDrag an appointment to move it.\nConflicting appointments are shown in red."
+            }
+          ]
+        },
+        {
+          "title": "\uD83D\uDCF2 WhatsApp reminders",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/whatsapp.png",
+              "caption": "Tomorrow's appointments with a send button"
+            },
+            {
+              "type": "text",
+              "text": "The program opens WhatsApp with the message written and you press send. Nothing is sent automatically."
+            }
+          ]
+        },
+        {
+          "title": "Online page in three steps",
+          "blocks": [
+            {
+              "type": "steps",
+              "text": "**What do you want?** \"Appointments only\" or \"Appointments + patient accounts\".\n**The clinic name** as shown on the page.\n**A password for each person**, then agree and activate."
+            },
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "Person",
+                  "Can see",
+                  "Required?"
+                ],
+                [
+                  "\uD83D\uDCCB Secretary",
+                  "Appointments: book, move and cancel. No amounts",
+                  "Yes"
+                ],
+                [
+                  "\uD83D\uDCB3 Doctor",
+                  "All of the above plus each patient's account, plan and sessions",
+                  "Only with accounts"
+                ],
+                [
+                  "\uD83D\uDC41 View only",
+                  "Appointments without editing",
+                  "No"
+                ]
+              ]
+            },
+            {
+              "type": "note",
+              "text": "**What is uploaded?** When you activate it, patient names, phones and appointments go to the server, with an account summary if you chose it. \"⛔ Stop and delete from the internet\" removes them."
+            }
+          ]
+        },
+        {
+          "title": "\uD83D\uDC65 Patient booking link",
+          "blocks": [
+            {
+              "type": "bullets",
+              "text": "Share it on WhatsApp, or print its QR code for the clinic.\nThe patient chooses a day and a time, then enters a name and number, and the appointment reaches your program.\nOnly free times are shown, never another patient's name.\nNo booking less than an hour ahead, 3 bookings per device a day at most, and one upcoming booking per number."
+            },
+            {
+              "type": "text",
+              "text": "The page patients open is currently in Arabic."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supplies",
+      "label": "\uD83D\uDED2 Supplies",
+      "title": "\uD83D\uDED2 Supplies and stock",
+      "lead": "Choose materials, send the order, and follow what you have left.",
+      "cards": [
+        {
+          "title": "Purchase list",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/offers.png",
+              "caption": "Categories, supplier offers and the purchase list"
+            },
+            {
+              "type": "bullets",
+              "text": "More than 300 items in 23 categories, searchable in Arabic or English.\nClick a card to add it; sizes and shades ask for a quantity of each.\n\"\uD83D\uDCF2 Save and send to supplier\": an order sheet with product photos, as image, PDF or text. Prices are hidden unless you show them.\n\"⚠️ Add stock shortages\" fills the list with what is running out."
+            }
+          ]
+        },
+        {
+          "title": "\uD83D\uDCE6 Stock and receiving",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/supplies-stock.png",
+              "caption": "Out of stock in red, running low in orange"
+            },
+            {
+              "type": "bullets",
+              "text": "When an order arrives, adjust the received quantity and price. Stock and expenses are updated once.\nRecord use, count your stock and set a minimum for each item.\nYou are notified when an item reaches its minimum, or an order has not arrived after 3 days.\nImplants are tracked by diameter and length for every system."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "label": "\uD83D\uDCC8 Profit",
+      "title": "\uD83D\uDCC8 Expenses and profit",
+      "lead": "See what came in, what went out and what patients owe.",
+      "cards": [
+        {
+          "title": "\uD83E\uDDFE Expenses and net income",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/expenses.png",
+              "caption": "Received, expenses, net income and debts"
+            },
+            {
+              "type": "bullets",
+              "text": "From the \"Reports\" menu → \"\uD83E\uDDFE Expenses and net income\".\nNet income = payments received − expenses in the period you choose.\nLab work and supplies are added to expenses automatically."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prf",
+      "label": "\uD83D\uDC89 PRF & plasma",
+      "title": "\uD83D\uDC89 PRF and platelet-rich plasma",
+      "lead": "A quick reference, also inside the program.",
+      "cards": [
+        {
+          "title": "Preparation table",
+          "blocks": [
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "Type",
+                  "Form",
+                  "Force",
+                  "Time",
+                  "Tube and device"
+                ],
+                [
+                  "L-PRF",
+                  "Solid membrane",
+                  "≈ 400–700 g",
+                  "12 min",
+                  "Glass, fixed angle"
+                ],
+                [
+                  "A-PRF",
+                  "Solid membrane",
+                  "≈ 200 g",
+                  "14 min",
+                  "Glass"
+                ],
+                [
+                  "A-PRF+",
+                  "Solid membrane",
+                  "≈ 200 g",
+                  "8 min",
+                  "Glass"
+                ],
+                [
+                  "H-PRF",
+                  "Solid membrane",
+                  "700 g",
+                  "8 min",
+                  "Glass, horizontal"
+                ],
+                [
+                  "i-PRF (original)",
+                  "Injectable liquid",
+                  "≈ 60 g",
+                  "3 min",
+                  "Plastic, stays liquid 15–20 minutes"
+                ],
+                [
+                  "i-PRF (horizontal)",
+                  "Injectable liquid",
+                  "300 g",
+                  "5 min",
+                  "Plastic, horizontal"
+                ],
+                [
+                  "C-PRF",
+                  "Concentrated liquid",
+                  "2000 g",
+                  "8 min",
+                  "Plastic, horizontal; draw 0.3–0.5 ml"
+                ],
+                [
+                  "PRP",
+                  "Plasma",
+                  "Two spins, e.g. 100 g then 400 g",
+                  "10 + 10 min",
+                  "Sodium citrate tube"
+                ]
+              ]
+            },
+            {
+              "type": "bullets",
+              "text": "**Speed alone is not enough:** the same rpm gives a different force on another machine. The calculator in the program converts between them from the rotor radius.\n**Timing:** start spinning within 60–90 seconds of drawing blood, because solid PRF has no anticoagulant.\n**Tubes:** glass for solid, plastic for liquid."
+            }
+          ]
+        },
+        {
+          "title": "What does the evidence say?",
+          "blocks": [
+            {
+              "type": "bullets",
+              "text": "Strongest in intrabony defects and gingival recession.\nThird molar extraction: clearly less dry socket.\nSocket preservation: best effect in the first 2–3 months.\nSinus lift with graft: no proven benefit.\nPatients on anticoagulants: useful for haemostasis after extraction, from small studies."
+            },
+            {
+              "type": "note",
+              "text": "Values differ between devices and studies. Follow your device's protocol first."
+            },
+            {
+              "type": "text",
+              "text": "**Sources:** [Periodontology 2000 (2024)](https://onlinelibrary.wiley.com/doi/full/10.1111/prd.12521), [Dent J 2025](https://www.mdpi.com/2304-6767/13/10/476), [Optimization of PRF](https://pubmed.ncbi.nlm.nih.gov/37681522/), [Miron 2017](https://link.springer.com/10.1007/s00784-017-2133-z), [PMC8684569](https://pmc.ncbi.nlm.nih.gov/articles/PMC8684569), [PRF with anticoagulants 2024](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11467017/), [PRP](https://pmc.ncbi.nlm.nih.gov/articles/PMC4005024)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "label": "\uD83D\uDD14 Settings & alerts",
+      "title": "\uD83D\uDD14 Settings and notifications",
+      "lead": "Your clinic details, and alerts for appointments, lab and stock.",
+      "cards": [
+        {
+          "title": "\uD83C\uDFE5 Clinic details",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "img/en/clinic-setup.png",
+              "caption": "Shown at first start; edit it in Settings → \"\uD83C\uDFE5 Clinic details\""
+            },
+            {
+              "type": "bullets",
+              "text": "The clinic, dentist and specialty appear on prescriptions, lab and supply orders and WhatsApp messages.\nThe country sets the currency and the dialling code.\nThe city shows suppliers and labs in your area."
+            },
+            {
+              "type": "safe",
+              "text": "**Privacy:** the country and city are sent to the dentist counter and appear only as numbers. If you enter your full name and phone as a contact, only the program's owner sees them."
+            }
+          ]
+        },
+        {
+          "title": "Notifications",
+          "blocks": [
+            {
+              "type": "table",
+              "rows": [
+                [
+                  "Category",
+                  "Examples"
+                ],
+                [
+                  "\uD83D\uDCC5 Appointments",
+                  "Today's appointments, a patient due soon, tomorrow's list after 3 pm"
+                ],
+                [
+                  "\uD83E\uDDB7 Lab",
+                  "Overdue work, work due today or tomorrow"
+                ],
+                [
+                  "\uD83D\uDCE6 Supplies",
+                  "An item out of stock or running low, an order not received"
+                ],
+                [
+                  "⬆️ Updates",
+                  "A new version of the program"
+                ]
+              ]
+            },
+            {
+              "type": "image",
+              "src": "img/en/notify-settings.png",
+              "caption": "Choose the categories, lead time and sound"
+            },
+            {
+              "type": "bullets",
+              "text": "A small floating ball appears over other programs: red is urgent, orange is a warning, blue is normal.\nDrag it anywhere. It disappears when everything is read."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "title": "Alnawajidh: free dental clinic software",
+  "description": "For dentists and dental students: treatment steps, diagnostic help, prescriptions, dental lab orders and accounts, appointments and net profit. Free for life.",
+  "more": "See the tutorials",
+  "slides": [
+    {
+      "tab": "Overview",
+      "title": "Your whole clinic in one program",
+      "text": "For dentists and dental students, and free for life. Follow one complex child case through the slides, from first visit to final account.",
+      "src": "img/en/main.png",
+      "theme": "navy"
+    },
+    {
+      "tab": "Register",
+      "title": "A new patient, aged 8",
+      "text": "A Class III bite, an abscess on a primary molar and a missing front tooth. Her details and \"Penicillin allergy\" go into one form.",
+      "src": "img/en/new-patient.png",
+      "theme": "blue"
+    },
+    {
+      "tab": "Search",
+      "title": "Her file opens with two letters",
+      "text": "At every visit, type the start of the name or the file number and the list filters as you type.",
+      "src": "img/en/search.png",
+      "theme": "navy"
+    },
+    {
+      "tab": "Assess",
+      "title": "An assessment made for children",
+      "text": "Behaviour, caries risk and guardian consent, with the maximum anesthetic worked out from her weight.",
+      "src": "img/en/kid-tab.png",
+      "theme": "green"
+    },
+    {
+      "tab": "X-rays",
+      "title": "The Class III, in numbers",
+      "text": "A cephalogram with 42 measurements, each with its norm and meaning, and a suggested reading for you to review.",
+      "src": "img/en/kid-ceph.png",
+      "theme": "navy"
+    },
+    {
+      "tab": "Plan",
+      "title": "The plan, drawn on her teeth",
+      "text": "A mixed chart: the abscess on 75, the expander and facemask, the temporary tooth and the sealants, with cost and balance.",
+      "src": "img/en/kid-chart.png",
+      "theme": "violet"
+    },
+    {
+      "tab": "Session",
+      "title": "The abscess first, step by step",
+      "text": "The primary pulpectomy stages in order: what is done and what is next. Payment and next visit in the same window.",
+      "src": "img/en/kid-steps.png",
+      "theme": "teal"
+    },
+    {
+      "tab": "Prescribe",
+      "title": "It notices the penicillin allergy",
+      "text": "It suggests metronidazole instead of amoxicillin, at the dose for age 8, and names the reference.",
+      "src": "img/en/kid-rx.png",
+      "theme": "wine"
+    },
+    {
+      "tab": "Lab",
+      "title": "Her temporary front tooth is on its way",
+      "text": "Tooth, shade, impression and due date on a colour sheet that reaches the lab by WhatsApp.",
+      "src": "img/en/kid-lab-order.png",
+      "theme": "teal"
+    },
+    {
+      "tab": "Appointments",
+      "title": "The parents won't forget",
+      "text": "A drag-and-drop calendar, WhatsApp reminders, and a link patients can book from on their phones.",
+      "src": "img/en/calendar.png",
+      "theme": "blue"
+    },
+    {
+      "tab": "Accounts",
+      "title": "The lab has its own account",
+      "text": "What you sent, paid and still owe each lab, with a statement ready to send.",
+      "src": "img/en/lab-accounts.png",
+      "theme": "violet"
+    },
+    {
+      "tab": "Profit",
+      "title": "And the net profit is clear",
+      "text": "Payments, expenses and debts in one place, with a comparison between months.",
+      "src": "img/en/expenses.png",
+      "theme": "green"
+    },
+    {
+      "tab": "Students",
+      "title": "Learn while you document",
+      "text": "The reasons and stages of each treatment, what each measurement means, and doses with their references.",
+      "src": "img/en/kid-details.png",
+      "theme": "blue"
+    }
+  ],
+  "features": {
+    "title": "Everything a clinic needs, with no subscription",
+    "text": "Runs on Windows 10 and 11, in Arabic and English, with your patients' data on your own computer.",
+    "items": "Colour tooth chart: every treatment drawn on its tooth\nPlan and payments: each patient's balance per treatment cycle\nPrescriptions and tests: suggestions, warnings and your letterhead\nDental lab: orders, due dates and accounts\nSupplies and stock: more than 300 items and low-stock alerts\nImplant stock: by diameter and length for each system\nExpenses and profit: net income and debts\nCalendar: drag and drop, with WhatsApp reminders\nX-rays: sensor, TWAIN and DICOM files\nCephalometrics: tracing, measurements and report\nPediatric dentistry: primary teeth and dose by weight\nBackups: automatic, with Ctrl+Z to undo"
+  },
+  "learn": {
+    "title": "Learn the program in pictures",
+    "text": "Pick the section you need. Every feature has an explanation and screenshots."
+  },
+  "ads": {
+    "title": "For suppliers, labs and pharmaceutical companies",
+    "text": "Introduce yourself inside the program, at the moment the dentist is choosing.",
+    "src": "img/en/offers-cards.png",
+    "button": "Contact us to advertise",
+    "groups": [
+      {
+        "title": "Suppliers and depots",
+        "items": "Your offer inside the material's category and in search\nA button that adds it to the dentist's purchase list"
+      },
+      {
+        "title": "Dental labs",
+        "items": "Suggested to dentists in your area\nAdded with your prices in one click"
+      },
+      {
+        "title": "Pharmaceutical companies",
+        "items": "Your brand name beside the generic drug\nEach country has its own names, and the dentist chooses"
+      },
+      {
+        "title": "For every advertiser",
+        "items": "Choose the country, cities and duration\nSuppliers and labs: a report of views and clicks"
+      }
+    ],
+    "note": "Supplier and lab cards are marked \"Sponsored\". Advertising never changes the medical suggestions or warnings, and advertisers receive no data about dentists or patients."
+  },
+  "end": {
+    "title": "Alnawajidh is free for life",
+    "text": "No subscription and no monthly fees."
+  },
+  "foot": {
+    "title": "Alnawajidh Dental Clinic Manager",
+    "text": "Patient data stays on your computer, and none of it is uploaded unless you turn on online appointments yourself. Suggestions and warnings are there to help; the decision is the dentist's. Names and numbers in the screenshots are demo data."
+  },
+  "contact": "https://www.facebook.com/alnawajidh",
+  "video": "https://youtu.be/Z2bde3m3K_w",
+  "about": {
+    "title": "About us",
+    "name": "Dr. Mustafa Blal",
+    "role": "Doctor of Dental Surgery (DDS)",
+    "text": "A practicing dentist who designed Alnawajidh for his own clinic from everyday work, then made it free for colleagues and dental students.",
+    "email": "dds.m.blal@gmail.com",
+    "phone": "+963944523278",
+    "page": "Alnawajidh on Facebook",
+    "programsTitle": "Our programs",
+    "programs": [
+      {
+        "title": "Alnawajidh Dental Clinic Manager",
+        "text": "For dentists and dental students: patients, treatments, prescriptions, lab, appointments and profit. Free for life.",
+        "button": "Download",
+        "link": "https://github.com/ddsmblal/My_clinic/releases/latest/download/MyClinic_Setup.exe"
+      },
+      {
+        "title": "Al-Mutaman Accounting",
+        "text": "For mobile phone parts and repair shops: sales, stock, repair workshop, accounting and reports, with branches linked in one network.\nThe trial is a RAR file. It needs SQL Server 2025 Express, and the installer guides you to download it from Microsoft. For help with setup and activation, message us on WhatsApp.",
+        "button": "Download the trial",
+        "link": "https://drive.google.com/file/d/1Lqpr_p-HKzAYGE2vIsQhoI3Du7NUv0mg/view?usp=sharing"
+      }
+    ]
+  }
+}

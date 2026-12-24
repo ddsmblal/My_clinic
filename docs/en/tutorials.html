@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alnawajidh tutorials</title>
+<meta name="description" content="Illustrated guides to the main features, in the order of your working day">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.85 "Segoe UI",Tahoma,Arial,sans-serif;color:#1f2937;background:#f8fafb}
+.head{background:#2563eb;color:#fff;padding:22px 20px}
+.head>div,main{max-width:1000px;margin:auto}
+.head h1{margin:0;font-size:26px}.head p{margin:4px 0 0;color:#dbeafe}
+main{padding:0 20px 60px}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;background:#f8fafb;border-bottom:1px solid #e5e7eb}
+.tabs a{flex:none;padding:7px 16px;border-radius:20px;background:#e8edf5;color:#334155;text-decoration:none;font-weight:600;font-size:15px}
+.tabs a:hover{background:#dbeafe}.tabs a[aria-selected=true]{background:#2563eb;color:#fff}
+.tabs a:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}
+.panel{scroll-margin-top:125px}
+.js .panel{display:none}.js .panel.on{display:block}
+.panel>h2{font-size:24px;color:#1e3a8a;margin:26px 0 4px}
+.lead{margin:0 0 8px;color:#475569}
+article{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:6px 24px 18px;margin:18px 0}
+h3{font-size:20px;color:#1d4ed8;margin:14px 0 6px}h4{font-size:17px;color:#0f766e;margin:18px 0 4px}
+ul,ol{margin:6px 0;padding-inline-start:24px}li{margin:4px 0}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid #e5e7eb;padding:7px 10px;text-align:start;vertical-align:top}
+th{background:#eff6ff;color:#1e3a8a}tr:nth-child(even) td{background:#f9fafb}
+figure{margin:16px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+figcaption{color:#475569;font-size:14px;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.note{background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:10px 14px;margin:14px 0}
+.safe{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:10px 14px;margin:14px 0}
+.src{font-size:14px}.src a,.more{color:#1d4ed8}
+footer{text-align:center;color:#64748b;font-size:14px;padding:0 20px 30px}
+@media(max-width:640px){.two{grid-template-columns:1fr}article{padding:4px 15px 14px}main{padding:0 14px 50px}}
+@media(min-width:641px){.tabs{flex-wrap:wrap}}
+@media print{.tabs{display:none}.js .panel{display:block}}
+</style>
+</head>
+<body><!--site--><style>.site a{font-variant-ligatures:no-common-ligatures}.site{background:#102a43;padding:0 24px;position:relative;z-index:20}.site>div{max-width:1200px;margin:auto;min-height:64px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.site a{color:#dbe6f0;text-decoration:none;padding:6px 13px;border-radius:8px;font:600 15px/1.6 "Plex Arabic","Segoe UI",Tahoma,sans-serif}.site a:hover{background:#1f3d59;color:#fff}.site a.on{color:#fff;box-shadow:inset 0 -3px 0 #8cc63f;border-radius:8px 8px 0 0}.site a.brand{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:700;color:#fff;padding:6px 0;margin-inline-end:18px}.site a.brand:hover{background:none}.site .brand img{width:34px;height:34px;display:block}.site a.lang{margin-inline-start:auto;box-shadow:inset 0 0 0 1px #4c6a86}.site a.dl{background:#8cc63f;color:#102a43;margin-inline-start:6px;padding:7px 20px}.site a.dl:hover{background:#a0d558;color:#102a43}@media print{.site{display:none}}@media(max-width:760px){.site{padding:6px 14px}.site>div{gap:0 2px}.site a{padding:4px 9px;font-size:14px}.site a.brand{width:100%;margin:0;padding:4px 0}.site a.dl{position:absolute;inset-inline-end:14px;top:10px;padding:4px 14px}nav ol{columns:1}}</style><div class="site"><div><a class="brand" href="./"><img src="../img/logo.png" alt="">Alnawajidh</a><a href="./">Home</a><a href="tutorials.html" class=on aria-current=page>Tutorials</a><a href="../guide.html">User guide (Arabic)</a><a href="./#about">About</a><a class="lang" lang="ar" href="../tutorials.html">العربية</a><a class="dl" href="https://github.com/ddsmblal/My_clinic/releases/latest/download/MyClinic_Setup.exe">Download</a></div></div><!--/site-->
+
+<header class="head"><div><h1>Alnawajidh tutorials</h1><p>Illustrated guides to the main features, in the order of your working day</p></div></header>
+<main>
+<nav class="tabs" role="tablist" aria-label="Tutorial sections"><a role="tab" href="#journey">🧒 A patient's journey</a><a role="tab" href="#patients">👤 Patient</a><a role="tab" href="#plan">🦷 Plan &amp; sessions</a><a role="tab" href="#rx">💊 Prescriptions &amp; tests</a><a role="tab" href="#xray">🖼 X-rays</a><a role="tab" href="#kids">🧒 Children</a><a role="tab" href="#lab">🦷 Dental lab</a><a role="tab" href="#appointments">📅 Appointments</a><a role="tab" href="#supplies">🛒 Supplies</a><a role="tab" href="#finance">📈 Profit</a><a role="tab" href="#prf">💉 PRF &amp; plasma</a><a role="tab" href="#settings">🔔 Settings &amp; alerts</a></nav>
+
+<section class="panel" id="journey"><h2>🧒 A patient's journey: first visit to final account</h2><p class="lead">An 8-year-old girl with a Class III bite, an abscess on a primary molar, a missing front tooth and a penicillin allergy. This is how her case runs in Alnawajidh. The case and images are fictional.</p>
+<article><h3>1. Registration</h3>
+<figure><a href="../img/en/new-patient.png" target="_blank"><img src="../img/en/new-patient.png" alt="The child's details at the first visit" loading="lazy"></a><figcaption>The child's details at the first visit</figcaption></figure>
+<ul><li>Name, date of birth and the parent's phone. The program works out her age: 8.</li><li>In &quot;Health status&quot; you write &quot;Penicillin allergy&quot;. It matters later, when you prescribe.</li></ul></article>
+<article><h3>2. Opening the file</h3>
+<figure><a href="../img/en/search.png" target="_blank"><img src="../img/en/search.png" alt="Two letters are enough" loading="lazy"></a><figcaption>Two letters are enough</figcaption></figure>
+<p>At every later visit, type the start of her name and her file appears.</p></article>
+<article><h3>3. Assessing the child</h3>
+<figure><a href="../img/en/kid-tab.png" target="_blank"><img src="../img/en/kid-tab.png" alt="The &quot;Pediatric&quot; tab" loading="lazy"></a><figcaption>The &quot;Pediatric&quot; tab</figcaption></figure>
+<ul><li>Weight 25.5 kg, behaviour (Frankl), caries risk and guardian consent.</li><li>The maximum anesthetic is worked out by weight: 112 mg of lidocaine, or 3.1 cartridges.</li><li>It lists the teeth that are changing at this age.</li></ul></article>
+<article><h3>4. X-rays</h3>
+<figure><a href="../img/en/kid-xray.png" target="_blank"><img src="../img/en/kid-xray.png" alt="Periapical of tooth 75, panoramic and cephalometric" loading="lazy"></a><figcaption>Periapical of tooth 75, panoramic and cephalometric</figcaption></figure>
+<p>Capture them from the sensor or drag them in, and link the periapical to tooth 75.</p></article>
+<article><h3>5. Diagnosing the Class III</h3>
+<figure><a href="../img/en/kid-ceph.png" target="_blank"><img src="../img/en/kid-ceph.png" alt="Suggested reading: skeletal Class III" loading="lazy"></a><figcaption>Suggested reading: skeletal Class III</figcaption></figure>
+<ul><li>After placing the landmarks, each measurement appears with its norm: ANB is negative and Wits agrees.</li><li>Vertebral stage CS1: before the growth peak, a good time to discuss a facemask.</li><li>The reading is a suggestion; the diagnosis is yours.</li></ul></article>
+<article><h3>6. Treatment plan</h3>
+<figure><a href="../img/en/kid-plan.png" target="_blank"><img src="../img/en/kid-plan.png" alt="Plan, cost and sessions" loading="lazy"></a><figcaption>Plan, cost and sessions</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Problem</th><th>Added to the plan</th></tr></thead><tbody><tr><td dir="ltr">Abscess on primary molar 75</td><td dir="ltr">Primary pulpectomy, then a stainless steel crown</td></tr>
+<tr><td dir="ltr">Class III bite</td><td dir="ltr">Palatal expansion (RPE) with a facemask</td></tr>
+<tr><td dir="ltr">Missing front tooth 11</td><td dir="ltr">Acrylic partial appliance carrying a temporary tooth</td></tr>
+<tr><td dir="ltr">Protecting permanent molars 16 and 26</td><td dir="ltr">Fissure sealants</td></tr>
+</tbody></table></div>
+<figure><a href="../img/en/kid-chart.png" target="_blank"><img src="../img/en/kid-chart.png" alt="The same plan on a mixed chart: primary and permanent teeth" loading="lazy"></a><figcaption>The same plan on a mixed chart: primary and permanent teeth</figcaption></figure>
+<div class="note">This plan is an illustration. With advanced root resorption, for example, extraction and a space maintainer may suit better; both are in the list.</div></article>
+<article><h3>7. Today's session: the abscess first</h3>
+<div class="two"><figure><a href="../img/en/kid-details.png" target="_blank"><img src="../img/en/kid-details.png" alt="Reason: abscess or sinus tract" loading="lazy"></a><figcaption>Reason: abscess or sinus tract</figcaption></figure><figure><a href="../img/en/kid-steps.png" target="_blank"><img src="../img/en/kid-steps.png" alt="Stage one is done and stage two is ready" loading="lazy"></a><figcaption>Stage one is done and stage two is ready</figcaption></figure></div>
+<p>Choose the reason and filling material, then record the finished stage, the payment and the next appointment in one window.</p></article>
+<article><h3>8. Prescription</h3>
+<figure><a href="../img/en/kid-rx.png" target="_blank"><img src="../img/en/kid-rx.png" alt="The penicillin alternative at a dose for an 8-year-old" loading="lazy"></a><figcaption>The penicillin alternative at a dose for an 8-year-old</figcaption></figure>
+<ul><li>Choose &quot;spreading abscess&quot; and it suggests metronidazole instead of amoxicillin because of the allergy, at the dose for her age.</li><li>It also reminds you to drain first, and that antibiotics are only for spreading infection or systemic signs.</li><li>Always check that the patient condition boxes match your patient.</li></ul></article>
+<article><h3>9. Lab: the temporary front tooth</h3>
+<figure><a href="../img/en/kid-lab-order.png" target="_blank"><img src="../img/en/kid-lab-order.png" alt="Order for a partial appliance carrying tooth 11" loading="lazy"></a><figcaption>Order for a partial appliance carrying tooth 11</figcaption></figure>
+<p>Set the tooth, shade, impression and due date, and send the sheet by WhatsApp. The cost goes to the lab account and the expenses.</p></article>
+<article><h3>10. Next appointment</h3>
+<figure><a href="../img/en/whatsapp.png" target="_blank"><img src="../img/en/whatsapp.png" alt="Reminding the parents" loading="lazy"></a><figcaption>Reminding the parents</figcaption></figure>
+<p>The appointment shows in the calendar, and a ready WhatsApp message reminds the parents when you press send.</p></article>
+<article><h3>11. The account</h3>
+<figure><a href="../img/en/expenses.png" target="_blank"><img src="../img/en/expenses.png" alt="Payments, expenses, debts and net profit" loading="lazy"></a><figcaption>Payments, expenses, debts and net profit</figcaption></figure>
+<p>What the parents paid and still owe is in her file, and the lab cost is counted, so you see the net profit without adding anything up.</p></article></section>
+<section class="panel" id="patients"><h2>👤 Patients: add and find</h2><p class="lead">From the first visit to the open file.</p>
+<article><h3>➕ New patient</h3>
+<figure><a href="../img/en/new-patient.png" target="_blank"><img src="../img/en/new-patient.png" alt="Patient details form" loading="lazy"></a><figcaption>Patient details form</figcaption></figure>
+<ol><li>On the main window press &quot;➕ Add new patient&quot;.</li><li>Enter the name, date of birth and phone. The year alone or the age is accepted too.</li><li>Write the health status (allergy, anticoagulants, pregnancy...). Prescription warnings are taken from it.</li><li>Pick the next appointment if you like, then save.</li></ol></article>
+<article><h3>🔍 Find a patient</h3>
+<figure><a href="../img/en/search.png" target="_blank"><img src="../img/en/search.png" alt="The list filters as you type" loading="lazy"></a><figcaption>The list filters as you type</figcaption></figure>
+<ul><li>Search by name or file number in the box above the list.</li><li>Choose how to match: starts with first name, starts with full name, or contains any part.</li><li>The &quot;⋮&quot; button on a patient card opens the file, a prescription or a lab request directly.</li></ul></article>
+<article><h3>Main window</h3>
+<figure><a href="../img/en/main.png" target="_blank"><img src="../img/en/main.png" alt="Clinic dashboard and patient list" loading="lazy"></a><figcaption>Clinic dashboard and patient list</figcaption></figure>
+<ul><li><b>Patient list:</b> search by name or file number.</li><li><b>Upcoming visits</b> at the top, with a &quot;Calendar&quot; button.</li><li><b>Cards below:</b> payments received, largest debts and latest patients.</li><li>The &quot;✏️&quot; button in the top bar chooses its shortcuts.</li></ul></article></section>
+<section class="panel" id="plan"><h2>🦷 Treatment plan and sessions</h2><p class="lead">From the tooth chart to the session and the payment.</p>
+<article><h3>🦷 Tooth chart</h3>
+<p>Every treatment is drawn on its tooth: filling, root canal, implant or extraction.</p>
+<figure><a href="../img/en/patient-chart.png" target="_blank"><img src="../img/en/patient-chart.png" alt="Patient file and tooth chart" loading="lazy"></a><figcaption>Patient file and tooth chart</figcaption></figure>
+<ul><li>Right-click a tooth to add a treatment quickly.</li><li>Left-click it to record a session.</li><li>Hover over a tooth to see its history.</li></ul></article>
+<article><h3>➕ New treatments</h3>
+<ol><li>Select the teeth.</li><li>Search for the treatment, or pick a section and then a specialty.</li><li>Double-click to add it, adjust the price if needed, then save.</li></ol>
+<figure><a href="../img/en/patient-new.png" target="_blank"><img src="../img/en/patient-new.png" alt="Choosing teeth and treatments" loading="lazy"></a><figcaption>Choosing teeth and treatments</figcaption></figure></article>
+<article><h3>📝 Reason for treatment</h3>
+<figure><a href="../img/en/details-endo.png" target="_blank"><img src="../img/en/details-endo.png" alt="Ready-made reasons to choose from" loading="lazy"></a><figcaption>Ready-made reasons to choose from</figcaption></figure>
+<p>When you add a treatment its usual reasons and details appear, so one click records them. They are saved with the tooth.</p></article>
+<article><h3>✔️ Sessions step by step</h3>
+<div class="two"><figure><a href="../img/en/steps-implant.png" target="_blank"><img src="../img/en/steps-implant.png" alt="Implant stages: done and next" loading="lazy"></a><figcaption>Implant stages: done and next</figcaption></figure><figure><a href="../img/en/steps-endo.png" target="_blank"><img src="../img/en/steps-endo.png" alt="Root canal stages" loading="lazy"></a><figcaption>Root canal stages</figcaption></figure></div>
+<ul><li>Click a tooth to record a session and its treatment stages appear in order.</li><li>A finished stage is marked ✔ and the next one is already selected.</li><li>Record the payment and the next appointment in the same window, or write a prescription from it.</li></ul></article>
+<article><h3>💵 Plan and payments</h3>
+<figure><a href="../img/en/patient-plan.png" target="_blank"><img src="../img/en/patient-plan.png" alt="Proposed treatments, sessions and financial summary" loading="lazy"></a><figcaption>Proposed treatments, sessions and financial summary</figcaption></figure>
+<ul><li><b>Proposed treatments:</b> the plan and its prices.</li><li><b>Current treatments:</b> the sessions and what was paid in each.</li><li>The summary shows total, paid and remaining for every treatment cycle.</li></ul></article></section>
+<section class="panel" id="rx"><h2>💊 Prescriptions and lab tests</h2><p class="lead">Faster prescribing, with interaction warnings and lab requests.</p>
+<article><h3>Where to find them</h3>
+<figure><a href="../img/en/patient-rx.png" target="_blank"><img src="../img/en/patient-rx.png" alt="The prescriptions tab in the patient file" loading="lazy"></a><figcaption>The prescriptions tab in the patient file</figcaption></figure>
+<ul><li>The &quot;💊 Prescriptions &amp; labs&quot; tab lists every prescription and request; double-click to open one.</li><li>Or use the &quot;⋮&quot; button on the patient card in the main list.</li></ul></article>
+<article><h3>🧭 Prescription assistant</h3>
+<figure><a href="../img/en/rx.png" target="_blank"><img src="../img/en/rx.png" alt="Red warning: ibuprofen for a patient on warfarin" loading="lazy"></a><figcaption>Red warning: ibuprofen for a patient on warfarin</figcaption></figure>
+<ol><li><b>Choose the reason</b>, then &quot;💡 Suggest drugs&quot;. For pulpal pain, dry socket and a localized abscess it suggests pain relief only, because the reference does not recommend an antibiotic.</li><li><b>Check the patient conditions:</b> allergies, pregnancy, anticoagulants, asthma and others are detected from the health status, and you can change them.</li><li><b>Read the warnings.</b></li></ol>
+<div class="tw"><table><thead><tr><th>Warning</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td dir="ltr">⛔ Red</td><td dir="ltr">Contraindicated by the reference</td><td dir="ltr">Metronidazole with warfarin, or amoxicillin with penicillin allergy</td></tr>
+<tr><td dir="ltr">⚠️ Yellow</td><td dir="ltr">Caution</td><td dir="ltr">Asthma, elderly patients, unnecessary antibiotic</td></tr>
+<tr><td dir="ltr">ℹ️ Blue</td><td dir="ltr">Information</td><td dir="ltr">No alcohol with metronidazole</td></tr>
+</tbody></table></div>
+<p>Suggestions adapt to the patient: for example paracetamol instead of ibuprofen in pregnancy or with anticoagulants, and nystatin instead of miconazole with warfarin or statins.</p>
+<div class="note">The rules are reminders. They do not cover every interaction and do not replace your judgment or the drug leaflet. A warning never blocks you; it asks before printing or sending.</div></article>
+<article><h3>Default adult doses</h3>
+<p>You can edit any drug in the prescription settings, and the program never overwrites your changes.</p>
+<div class="tw"><table><thead><tr><th>Drug</th><th>Directions</th><th>Reference</th></tr></thead><tbody><tr><td dir="ltr">Amoxicillin 500 mg</td><td dir="ltr">3 times daily for 5 days, review after 3 days</td><td dir="ltr">SDCEP</td></tr>
+<tr><td dir="ltr">Penicillin V 250 mg</td><td dir="ltr">2 tablets 4 times daily, half an hour before food, for 5 days</td><td dir="ltr">SDCEP</td></tr>
+<tr><td dir="ltr">Metronidazole 400 mg</td><td dir="ltr">3 times daily for 5 days; no alcohol until 48 hours after</td><td dir="ltr">SDCEP</td></tr>
+<tr><td dir="ltr">Clindamycin 300 mg</td><td dir="ltr">4 times daily for 5 days (second line); stop at once if diarrhoea occurs</td><td dir="ltr">SDCEP</td></tr>
+<tr><td dir="ltr">Azithromycin 250 mg</td><td dir="ltr">2 tablets on day one, then 1 daily for 4 days</td><td dir="ltr">ADA</td></tr>
+<tr><td dir="ltr">Cefalexin 500 mg</td><td dir="ltr">4 times daily for 5 days</td><td dir="ltr">ADA</td></tr>
+<tr><td dir="ltr">Ibuprofen 400 mg</td><td dir="ltr">4 times daily after food, 5 days at most</td><td dir="ltr">SDCEP</td></tr>
+<tr><td dir="ltr">Paracetamol 500 mg</td><td dir="ltr">2 tablets 4 times daily, no more than 8 tablets a day</td><td dir="ltr">SDCEP</td></tr>
+<tr><td dir="ltr">Chlorhexidine 0.2%</td><td dir="ltr">10 ml for one minute twice daily, 30 minutes apart from toothpaste</td><td dir="ltr">SDCEP</td></tr>
+<tr><td dir="ltr">Nystatin suspension</td><td dir="ltr">1 ml 4 times daily for 7 days, continue 48 hours after healing</td><td dir="ltr">SDCEP</td></tr>
+</tbody></table></div>
+<div class="note">This table is for dentists, not patients. Check the dose, the patient and the strengths available in your country before prescribing.</div></article>
+<article><h3>⚙️ Prescription header</h3>
+<figure><a href="../img/en/rx-settings.png" target="_blank"><img src="../img/en/rx-settings.png" alt="Header details and paper size" loading="lazy"></a><figcaption>Header details and paper size</figcaption></figure>
+<p>In Settings → &quot;💊 Prescription&quot;: name, specialty, address and logo, A5 or A4 paper, and printing on pre-printed paper.</p></article>
+<article><h3>🧪 Lab test request</h3>
+<ul><li>Choose the case and its common tests are ticked: before extraction with warfarin, before implants, diabetic patient, recurrent ulcers and more.</li><li>Add or remove any test, and combine more than one case.</li><li>Print it on your letterhead or send it by WhatsApp to the patient or the laboratory.</li></ul>
+<figure><a href="../img/en/lab-request.png" target="_blank"><img src="../img/en/lab-request.png" alt="Choosing the case ticks the tests" loading="lazy"></a><figcaption>Choosing the case ticks the tests</figcaption></figure>
+<p>The ready-made cases are common templates and can be edited from &quot;⚙️ Lists&quot;.</p>
+<p><b>Sources:</b> <a href="https://sdcepdentalprescribing.nhs.scot/guidance/">SDCEP – Drug Prescribing for Dentistry</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/31668170/">ADA 2019</a></p></article></section>
+<section class="panel" id="xray"><h2>🖼 X-rays and diagnosis</h2><p class="lead">Add the image, measure on it, and study the cephalogram.</p>
+<article><h3>Adding X-rays</h3>
+<figure><a href="../img/en/patient-xray.png" target="_blank"><img src="../img/en/patient-xray.png" alt="The X-ray tab in the patient file" loading="lazy"></a><figcaption>The X-ray tab in the patient file</figcaption></figure>
+<ul><li>Drag the image onto the window, or add it from a file or disc.</li><li>Capture directly from an X-ray sensor or a TWAIN device.</li><li>DICOM files open as well.</li><li>Link the image to its tooth and it appears in the X-ray chart.</li></ul></article>
+<article><h3>📏 Measuring on X-rays</h3>
+<figure><a href="../img/en/measure.png" target="_blank"><img src="../img/en/measure.png" alt="Lengths and angles on a periapical image" loading="lazy"></a><figcaption>Lengths and angles on a periapical image</figcaption></figure>
+<ul><li>Ruler, curved canal length, angle, and angle between two axes.</li><li>Calibrate once with the sensor size, or on a file or implant of known length.</li><li>The program corrects the shooting angle when a tooth looks longer or shorter on a periapical image.</li></ul></article>
+<article><h3>📐 Cephalometric study</h3>
+<p>A five-step wizard: image, calibration, landmarks, results and report. It includes general, Syrian and Lebanese norms, and comparison with an earlier study.</p>
+<div class="two"><figure><a href="../img/en/ceph-points.png" target="_blank"><img src="../img/en/ceph-points.png" alt="Landmarks on a synthetic image" loading="lazy"></a><figcaption>Landmarks on a synthetic image</figcaption></figure><figure><a href="../img/en/ceph.png" target="_blank"><img src="../img/en/ceph.png" alt="Each measurement with its norm and meaning" loading="lazy"></a><figcaption>Each measurement with its norm and meaning</figcaption></figure></div>
+<p>[Read the full cephalometry study, with a calculator (in Arabic)](../ceph.html)</p></article></section>
+<section class="panel" id="kids"><h2>🧒 Pediatric dentistry</h2><p class="lead">Primary chart, assessment, and anesthetic dose by weight.</p>
+<article><h3>Treating children</h3>
+<figure><a href="../img/en/kid-chart.png" target="_blank"><img src="../img/en/kid-chart.png" alt="Mixed dentition: primary and permanent teeth" loading="lazy"></a><figcaption>Mixed dentition: primary and permanent teeth</figcaption></figure>
+<ul><li>Primary, mixed or permanent teeth are shown by the patient's age, and you can change it.</li><li>Ready-made items with reasons and stages: primary crowns, pulpotomy, space maintainers, trauma and interceptive orthodontics.</li><li>Treatments that do not usually suit children, such as implants, are hidden, with an option to show them and the reason.</li></ul>
+<figure><a href="../img/en/kid-tab.png" target="_blank"><img src="../img/en/kid-tab.png" alt="Assessment, maximum anesthetic dose, eruption and shedding" loading="lazy"></a><figcaption>Assessment, maximum anesthetic dose, eruption and shedding</figcaption></figure></article></section>
+<section class="panel" id="lab"><h2>🦷 Dental lab</h2><p class="lead">From sending the work with its shade and photos to the lab account.</p>
+<article><h3>Sending work to the lab</h3>
+<ul><li>From the &quot;Lab&quot; menu → &quot;➕ Send new work&quot;, or the &quot;🦷 Dental lab&quot; tab in the patient file.</li><li>Select a tooth, or drag across several, then right-click and choose the work type.</li><li>Several works can go in one order. Each appears as a coloured button under the chart; click it to edit its details.</li><li>Only the fields that fit the work type are shown; &quot;Show all fields&quot; reveals the rest.</li></ul>
+<figure><a href="../img/en/lab-order.png" target="_blank"><img src="../img/en/lab-order.png" alt="Order window" loading="lazy"></a><figcaption>Order window</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Work type</th><th>Fields shown</th></tr></thead><tbody><tr><td dir="ltr">Cast post and core</td><td dir="ltr">Impression and enclosures only</td></tr>
+<tr><td dir="ltr">Crown / bridge</td><td dir="ltr">Shade, finish line, stage, impression, occlusion, enclosures</td></tr>
+<tr><td dir="ltr">Inlay / onlay / veneer</td><td dir="ltr">Shade, finish line, bisque try-in or final, impression, occlusion, enclosures</td></tr>
+<tr><td dir="ltr">Implant crown</td><td dir="ltr">Shade, stage, impression, occlusion, enclosures with implant parts</td></tr>
+<tr><td dir="ltr">Dentures</td><td dir="ltr">Tooth shade, wax try-in or final, impression, enclosures</td></tr>
+<tr><td dir="ltr">Splint, retainer, tray</td><td dir="ltr">Impression and enclosures only</td></tr>
+</tbody></table></div>
+<div class="note"><b>Required:</b> the shade for aesthetic work, crowns and dentures, and whether units are connected, separate or splinted for crowns, bridges and veneers on two teeth or more.</div></article>
+<article><h3>📋 Following lab work</h3>
+<figure><a href="../img/en/lab-orders.png" target="_blank"><img src="../img/en/lab-orders.png" alt="All orders, overdue first in red" loading="lazy"></a><figcaption>All orders, overdue first in red</figcaption></figure>
+<ul><li>From the &quot;Lab&quot; menu: the orders of all patients.</li><li>Click the cards at the top to see what is at the lab or overdue.</li><li>&quot;📥 Receive work&quot; records one or several arrivals together.</li></ul></article>
+<article><h3>🎨 Shade map and layers</h3>
+<p>A shade for each area of the tooth instead of one shade. In the order window, under &quot;Shade&quot;, press &quot;🎨 Shade map and layers…&quot;.</p>
+<figure><a href="../img/en/shade-map.png" target="_blank"><img src="../img/en/shade-map.png" alt="Click a third, then its VITA shade" loading="lazy"></a><figcaption>Click a third, then its VITA shade</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Option</th><th>Values</th></tr></thead><tbody><tr><td dir="ltr">Thirds and dentin</td><td dir="ltr">A1 to D4 and BL bleach shades, or another code such as 2M2</td></tr>
+<tr><td dir="ltr">Enamel</td><td dir="ltr">E1 light, E2 medium, E3 dark, opal</td></tr>
+<tr><td dir="ltr">Incisal translucency</td><td dir="ltr">Neutral, blue, grey, amber, opalescent, low, marked</td></tr>
+<tr><td dir="ltr">Characterizations</td><td dir="ltr">Incisal halo, mamelons, white spots, craze lines, cervical tint</td></tr>
+<tr><td dir="ltr">Value and surface</td><td dir="ltr">High, medium or low value, texture and gloss</td></tr>
+<tr><td dir="ltr">Stump shade</td><td dir="ltr">ND1 to ND9, metal, zirconia</td></tr>
+</tbody></table></div>
+<h4>📷 Photos for the lab</h4>
+<ul><li>Add photos from a file, by pasting, from the patient's images, or by drag and drop.</li><li>When sent as an image or PDF, the order sheet and the photos are copied together and arrive in one paste.</li></ul></article>
+<article><h3>🔁 Remakes and extra charges</h3>
+<ul><li>Sending a work back after receiving it sets a new send date and due date and counts the resends.</li><li>The program asks whether the lab charged extra; you can also add it later.</li><li>The extra amount is a separate expense, and the original cost stays as it was.</li></ul></article>
+<article><h3>💰 Lab accounts</h3>
+<p>From the &quot;Lab&quot; menu → &quot;💰 Lab accounts&quot;. Each lab has its total work, what you paid and what you owe.</p>
+<figure><a href="../img/en/lab-accounts.png" target="_blank"><img src="../img/en/lab-accounts.png" alt="Each lab's account and its statement" loading="lazy"></a><figcaption>Each lab's account and its statement</figcaption></figure>
+<ul><li>Record a payment, a discount or an opening balance.</li><li>Choose the period: whole account, this month, last month, last 3 months or this year.</li><li>Print the statement or send it by WhatsApp as PDF, image or text, with or without patient names.</li></ul>
+<div class="note">Payments are not recorded as expenses, because each work's cost became an expense when it was sent. Nothing is counted twice.</div></article></section>
+<section class="panel" id="appointments"><h2>📅 Appointments and patient booking</h2><p class="lead">The calendar and reminders work right away. The web page and the booking link are optional, in Settings → &quot;🌐 Online appointments&quot;.</p>
+<article><h3>🗓 Appointments calendar</h3>
+<figure><a href="../img/en/calendar.png" target="_blank"><img src="../img/en/calendar.png" alt="Week view" loading="lazy"></a><figcaption>Week view</figcaption></figure>
+<ul><li>From the &quot;Patients&quot; menu → &quot;🗓 Appointments calendar&quot;: day, week or month.</li><li>Click an empty slot to book, even for someone without a file yet.</li><li>Drag an appointment to move it.</li><li>Conflicting appointments are shown in red.</li></ul></article>
+<article><h3>📲 WhatsApp reminders</h3>
+<figure><a href="../img/en/whatsapp.png" target="_blank"><img src="../img/en/whatsapp.png" alt="Tomorrow's appointments with a send button" loading="lazy"></a><figcaption>Tomorrow's appointments with a send button</figcaption></figure>
+<p>The program opens WhatsApp with the message written and you press send. Nothing is sent automatically.</p></article>
+<article><h3>Online page in three steps</h3>
+<ol><li><b>What do you want?</b> &quot;Appointments only&quot; or &quot;Appointments + patient accounts&quot;.</li><li><b>The clinic name</b> as shown on the page.</li><li><b>A password for each person</b>, then agree and activate.</li></ol>
+<div class="tw"><table><thead><tr><th>Person</th><th>Can see</th><th>Required?</th></tr></thead><tbody><tr><td dir="ltr">📋 Secretary</td><td dir="ltr">Appointments: book, move and cancel. No amounts</td><td dir="ltr">Yes</td></tr>
+<tr><td dir="ltr">💳 Doctor</td><td dir="ltr">All of the above plus each patient's account, plan and sessions</td><td dir="ltr">Only with accounts</td></tr>
+<tr><td dir="ltr">👁 View only</td><td dir="ltr">Appointments without editing</td><td dir="ltr">No</td></tr>
+</tbody></table></div>
+<div class="note"><b>What is uploaded?</b> When you activate it, patient names, phones and appointments go to the server, with an account summary if you chose it. &quot;⛔ Stop and delete from the internet&quot; removes them.</div></article>
+<article><h3>👥 Patient booking link</h3>
+<ul><li>Share it on WhatsApp, or print its QR code for the clinic.</li><li>The patient chooses a day and a time, then enters a name and number, and the appointment reaches your program.</li><li>Only free times are shown, never another patient's name.</li><li>No booking less than an hour ahead, 3 bookings per device a day at most, and one upcoming booking per number.</li></ul>
+<p>The page patients open is currently in Arabic.</p></article></section>
+<section class="panel" id="supplies"><h2>🛒 Supplies and stock</h2><p class="lead">Choose materials, send the order, and follow what you have left.</p>
+<article><h3>Purchase list</h3>
+<figure><a href="../img/en/offers.png" target="_blank"><img src="../img/en/offers.png" alt="Categories, supplier offers and the purchase list" loading="lazy"></a><figcaption>Categories, supplier offers and the purchase list</figcaption></figure>
+<ul><li>More than 300 items in 23 categories, searchable in Arabic or English.</li><li>Click a card to add it; sizes and shades ask for a quantity of each.</li><li>&quot;📲 Save and send to supplier&quot;: an order sheet with product photos, as image, PDF or text. Prices are hidden unless you show them.</li><li>&quot;⚠️ Add stock shortages&quot; fills the list with what is running out.</li></ul></article>
+<article><h3>📦 Stock and receiving</h3>
+<figure><a href="../img/en/supplies-stock.png" target="_blank"><img src="../img/en/supplies-stock.png" alt="Out of stock in red, running low in orange" loading="lazy"></a><figcaption>Out of stock in red, running low in orange</figcaption></figure>
+<ul><li>When an order arrives, adjust the received quantity and price. Stock and expenses are updated once.</li><li>Record use, count your stock and set a minimum for each item.</li><li>You are notified when an item reaches its minimum, or an order has not arrived after 3 days.</li><li>Implants are tracked by diameter and length for every system.</li></ul></article></section>
+<section class="panel" id="finance"><h2>📈 Expenses and profit</h2><p class="lead">See what came in, what went out and what patients owe.</p>
+<article><h3>🧾 Expenses and net income</h3>
+<figure><a href="../img/en/expenses.png" target="_blank"><img src="../img/en/expenses.png" alt="Received, expenses, net income and debts" loading="lazy"></a><figcaption>Received, expenses, net income and debts</figcaption></figure>
+<ul><li>From the &quot;Reports&quot; menu → &quot;🧾 Expenses and net income&quot;.</li><li>Net income = payments received − expenses in the period you choose.</li><li>Lab work and supplies are added to expenses automatically.</li></ul></article></section>
+<section class="panel" id="prf"><h2>💉 PRF and platelet-rich plasma</h2><p class="lead">A quick reference, also inside the program.</p>
+<article><h3>Preparation table</h3>
+<div class="tw"><table><thead><tr><th>Type</th><th>Form</th><th>Force</th><th>Time</th><th>Tube and device</th></tr></thead><tbody><tr><td dir="ltr">L-PRF</td><td dir="ltr">Solid membrane</td><td dir="ltr">≈ 400–700 g</td><td dir="ltr">12 min</td><td dir="ltr">Glass, fixed angle</td></tr>
+<tr><td dir="ltr">A-PRF</td><td dir="ltr">Solid membrane</td><td dir="ltr">≈ 200 g</td><td dir="ltr">14 min</td><td dir="ltr">Glass</td></tr>
+<tr><td dir="ltr">A-PRF+</td><td dir="ltr">Solid membrane</td><td dir="ltr">≈ 200 g</td><td dir="ltr">8 min</td><td dir="ltr">Glass</td></tr>
+<tr><td dir="ltr">H-PRF</td><td dir="ltr">Solid membrane</td><td dir="ltr">700 g</td><td dir="ltr">8 min</td><td dir="ltr">Glass, horizontal</td></tr>
+<tr><td dir="ltr">i-PRF (original)</td><td dir="ltr">Injectable liquid</td><td dir="ltr">≈ 60 g</td><td dir="ltr">3 min</td><td dir="ltr">Plastic, stays liquid 15–20 minutes</td></tr>
+<tr><td dir="ltr">i-PRF (horizontal)</td><td dir="ltr">Injectable liquid</td><td dir="ltr">300 g</td><td dir="ltr">5 min</td><td dir="ltr">Plastic, horizontal</td></tr>
+<tr><td dir="ltr">C-PRF</td><td dir="ltr">Concentrated liquid</td><td dir="ltr">2000 g</td><td dir="ltr">8 min</td><td dir="ltr">Plastic, horizontal; draw 0.3–0.5 ml</td></tr>
+<tr><td dir="ltr">PRP</td><td dir="ltr">Plasma</td><td dir="ltr">Two spins, e.g. 100 g then 400 g</td><td dir="ltr">10 + 10 min</td><td dir="ltr">Sodium citrate tube</td></tr>
+</tbody></table></div>
+<ul><li><b>Speed alone is not enough:</b> the same rpm gives a different force on another machine. The calculator in the program converts between them from the rotor radius.</li><li><b>Timing:</b> start spinning within 60–90 seconds of drawing blood, because solid PRF has no anticoagulant.</li><li><b>Tubes:</b> glass for solid, plastic for liquid.</li></ul></article>
+<article><h3>What does the evidence say?</h3>
+<ul><li>Strongest in intrabony defects and gingival recession.</li><li>Third molar extraction: clearly less dry socket.</li><li>Socket preservation: best effect in the first 2–3 months.</li><li>Sinus lift with graft: no proven benefit.</li><li>Patients on anticoagulants: useful for haemostasis after extraction, from small studies.</li></ul>
+<div class="note">Values differ between devices and studies. Follow your device's protocol first.</div>
+<p><b>Sources:</b> <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/prd.12521">Periodontology 2000 (2024)</a>, <a href="https://www.mdpi.com/2304-6767/13/10/476">Dent J 2025</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/37681522/">Optimization of PRF</a>, <a href="https://link.springer.com/10.1007/s00784-017-2133-z">Miron 2017</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8684569">PMC8684569</a>, <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11467017/">PRF with anticoagulants 2024</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4005024">PRP</a></p></article></section>
+<section class="panel" id="settings"><h2>🔔 Settings and notifications</h2><p class="lead">Your clinic details, and alerts for appointments, lab and stock.</p>
+<article><h3>🏥 Clinic details</h3>
+<figure><a href="../img/en/clinic-setup.png" target="_blank"><img src="../img/en/clinic-setup.png" alt="Shown at first start; edit it in Settings → &quot;🏥 Clinic details&quot;" loading="lazy"></a><figcaption>Shown at first start; edit it in Settings → &quot;🏥 Clinic details&quot;</figcaption></figure>
+<ul><li>The clinic, dentist and specialty appear on prescriptions, lab and supply orders and WhatsApp messages.</li><li>The country sets the currency and the dialling code.</li><li>The city shows suppliers and labs in your area.</li></ul>
+<div class="safe"><b>Privacy:</b> the country and city are sent to the dentist counter and appear only as numbers. If you enter your full name and phone as a contact, only the program's owner sees them.</div></article>
+<article><h3>Notifications</h3>
+<div class="tw"><table><thead><tr><th>Category</th><th>Examples</th></tr></thead><tbody><tr><td dir="ltr">📅 Appointments</td><td dir="ltr">Today's appointments, a patient due soon, tomorrow's list after 3 pm</td></tr>
+<tr><td dir="ltr">🦷 Lab</td><td dir="ltr">Overdue work, work due today or tomorrow</td></tr>
+<tr><td dir="ltr">📦 Supplies</td><td dir="ltr">An item out of stock or running low, an order not received</td></tr>
+<tr><td dir="ltr">⬆️ Updates</td><td dir="ltr">A new version of the program</td></tr>
+</tbody></table></div>
+<figure><a href="../img/en/notify-settings.png" target="_blank"><img src="../img/en/notify-settings.png" alt="Choose the categories, lead time and sound" loading="lazy"></a><figcaption>Choose the categories, lead time and sound</figcaption></figure>
+<ul><li>A small floating ball appears over other programs: red is urgent, orange is a warning, blue is normal.</li><li>Drag it anywhere. It disappears when everything is read.</li></ul></article></section>
+</main>
+<footer>Alnawajidh Dental Clinic Manager. Screenshots use demo data.</footer>
+<script>
+(function(){
+var t=[].slice.call(document.querySelectorAll('.tabs a')),p=[].slice.call(document.querySelectorAll('.panel'));
+document.documentElement.className='js';
+function show(){var id=location.hash.slice(1);if(!p.some(function(x){return x.id===id}))id=p[0].id;
+p.forEach(function(x){x.classList.toggle('on',x.id===id)});
+t.forEach(function(a){var s=a.getAttribute('href')==='#'+id;a.setAttribute('aria-selected',s);if(s)a.parentNode.scrollLeft+=a.getBoundingClientRect().left-a.parentNode.getBoundingClientRect().left-40})}
+window.addEventListener('hashchange',function(){show();var y=document.querySelector('main').offsetTop;if(window.pageYOffset>y)window.scrollTo(0,y)});show()})();
+</script>
+</body>
+</html>
