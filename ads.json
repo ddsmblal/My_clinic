@@ -2,8 +2,8 @@
   "enabled": true,
   "ads": [
     {
-      "text": "📢 المواعيد على الإنترنت: توقف الخادم المشترك، وأصبح لكل عيادة خادم ورابط خاص بها. مواعيدك ومرضاك في البرنامج لم يتأثروا. ثبّت التحديث القادم ثم شغّل معالج «خادم خاص بعيادتك».",
-      "text_en": "📢 Online appointments: the shared server has closed, and every clinic now has its own server and link. Your appointments and patients in the program are not affected. Install the next update, then run the “Your clinic's own server” wizard.",
+      "text": "\uD83D\uDCE2 المواعيد على الإنترنت: توقف الخادم المشترك، وأصبح لكل عيادة خادم ورابط خاص بها. مواعيدك ومرضاك في البرنامج لم يتأثروا. ثبّت التحديث القادم ثم شغّل معالج «خادم خاص بعيادتك».",
+      "text_en": "\uD83D\uDCE2 Online appointments: the shared server has closed, and every clinic now has its own server and link. Your appointments and patients in the program are not affected. Install the next update, then run the “Your clinic's own server” wizard.",
       "until": "2027/01/10"
     },
     {
